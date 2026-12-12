@@ -1,0 +1,602 @@
+% !TEX program = pdflatex
+% Research talk: the whole story, current numbers only (rebuilt 2026-12-12).
+% Every number is from summer2/docs/RESULTS.md and the results files it cites.
+% Compile on Overleaf: upload this file plus the figures/ folder.
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% -- Theme & colours (same look as the earlier deck) ------------------------
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{accentred}{RGB}{180,50,50}
+\definecolor{okgreen}{RGB}{30,120,60}
+\setbeamercolor{structure}{fg=darkblue}
+\setbeamercolor{frametitle}{bg=darkblue, fg=white}
+\setbeamercolor{title}{fg=white, bg=darkblue}
+\setbeamercolor{block title}{bg=darkblue!85, fg=white}
+\setbeamercolor{block body}{bg=darkblue!5}
+\setbeamercolor{alerted text}{fg=accentred}
+\setbeamerfont{frametitle}{size=\normalsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace*{2ex}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+      \insertframenumber{}/\inserttotalframenumber\hspace*{2ex}
+    \end{beamercolorbox}}%
+}
+
+% -- Packages ---------------------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\graphicspath{{figures/}}
+
+\newcommand{\good}[1]{\textcolor{okgreen}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{accentred}{\textbf{#1}}}
+\newcommand{\pp}{\,pp}
+
+% -- Meta -------------------------------------------------------------------
+\title[Learning to Navigate, Safely]{Learning to Navigate from Demonstrations, Safely\\[2pt]
+{\small Imitation learning, an honest benchmark, and a CBF safety layer from pixels}}
+\author[Aarav Singla]{Aarav Singla {\small(2024122004)}}
+\date{December 2026}
+
+\begin{document}
+
+% ==========================================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{The question, and the answer in one slide}
+  \begin{block}{Question}
+    Can a robot that sees only an image learn to navigate from expert demonstrations,
+    and can we make the learned policy \emph{provably} safe?
+  \end{block}
+  \vspace{2mm}
+  \begin{itemize}\setlength\itemsep{3pt}
+    \item \textbf{Learning:} behaviour cloning (BC) is the strongest learner we found.
+      DAgger adds a few points; GAIL / AIRL never beat BC. All learners stay
+      $\sim$40 points below the expert.
+    \item \textbf{Why BC trails:} not mainly its loss function (tested in Dec 2026).
+    \item \textbf{Safety:} a discrete-time CBF filter driven by a learned detector cuts BC's
+      collisions from \bad{42\%} to \good{0.2\%}, at $\sim$90\,Hz, under stated assumptions.
+    \item \textbf{Method:} locked test sets, 3 seeds, paired tests, every failed attempt kept.
+  \end{itemize}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{How the work evolved}
+  \centering
+  \begin{tikzpicture}[node distance=4mm and 5mm,
+      box/.style={draw=darkblue, fill=darkblue!6, rounded corners=2pt, align=center,
+                  font=\scriptsize, minimum height=11mm, text width=24mm},
+      old/.style={box, draw=gray, fill=gray!8, text=black!70},
+      arr/.style={-{Stealth[length=2mm]}, thick, darkblue}]
+    \node[old] (rl)  {\textbf{1. RL foundations}\\PPO, DDPG\\Dec 2025};
+    \node[old, right=of rl] (v1) {\textbf{2. IL comparison v1}\\NavWorld\\Spring 2026};
+    \node[old, right=of v1] (is) {\textbf{3. Independent study}\\CBF, YOLO+MiDaS\\May 2026};
+    \node[box, right=of is] (vis) {\textbf{4. Visual BC vs GAIL}\\84$\times$84 RGB\\Jul--Aug 2026};
+    \node[box, below=10mm of vis] (cbf) {\textbf{5. CBF safety layer}\\from pixels\\Oct 2026};
+    \node[box, left=of cbf] (v2) {\textbf{6. IL comparison v2}\\BC/DAgger/GAIL/AIRL\\Oct 2026};
+    \node[box, left=of v2] (head) {\textbf{7. BC action head}\\why is BC low?\\Dec 2026};
+    \draw[arr] (rl) -- (v1); \draw[arr] (v1) -- (is); \draw[arr] (is) -- (vis);
+    \draw[arr] (vis) -- (cbf); \draw[arr] (cbf) -- (v2); \draw[arr] (v2) -- (head);
+    \draw[arr, dashed, gray] (v1.south) to[bend right=25] node[below, font=\tiny, text=gray]{audited, redone} (v2.west);
+    \draw[arr, dashed, gray] (is.south) to[bend right=15] node[left, font=\tiny, text=gray]{redone properly} (cbf.west);
+  \end{tikzpicture}
+
+  \vspace{3mm}
+  {\small Grey: earlier versions, kept as a record. Blue: current, reproducible work (\texttt{summer2/}).}
+\end{frame}
+
+% ==========================================================================
+\section{Foundations and the first attempts}
+\begin{frame}{1. RL foundations (honors project)}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}\setlength\itemsep{3pt}
+        \item MDPs, policy gradients, TRPO, PPO, DDPG.
+        \item CartPole with PPO: a random agent survives $\sim$20 steps; PPO approaches the
+          500-step maximum within 10k steps.
+        \item Pendulum with DDPG: return converges near $-200$ in 15k steps.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Why it matters later}
+        PPO's clipped objective is the RL optimiser inside GAIL and AIRL.
+        Understanding its failure modes made the later GAIL diagnosis possible.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{2. IL comparison v1 (NavWorld), and why I redid it}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \textbf{What v1 reported} (one seed):\\[1mm]
+      {\small
+      \begin{tabular}{lc}
+        \toprule
+        VO expert & 74\% \\
+        BC & 23\% \\
+        DAgger & 32\% \\
+        GAIL & 24\% \\
+        ``IRL'' & 28\% \\
+        \bottomrule
+      \end{tabular}}
+
+      \vspace{2mm}
+      {\scriptsize These numbers are \emph{not} results; they are what an audit rejected.}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \textbf{What my audit found}
+      \begin{enumerate}\setlength\itemsep{1pt}\small
+        \item No learner beat \emph{driving straight at the goal} ($\sim$22\%).
+        \item The density test truncated the input to 5 obstacles.
+        \item GAIL had no RL step; ``IRL'' fit a reward against uniform noise.
+        \item One seed, and different test scenes per method.
+        \item Pre-bug-fix numbers in the report.
+      \end{enumerate}
+      \alert{Rule for v2: the comparison must mean something before comparing anything.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{3. Independent study: prototypes that motivated the later work}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Built}
+      \begin{itemize}\setlength\itemsep{1pt}\small
+        \item CBF-QP around a \emph{scripted} go-to-goal controller.
+        \item YOLOv8 + MiDaS obstacle sensing on still images (83\,ms/image).
+        \item CNN visual BC from a potential-field expert: expert 80\%, BC 5\%.
+        \item Stereo calibration (RMS 1.21\,px).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Lessons}
+      \begin{itemize}\setlength\itemsep{1pt}\small
+        \item The CBF never wrapped a \emph{learned} policy, and was shown on one trajectory.
+        \item Depth ``accuracy'' had no ground truth.
+        \item Some report figures were not from logged runs. I do not use them.
+      \end{itemize}
+      \alert{$\Rightarrow$ Rebuild both learning and safety in one seeded simulator, with
+      every number generated from logs.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{Imitation learning, done properly}
+\begin{frame}{6. IL comparison v2: a task where the comparison means something}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\setlength\itemsep{3pt}\small
+        \item \textbf{Random start and goal} ($\geq$6 apart): a straight line usually hits something.
+        \item \textbf{Lidar observation}: 32 rays + goal vector (35-D). It sees every obstacle at
+          any density, so density shift is a valid test.
+        \item \textbf{Same expert, same 200 demonstrations} for every method.
+        \item \textbf{Locked test set}: 200 scenes, 8 obstacles, used once.
+          Model selection on separate dev scenes only.
+        \item \textbf{3 training seeds}, paired exact McNemar tests per seed.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Reference points (test set)}
+        \small
+        VO expert (privileged): \good{95.0\%}\\
+        Straight to goal: 33.5\%\\[1mm]
+        A learner must beat 33.5\% to show it avoids obstacles at all.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{IL v2 results: BC is a strong baseline}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \includegraphics[width=\textwidth]{il_test_success.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      {\small
+      \begin{tabular}{lcc}
+        \toprule
+        & dev-sel. & final \\
+        \midrule
+        BC & 52.0\% & -- \\
+        DAgger & \textbf{55.5\%} & 54.5\% \\
+        GAIL$^\dagger$ & 52.0\% & \bad{31.7\%} \\
+        AIRL$^\dagger$ & 45.7\% & \bad{5.8\%} \\
+        \bottomrule
+      \end{tabular}}
+
+      \vspace{1mm}
+      {\scriptsize $^\dagger$ warm-started from BC. Mean over 3 seeds.}
+      \begin{itemize}\setlength\itemsep{1pt}\scriptsize
+        \item DAgger's gain is significant in only 1 of 3 seeds.
+        \item Training GAIL/AIRL longer \emph{erodes} BC.
+        \item The $\sim$40-point gap to the expert dominates every method difference.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{The adversarial-IL saga: every attempt kept as evidence}
+  \small
+  \begin{tabular}{p{0.24\textwidth}p{0.36\textwidth}p{0.30\textwidth}}
+    \toprule
+    Attempt & What happened & Diagnosis \\
+    \midrule
+    1. From scratch (600k steps) & 4--8\% best dev success; most rollouts crash & termination bias: negative reward pays the agent to end episodes \\
+    2a. Positive reward & collisions near 0, timeouts 88\% & survival bias: the agent loiters \\
+    2b. Absorbing state & value swings $+106 \to -79 \to +375$ & $r/(1-\gamma)$ amplifies discriminator noise $100\times$ \\
+    3. BC warm start & starts near BC, then erodes & a moving reward undoes BC \\
+    4. 3M steps / low LR & GAIL peaks at 17\%; low LR only slows the erosion & not a budget problem \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{2mm}
+  Final recipe chosen on dev scenes only. \alert{A reproduced negative result:} the same
+  pattern appears in the visual GAIL work, with a different observation and implementation.
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{Distribution shift, and what AIRL did learn}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\textwidth]{il_density_sweep.png}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}\setlength\itemsep{2pt}\small
+        \item Trained at 8 obstacles. From 3 to 15: BC 84 $\to$ 15\%, DAgger 85 $\to$ 17\%;
+          the expert falls only 100 $\to$ 78\%.
+        \item All learners degrade at the same rate: DAgger's on-policy data does not buy
+          robustness to \emph{density} shift.
+        \item AIRL's recovered reward peaks at the goal: it learned \emph{what} the
+          expert wants, but PPO could not turn it into a policy.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{Learning from pixels}
+\begin{frame}{4. Visual BC vs BC-regularised PPO-GAIL (84$\times$84 RGB)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{itemize}\setlength\itemsep{2pt}\small
+        \item The image is the \emph{only} learner input; a velocity-obstacle expert with full
+          geometry provides 250 demonstrations.
+        \item GAIL: PPO + discriminator reward, warm-started from BC, BC loss kept on
+          (\texttt{bc\_coef}=2), 80 iterations.
+        \item Locked 200-scene test set, 3 seeds, paired McNemar per seed.
+      \end{itemize}
+      {\small
+      \begin{tabular}{lccc}
+        \toprule
+        & success & collision \\
+        \midrule
+        Expert & 100\%$^*$ & 0\% \\
+        Visual BC & 57.3\% & 42.0\% \\
+        GAIL, dev-selected & 56.5\% & 42.5\% \\
+        GAIL, final & \bad{10.3\%} & \bad{64.5\%} \\
+        \bottomrule
+      \end{tabular}}\\
+      {\scriptsize $^*$ the test set keeps only scenes the expert solved (3 of 203 dropped).}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \includegraphics[width=\textwidth]{gail_collapse.png}
+      {\scriptsize BC vs dev-selected GAIL: n.s.\ in every seed ($p$ = 1.00, 0.23, 1.00).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{Why GAIL fails here, and a claim I retracted}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Mechanism: discriminator collapse}
+      \begin{itemize}\setlength\itemsep{2pt}\small
+        \item Its loss stays near $2\ln 2$ (chance) until iterations 31--39; balanced
+          accuracy is exactly 0.5 early on.
+        \item So the GAIL reward carries almost no information, and PPO optimises noise.
+        \item The $\texttt{bc\_coef}=0.25$ ablation collapses the same way, so the BC
+          weight is not the cause.
+        \item Dev-set early stopping picks iteration 5 in every seed: effectively the BC
+          warm start.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Retracted: ``GAIL +5 points over BC''}
+        \small
+        The submitted summer report said 56\% vs 51\% (already $p$ = 0.30). It came from a
+        20-iteration budget and a 50-scene selection set. The full 80-iteration, 3-seed run
+        shows that GAIL stays at the BC start or gets worse.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{7. Why is BC so far below the expert? Testing my own hypothesis}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hypothesis.} Near an obstacle the expert passes left \emph{or} right; an
+      MSE regressor averages them into ``straight ahead''.\\[1mm]
+      \textbf{Test.} Replace MSE with a classifier over velocities, decoded by argmax.
+      \begin{itemize}\setlength\itemsep{1pt}\scriptsize
+        \item Lidar: the expert's own 289 candidates (exact).
+        \item Visual: 360 headings $\times$ 4 speeds (the 72-heading grid cost the expert itself 3.5 points).
+        \item Hard labels overfit; Gaussian soft labels, $\sigma$ chosen on dev scenes.
+      \end{itemize}
+      {\small
+      \begin{tabular}{lcc}
+        \toprule
+        & MSE & classifier \\
+        \midrule
+        Visual BC & 57.3\% & 60.8\% \\
+        Lidar BC & 52.0\% & 48.7\% \\
+        Lidar DAgger & 55.5\% & 55.7\% \\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \includegraphics[width=\textwidth]{action_head_visual.png}
+      \begin{itemize}\setlength\itemsep{1pt}\scriptsize
+        \item Visual: higher in all 3 seeds but \emph{not significant} in any; the gain grows
+          with density (14 $\to$ 20\% at 10 obstacles).
+        \item Lidar: no gain.
+      \end{itemize}
+      \alert{Mostly refuted:} mode averaging is at most a small part of the gap.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{Making learned policies safe}
+\begin{frame}{5. The safety problem}
+  \begin{block}{Learned policies collide}
+    Visual BC reaches the goal in 57\% of test scenes but \bad{collides in 42\%}.
+    The final GAIL iterate collides in 65\%.
+  \end{block}
+  \vspace{2mm}
+  \textbf{Goal:} a safety layer that
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item works with \emph{any} learned policy, without retraining it;
+    \item gives a guarantee I can state and check numerically;
+    \item runs from the \emph{same image} the policy sees, not from simulator state;
+    \item survives discrete time steps, perception error and moving obstacles.
+  \end{enumerate}
+  \vspace{2mm}
+  \centering
+  {\small image $\to$ policy CNN $\to u_\text{nom}$ \quad$\|$\quad
+   image $\to$ detector $\to$ tracker $\to$ CBF-QP $\to$ safe $u$ $\to$ robot}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{A discrete-time CBF filter}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \small
+      Barrier per obstacle (safe iff $h_i \ge 0$):
+      \[ h_i(p) = \|p - c_i\| - (r_i + R + m) \]
+      Filter: the closest action to the policy's that keeps every barrier:
+      \begin{align*}
+        u^* = \arg\min_u\ & \|u - u_\text{nom}\|^2 \\
+        \text{s.t. } & n_i^\top (u - v_i)\,\Delta t \ \ge\ -\gamma\, h_i \quad \forall i,\\
+        & \text{walls, speed polygon.}
+      \end{align*}
+      $\gamma = 0.5$, $\Delta t = 0.15$\,s, $n_i$ = unit vector from obstacle to robot.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \textbf{Decisions that make it correct}
+      \begin{itemize}\setlength\itemsep{2pt}\scriptsize
+        \item \textbf{Discrete-time} condition $h(k{+}1) \ge (1-\gamma)h(k)$: the continuous one
+          is only valid as $\Delta t \to 0$.
+        \item \textbf{Linear but exact}: $h$ is convex, so it lies above its tangent.
+        \item \textbf{Speed limit as an inscribed polygon}, so the QP stays linear and the
+          env's clipping never undoes it.
+        \item \textbf{Exact 2-D active-set solver}, deterministic; a filter call takes 0.4\,ms.
+        \item \textbf{Moving obstacles}: constraint uses relative velocity $v_i$; if infeasible,
+          a minimal common slack is reported.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{From pixels to constraints: a learned detector with a measured error bound}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\textwidth]{detections.png}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}\setlength\itemsep{2pt}\small
+        \item CenterNet-style detector (0.17M params) reads the same 84$\times$84 image and
+          outputs circles; a tracker estimates velocities.
+        \item Test: precision 100\%, recall 99.5\%.
+        \item Error bound $\varepsilon_p = 0.153$ = 99th percentile on \emph{validation};
+          holds on 98.9\% of test detections.
+        \item Constraints are inflated by $\varepsilon$ (0.153 static, 0.256 moving):
+          a robustness argument then carries the guarantee to the true state.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{Results: static obstacles}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\textwidth]{cbf_trajectories.png}\\[1mm]
+      {\small
+      \begin{tabular}{llcc}
+        \toprule
+        Policy & Filter & success & collision \\
+        \midrule
+        BC & none & 57.3\% & \bad{42.0\%} \\
+        BC & true geometry & 94.7\% & \good{0.0\%} \\
+        BC & pixels, no margin & 63.0\% & 35.3\% \\
+        BC & pixels + margin & 89.3\% & \good{0.2\%} \\
+        Go-to-goal & pixels + margin & 93.0\% & 0.5\% \\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\setlength\itemsep{3pt}\small
+        \item 2,000 true-geometry episodes: \good{0 collisions}.
+        \item \textbf{The margin is what makes pixels work}: without it, collisions drop only
+          42 $\to$ 35\%.
+        \item Every reduction with true geometry or pixels + margin: $p < 10^{-40}$.
+        \item 24,000 logged episodes in total, 3 seeds, the same locked scenes.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{Results: moving obstacles and real-time cost}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\textwidth]{cbf_benchmark.png}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small
+      Policies trained on \emph{static} scenes only.\\[1mm]
+      {\scriptsize
+      \begin{tabular}{lcc}
+        \toprule
+        BC collisions & speed 0.25 & speed 0.5 \\
+        \midrule
+        none & 53.0\% & 65.5\% \\
+        true geometry & 1.8\% & 5.5\% \\
+        pixels + margin & 4.5\% & 7.2\% \\
+        \bottomrule
+      \end{tabular}}
+
+      \vspace{2mm}
+      With true geometry, every remaining collision is in an episode with an infeasible
+      (relaxed) QP step, which is the case the theory excludes.\\[2mm]
+      \textbf{Latency:} image $\to$ policy $\to$ detector $\to$ QP $\approx$ 11\,ms
+      ($\approx$90\,Hz) on a laptop; the control period is 150\,ms.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{Reading the safety results honestly}
+  \begin{enumerate}\setlength\itemsep{4pt}
+    \item \textbf{The guarantee does what it says, and only that.} It assumes a feasible QP
+      and perception error within $\varepsilon$ (a 99th percentile, not a worst case).
+      Missed detections are not covered.
+    \item \textbf{Safety costs progress.} BC timeouts rise from 0.7\% to 5--10\%.
+    \item \textbf{The filter does most of the work.} A go-to-goal controller with the same
+      filter does as well as filtered BC on this task (93.0\% vs 89.3\% from pixels).
+    \item \textbf{Simulation only.} 2-D point robot, top-down render, odometry from the
+      simulator. Not a real-robot result.
+  \end{enumerate}
+  \vspace{2mm}
+  \begin{block}{Two bugs that taught me the most}
+    \small
+    A proof that failed in closed loop because of float32 rounding (fixed with a principled buffer),
+    and ``impossible'' collisions caused by obstacles bouncing off walls (fixed by giving the filter
+    the exact one-step motion). Both now have regression tests.
+  \end{block}
+\end{frame}
+
+% ==========================================================================
+\section{Wrap-up}
+\begin{frame}{What makes these results trustworthy}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}\setlength\itemsep{3pt}\small
+        \item Locked test sets, evaluated once; selection only on dev data.
+        \item 3 training seeds; paired exact McNemar, reported per seed (the pooled test
+          overstates significance).
+        \item Every table and figure is generated from logged CSV/JSON.
+        \item 47 unit tests, including numerical checks of every CBF guarantee.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength\itemsep{3pt}\small
+        \item Every failed attempt is kept, with its config and log.
+        \item Old claims audited and corrected: NavWorld redone, ``+5\pp'' retracted,
+          synthetic figures replaced by logged ones.
+        \item Negative results reported as results: GAIL collapse, adversarial IL eroding BC,
+          and the BC action-head test.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\begin{frame}{Limitations and possible next steps}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Limitations}
+      \begin{itemize}\setlength\itemsep{2pt}\small
+        \item 2-D synthetic simulator; no real robot or camera.
+        \item The CBF does not cover missed detections.
+        \item BC still trails the expert by $\sim$40 points, and the cause is not
+          the loss function.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Next steps to discuss}
+      \begin{itemize}\setlength\itemsep{2pt}\small
+        \item \textbf{Close BC's gap:} more data and noise-injected demonstrations
+          (DART); frame stacking for velocity.
+        \item \textbf{Harden the safety layer:} handle missed detections (temporal
+          persistence); first-person camera.
+        \item \textbf{Transfer:} a small real robot or a 3-D simulator.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  \centering\alert{Which direction is most valuable for the next semester?}
+\end{frame}
+
+% ==========================================================================
+\appendix
+\begin{frame}{Backup: numbers at a glance}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Visual task} (200 locked scenes, 5 obstacles)
+      \begin{itemize}\setlength\itemsep{0pt}\scriptsize
+        \item Expert 100\%$^*$; BC 57.3 $\pm$ 1.7\%; BC, classifier 60.8 $\pm$ 1.2\%
+        \item GAIL dev-selected 56.5 $\pm$ 2.9\%; final 10.3 $\pm$ 7.6\%
+        \item Density 3/5/8/10: BC 80/64/30/14; expert 100/99/93/91
+        \item CBF, BC collisions: 42 $\to$ 0 (gt) $\to$ 0.2\% (pixels + margin)
+        \item Detector: P 100\%, R 99.5\%, $\varepsilon$ 0.153 (98.9\% coverage)
+        \item Loop: 11.6\,ms CPU / 11.0\,ms GPU; QP 0.4\,ms
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Lidar IL task} (200 locked scenes, 8 obstacles)
+      \begin{itemize}\setlength\itemsep{0pt}\scriptsize
+        \item Expert 95.0\%; straight to goal 33.5\%
+        \item BC 52.0\%; DAgger 55.5\%; GAIL 52.0\%; AIRL 45.7\%
+        \item Final iterates: DAgger 54.5\%, GAIL 31.7\%, AIRL 5.8\%
+        \item BC, classifier 48.7\%; DAgger, classifier 55.7\%
+        \item Density 3 $\to$ 15: BC 84 $\to$ 15, DAgger 85 $\to$ 17, expert 100 $\to$ 78
+      \end{itemize}
+      \vspace{1mm}
+      {\scriptsize $^*$ expert-filtered test set. Sources: \texttt{summer2/docs/RESULTS.md}.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,19 @@
+data:
+  train_root: data/expert_train
+  validation_fraction: 0.20
+  split_seed: 2026
+
+model:
+  image_channels: 3
+  action_dim: 2
+  action_scale: 1.0
+  feature_dim: 256
+
+training:
+  seed: 42
+  device: auto
+  epochs: 40
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.00001
+  num_workers: 0

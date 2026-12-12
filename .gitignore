@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+# large binaries: model checkpoints, datasets, rollout data
+*.pt
+*.pth
+*.npz
+*.pkl
+summer2/data/
+report/*.zip

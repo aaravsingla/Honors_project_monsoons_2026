@@ -1,0 +1,30 @@
+# Visual BC with a classification head (src/action_head.py) instead of MSE regression.
+# Identical to bc.yaml except model.head / model.n_angles. 360 angles x 4 speeds + stop =
+# 1441 classes: the 72-angle grid costs the quantised expert 3.5 points on the locked test
+# set (100 % -> 96.5 %), 360 angles only 0.5 (-> 99.5 %). Checkpoint selection: lowest
+# validation cross-entropy.
+# label_sigma: Gaussian soft labels (src.action_head.soft_targets). Hard labels (0) overfit
+# at once here (val CE minimum at epoch 2; runs/action_head_attempts/). 0.3 was chosen on the
+# lidar task's dev scenes (sigma 0.03-0.5 swept; runs/il_cls/bc_cls_sig*), never on test.
+data:
+  train_root: data/expert_train
+  validation_fraction: 0.20
+  split_seed: 2026
+
+model:
+  image_channels: 3
+  action_dim: 2
+  action_scale: 1.0
+  feature_dim: 256
+  head: classifier
+  n_angles: 360
+
+training:
+  seed: 42
+  device: auto
+  epochs: 40
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.00001
+  num_workers: 0
+  label_sigma: 0.3

@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,amssymb,xcolor,caption,subcaption,enumitem,multirow,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\definecolor{accent}{RGB}{28,100,200}
+\newcommand{\pp}{\,pp\ }
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+%================ TITLE =================
+\begin{center}
+\includegraphics[height=1.55cm]{figures/iiith_logo.png}\hfill\includegraphics[height=1.35cm]{figures/rrc_logo.png}\\[8pt]
+{\LARGE\bfseries From Pixels to Safe Actions}\\[5pt]
+{\large\bfseries Benchmarking, Diagnosing and Safeguarding Visual Imitation Learning\\ for Robot Obstacle Avoidance, with a Study of Vision-to-Action Methods}\\[8pt]
+{\large Honors Project Report, Monsoon 2026}\\[6pt]
+\textbf{Aarav Singla} (2024122004)\\
+Advisor: \textbf{Dr.\ Harikumar Kandath}\\
+Robotics Research Center, International Institute of Information Technology, Hyderabad\\[2pt]
+December 2026\\[2pt]
+{\small Code and documentation: \url{https://github.com/aaravsingla/Honors_project_monsoons_2026}}
+\end{center}
+
+\begin{abstract}
+\noindent
+This project extends a visual imitation-learning (IL) framework in which a robot maps an $84{\times}84$ RGB
+top-down image directly to a velocity command, learning from a privileged Velocity-Obstacle (VO) expert.
+Following the proposed plan, we (i) validated Behaviour Cloning (BC) and BC-regularised PPO-GAIL with
+multi-seed experiments, a locked test set and paired statistics, finding that GAIL never beats BC because
+its discriminator collapses; (ii) added a \emph{Control Barrier Function} (CBF) safety filter driven by a
+learned obstacle detector with a calibrated error margin, which cuts collisions from 42\% to 0.2\% from pixels
+alone; and (iii) ran scalability studies over obstacle density and a four-method IL comparison
+(BC, DAgger, GAIL, AIRL). Going beyond the plan, and following the advisor's direction towards
+vision-to-action models, we ran seven diagnostic experiments to find \emph{why} the learned policy
+trails the expert (pipeline check, over-fitting, failure-moment analysis, data scaling, observation ceiling,
+teacher safety margin, DAgger with a fine-tuning control). The evidence points to compounding error in
+states the demonstrations never cover, not to bugs, capacity, sensing or the loss function. The best
+vision-to-action policy (BC on 1000 demos + DAgger) reaches 70.7\% on the locked test set (from 57.3\%), and
+\textbf{96.5\% success with 0.5\% collisions when combined with the pixel-based CBF filter}. We also review
+three recent papers on vision-based imitation learning for robots and relate their ideas to our findings.
+\end{abstract}
+
+%================ 1 INTRODUCTION =================
+\section{Introduction and objectives}
+Learning a direct mapping from camera images to control commands (``vision-to-action'') is attractive
+because it removes hand-built perception and planning stages, but such policies are hard to make
+\emph{reliable} and \emph{safe}. Imitation learning from an expert is the standard way to train them;
+its main weakness is \emph{compounding error}: small mistakes take the robot into states the expert
+never visited, where the policy has no data~\cite{ross2011dagger}. The project proposal set out the
+goals in the left column of Table~\ref{tab:goals}; the right column summarises what was delivered,
+including work beyond the proposal.
+
+\begin{table}[h]
+\centering\small
+\caption{Proposed goals and what was done (sections in brackets).}
+\label{tab:goals}
+\begin{tabularx}{\textwidth}{@{}L{5.2cm}Y@{}}
+\toprule
+\textbf{Proposed} & \textbf{Delivered}\\
+\midrule
+Validate BC-regularised PPO-GAIL with multi-seed experiments & 3 seeds per method, locked test set, Wilson CIs, per-seed exact McNemar tests; mechanism of failure (discriminator collapse) identified (\S\ref{sec:phase1})\\
+Robustness to unseen obstacle densities and layouts (\emph{robustness, scalability}) & Density sweeps 3--10 obstacles (visual) and 3--15 (lidar); moving obstacles (\S\ref{sec:phase1}, \S\ref{sec:final})\\
+Comparison against VO expert and BC (\emph{comparison study}) & BC vs DAgger vs GAIL vs AIRL on a second (lidar) task, plus straight-to-goal baseline (\S\ref{sec:phase3})\\
+CBF-based safety filter & Exact 2-D QP filter with proofs of one-step safety and feasibility; learned detector with calibrated margin; 24{,}000-episode benchmark (\S\ref{sec:phase2})\\
+More informative representations & Lidar 32/128 rays, privileged object lists, classifier action head (\S\ref{sec:phase3}, \S\ref{sec:diag})\\
+\midrule
+\emph{Extra (advisor: vision-to-action)} & Literature study of three papers (\S\ref{sec:lit}); the iterations, tests and fixes behind every result (\S\ref{sec:iter}); seven diagnostic experiments on why BC trails the expert (\S\ref{sec:diag}); remedies: data scaling, safer teacher, visual DAgger (\S\ref{sec:remedies}); final locked-test evaluation of all policies with and without the CBF (\S\ref{sec:final})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%================ 2 LITERATURE =================
+\section{Literature study: vision-to-action learning}\label{sec:lit}
+As directed by the advisor, we studied recent work that learns robot actions directly from camera
+input. Table~\ref{tab:lit} compares the three papers; the main idea of each is summarised below.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Vision-to-action papers studied (S = simulation, R = real robot).}
+\label{tab:lit}
+\begin{tabularx}{\textwidth}{@{}L{2.7cm}L{3.1cm}L{3.3cm}Y@{}}
+\toprule
+Paper & Platform, input & Teacher / learning & Key result and lesson for this project\\
+\midrule
+Xing et al.\ (CoRL'24)~\cite{xing2024bootstrap} & Racing drone, RGB / gate corners; S+R & Privileged RL teacher $\to$ DAgger student $\to$ PPO fine-tuning & 85/76/82\% success from pixels vs 63/57/64\% DAgger and 0\% BC; IL bootstraps RL, BC alone fails\\
+Kim et al., RAPID (RSS'25)~\cite{kim2025rapid} & Quadrotor, 64$\times$64 depth; S$\to$R zero-shot & Privileged-map planner; inverse soft-Q IRL + SAC & Dense forest: 88.7\% progress vs 52.2\% (DAgger) and 24.3\% (BC); compounding error blamed for BC\\
+Wu et al.\ (Drones'25)~\cite{wu2025modelfree} & UAV, 4 stacked depth frames; S+R & Pure PPO, curriculum, multi-objective reward & $\approx$100\% success, 28\,ms decisions; no expert needed, but reward shaping is key\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Privileged teacher, visual student.} Xing et al.~\cite{xing2024bootstrap} train a teacher by RL on
+the true drone state, distil it into a vision policy with DAgger, and then fine-tune that policy with PPO using
+an asymmetric critic that still sees the true state. RAPID~\cite{kim2025rapid} also generates demonstrations from an expert that sees the full map, and trains a depth-image policy to imitate it.
+This is exactly our setting (a VO expert with privileged geometry and an image-based student), in the spirit
+of ``learning by cheating''~\cite{chen2019lbc}.
+\textbf{Beyond plain BC.} Both imitation papers report that plain BC fails in closed loop: 0\% in agile flight
+and 24\% progress in dense forests. They fix this with DAgger~\cite{ross2011dagger}, with inverse RL in the
+GAIL/AIRL family~\cite{ho2016gail,fu2018airl} (RAPID handles absorbing states explicitly, as we tried for
+GAIL/AIRL), or with RL fine-tuning, using careful critic warm-up to avoid destroying the imitation
+initialisation. That is the failure we saw in PPO-GAIL. In contrast, Wu et al.~\cite{wu2025modelfree} show that pure RL with a
+curriculum can work without any expert when a good reward exists.
+\textbf{Where this project sits.} Vision-to-action methods can be grouped by how they are trained:
+(i) \emph{end-to-end BC} from expert demonstrations; (ii) \emph{visual RL} (PPO, SAC, TD3) from a reward
+alone; (iii) a \emph{privileged teacher distilled into an image-based student}; (iv) \emph{DAgger},
+where the expert corrects states visited by the learner; (v) \emph{inverse RL/adversarial IL}, which learns
+a reward or a discriminator from demonstrations; and (vi) \emph{vision-language-action (VLA)} models,
+large pretrained networks that map images and language instructions to robot actions after fine-tuning on
+large demonstration sets. This project covers (i), (iii) (the VO expert as privileged teacher), (iv) and
+(v) (GAIL and AIRL), and uses PPO from (ii) inside GAIL. VLA models (vi) are a natural next step for
+generalisation, but they still depend on task-specific demonstrations and on the same coverage of recovery
+states that limits our policies.
+
+
+%================ 3 SYSTEM =================
+\section{System and experimental protocol}\label{sec:system}
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.17\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/camera_frame.png}\\[-1pt]{\scriptsize policy input ($84{\times}84$)}
+\end{minipage}\hfill
+\begin{minipage}{0.81\textwidth}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 7mm,
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=8mm,fill=#1!10},
+  box/.default=gray, ar/.style={-{Stealth[length=2mm]},thick}]
+\node[box=gray] (img) {RGB image\\$84{\times}84$};
+\node[box=blue,right=of img] (cnn) {CNN policy\\(BC / DAgger / GAIL)};
+\node[box=red,right=of cnn] (cbf) {CBF-QP filter\\$\min\|u-u_{\text{nom}}\|^2$};
+\node[box=gray,right=of cbf] (env) {Robot\\$p_{k+1}=p_k+u\,\Delta t$};
+\node[box=green,below=4mm of cbf] (det) {Detector + tracker\\obstacles, margin $\varepsilon$};
+\node[box=orange,above=4mm of cnn] (exp) {VO expert (privileged geometry)\\labels for BC / DAgger};
+\draw[ar] (img) -- (cnn); \draw[ar] (cnn) -- node[above,font=\scriptsize]{$u_{\text{nom}}$} (cbf);
+\draw[ar] (cbf) -- node[above,font=\scriptsize]{$u$} (env);
+\draw[ar] (img.south) |- (det.west); \draw[ar] (det) -- (cbf);
+\draw[ar,dashed] (exp) -- (cnn);
+\draw[ar] (env.north) |- ++(0,1.95) -| node[pos=0.25,above,font=\scriptsize]{next frame} (img.north);
+\end{tikzpicture}}
+\end{minipage}
+\caption{Pipeline. A CNN maps the rendered image to a velocity $u_{\text{nom}}$; an optional CBF filter
+minimally corrects it using obstacles detected from the same image, inflated by a calibrated error margin.
+The VO expert is used only to provide training labels.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Environment.} A $10{\times}10$ world, holonomic disk robot (radius 0.25, $v_{\max}=1$,
+$\Delta t=0.15$\,s, 300-step limit), circular obstacles. \emph{Visual task:} start $(1,1)$, goal $(9,9)$,
+5 obstacles, the policy sees only the $84{\times}84$ RGB render (Fig.~\ref{fig:pipeline}).
+\emph{Lidar task} (second, harder task for the IL comparison): random start/goal, 8 obstacles, 32-ray
+lidar + goal vector (35-D).
+\textbf{Expert.} A VO controller with privileged geometry scores 289 candidate velocities (goal progress,
+deviation, clearance) and keeps those collision-free over a 2\,s horizon with a 0.05 safety margin.
+We vectorised it ($\approx$10$\times$ faster) with bit-identical outputs.
+\textbf{Policy.} A small CNN encoder (256-D feature) with an MLP head and $\tanh$ output, trained by MSE
+(40 epochs, AdamW, lr $3{\cdot}10^{-4}$), lowest-validation-loss checkpoint.
+\textbf{Protocol.} Disjoint seed bands for training demos, dev scenes (all model selection),
+density sweep and a \emph{locked test set} (200 scenes, evaluated once per method).
+Every learned method is trained with 3 seeds; we report mean\,$\pm$\,sd over seeds, Wilson 95\% intervals on
+pooled episodes, and \emph{per-seed} paired exact McNemar tests (pooling alone overstated one result).
+48 unit tests cover the environment, expert, filter, perception and statistics.
+
+%================ 4 STORY =================
+\section{Work done, step by step}
+
+\subsection{Phase 1 -- Validating BC-regularised PPO-GAIL (multi-seed, robustness)}\label{sec:phase1}
+The starting point was a visual BC policy and a BC-regularised PPO-GAIL policy fine-tuned from it.
+Re-running both with 3 seeds on the locked test set gave BC $57.3\pm1.7\%$ and dev-selected GAIL
+$56.5\pm2.9\%$ (no significant difference in any seed, $p=1.00, 0.23, 1.00$), while the
+\emph{final} GAIL iterate collapsed to $10.3\pm7.6\%$. Fig.~\ref{fig:gail}(a) shows the cause: dev success
+falls monotonically with PPO iterations, and the best checkpoint is iteration 5 (essentially the BC warm
+start) in every seed. Logging the discriminator showed it stays at chance (loss within 0.01 of $2\ln2$,
+balanced accuracy 0.5) for the first iterations, so the GAIL reward is nearly constant and PPO
+optimises noise; a $\beta_{\text{BC}}=0.25$ ablation collapses the same way. Across obstacle densities
+(Fig.~\ref{fig:gail}(b)) BC and GAIL degrade identically (80\%$\to$14\% from 3 to 10 obstacles) while the
+expert stays above 90\%.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/gail_collapse.png}\caption{PPO-GAIL dev success vs iteration.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/density_sweep_visual.png}\caption{Success vs obstacle density (all policies).}\end{subfigure}
+\caption{(a) Adversarial fine-tuning erodes the BC warm start in every seed. (b) Density sweep on 100
+unseen scenes per density; the policies from Phase 5 (BC-1000, margin 0.3, DAgger) move the curve up but
+keep its shape.}
+\label{fig:gail}
+\end{figure}
+
+\subsection{Phase 2 -- A CBF safety filter that works from pixels}\label{sec:phase2}
+Because the learned policy has no notion of distance to obstacles, we added a discrete-time CBF filter.
+For each obstacle $h(p)=\|p-c\|-(r+R+m)$ and we require $h_{k+1}\ge(1-\gamma)h_k$ with $\gamma=0.5$;
+for a disk this is exactly the linear constraint $n^\top(u-v)\Delta t\ge-\gamma h$. The filter solves
+$\min_u\|u-u_{\text{nom}}\|^2$ subject to these constraints, the walls and a polygonal speed limit, using an
+exact 2-D active-set enumeration (checked against OSQP), with a bisection-minimal slack if infeasible.
+It guarantees one-step safety and is always feasible for static obstacles. To run it from the image,
+we trained a CenterNet-style detector (0.17\,M parameters; precision 100\%, recall 99.5\%) and a
+6-frame least-squares velocity tracker. The 99th-percentile validation error gives the margin
+$\varepsilon_p=0.153$ (holds on 98.9\% of test detections), which makes the guarantee robust to
+perception error. The whole loop runs at 86--91\,Hz.
+
+\begin{table}[h]
+\centering\small
+\caption{CBF filter on visual BC, locked test set (600 episodes per row; static unless noted).}
+\label{tab:cbf}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Filter & Success & Collision & Timeout\\
+\midrule
+None (raw BC) & $57.3\pm1.7\%$ & $42.0\%$ & $0.7\%$\\
+CBF, true geometry & $94.7\pm1.9\%$ & $\mathbf{0.0\%}$ & $5.3\%$\\
+CBF, detected obstacles, no margin & $63.0\pm1.5\%$ & $35.3\%$ & $1.7\%$\\
+CBF, detected obstacles + margin $\varepsilon$ & $89.3\pm2.8\%$ & $\mathbf{0.2\%}$ & $10.5\%$\\
+\midrule
+Moving obstacles (speed 0.5): none $\to$ pixels + margin & $34.3\to65.5\%$ & $65.5\to7.2\%$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cbf} shows that the \emph{margin} is what makes the pixel-based filter safe (35.3\%$\to$0.2\%
+collisions). With moving obstacles 7.2\% collisions remain, all traceable to one-step look-ahead,
+velocity-estimation error or infeasible (relaxed) steps. An honest control: a policy that simply drives at
+the goal plus the same filter also reaches 93--96.5\%, so in this simple world the filter, not the learned
+policy, supplies most of the safety. This motivated the rest of the project: making the
+\emph{learned} vision-to-action policy itself better.
+
+\subsection{Phase 3 -- Comparison study and representations (lidar task)}\label{sec:phase3}
+To compare IL algorithms on a harder, randomised task we built a lidar version (random endpoints,
+8 obstacles) and trained BC, DAgger, PPO-GAIL and AIRL with 3 seeds each. On the locked test set:
+expert 95.0\%, straight-to-goal 33.5\%, BC $52.0\pm0.7\%$, DAgger $55.5\pm1.8\%$ (significant in 1 of 3
+seeds), GAIL $52.0\pm3.3\%$ (final iterate 31.7\%), AIRL $45.7\pm7.0\%$ (final 5.8\%). Every GAIL/AIRL
+attempt was kept and analysed: survival/termination bias of positive/negative rewards, absorbing-state
+handling, warm-start erosion, and 3\,M-step runs reaching only $\sim$17\%. In a density sweep (3$\to$15
+obstacles) all learners fall from $\sim$85\% to $\sim$15--20\% while the expert keeps 78\%.
+For representations, we replaced the MSE head with a \emph{classifier} over velocity bins (to rule out
+averaging of ``pass left'' and ``pass right''): visual BC improved slightly ($57.3\to60.8\%$, not
+significant per seed) and lidar BC did not. A consistent picture emerged: on both tasks, every method
+stops 35--45 points below the expert.
+
+\subsection{Phase 4 -- Diagnosing why the learned policy trails the expert}\label{sec:diag}
+Instead of trying more algorithms blindly, we ran a set of controlled diagnostics (all on dev scenes,
+never the test set); Table~\ref{tab:diag} lists them.
+
+\begin{table}[h]
+\centering\small
+\caption{Diagnostic experiments and verdicts.}
+\label{tab:diag}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}Y L{2.9cm}@{}}
+\toprule
+Hypothesis & Test and key result & Verdict\\
+\midrule
+Pipeline bug & Replay all 450 demos through the training/eval code: observations, pixels and labels bit-identical & Ruled out\\
+Too little capacity & Train on 1/5/20 demos: reproduced almost exactly; \emph{but} full BC solves only 52.8\% (lidar) / 81.6\% (visual) of its \emph{own training scenes} & Ruled out; points to closed-loop drift\\
+Obstacle not visible & Struck obstacle visible in the final steps of every lidar collision (median 4\,px in images) & Ruled out\\
+Mode averaging (MSE) & 9--12\% of collisions; classifier head no significant gain & Minor\\
+Too little data & Scaling 25--800 (lidar) / 50--1000 (visual) demos: $+4$--$5$ points per doubling, flattening at 63--65\% (Fig.~\ref{fig:scale}a) & Partial\\
+Observation quality & 128-ray lidar $+3$ points; exact object lists \emph{worse} (33--38\%) & Minor\\
+\textbf{Compounding error} & 58--66\% of collisions are late errors in states the expert never visits; the expert recovers from 10 steps before impact in 93--99\% of them (Fig.~\ref{fig:diag}) & \textbf{Main cause}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The \emph{failure-moment analysis} (Fig.~\ref{fig:diag}) labelled every collision by re-simulating it:
+perturbing BC's input to detect mode flips/averaging, and letting the expert take over $k$ steps before
+impact. BC's action error on its own trajectory in the last 10 steps (0.38--0.47) is 2--3$\times$ its error on
+the expert's own near-obstacle states (0.12--0.19), and the latest recoverable point is a median of only
+2 steps before impact. The policy imitates well where the expert has been, then drifts into unfamiliar
+states close to obstacles and fails to steer away in time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/diagnostics.pdf}
+\caption{Failure-moment analysis on dev scenes (3 seeds). (a) Cause of each collision. (b) Fraction of
+collisions the expert avoids if it takes over $k$ steps before impact: most errors are recoverable, but
+only late.}
+\label{fig:diag}
+\end{figure}
+
+\subsection{Phase 5 -- Remedies for the vision-to-action policy}\label{sec:remedies}
+\textbf{More data.} With the same recipe, visual BC rises $35.0\to42.2\to54.8\to62.5\to64.5\%$ for
+50/100/250/500/1000 demos; the last doubling adds only 2 points, and it still solves only 91\% of its own
+training scenes. \textbf{A safer teacher.} The expert's 0.05 margin is below half a pixel, so we re-collected
+demos with margins 0.1/0.2/0.3 (expert success 99.5/95/91\%, path length almost unchanged). BC improves from
+54.8\% to 58.8/59.3\% at 0.2/0.3 with every seed better, worth about half a data doubling.
+\textbf{Visual DAgger.} Starting from BC-1000, 3 rounds of 250 learner rollouts labelled by the expert
+($\approx$18\,k frames each), fine-tuning 10 epochs per round: dev success $64.5\to68.2\%$ after round 1,
+then a plateau. A \textbf{fine-tune-only control} (same 10 epochs on the demos alone) reached 66.5\%, so most
+of DAgger's gain came from extra training; its own contribution ($\approx+1.7$ points) is consistent across seeds
+but small. Fig.~\ref{fig:scale}(a) puts all of these on one axis.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{figures/scaling_combined.png}\caption{Success vs number of expert-labelled episodes (dev).}\end{subfigure}\hfill
+\begin{subfigure}{0.50\textwidth}\includegraphics[width=\linewidth]{figures/test_summary.pdf}\caption{Locked test set, with and without the CBF filter.}\end{subfigure}
+\caption{(a) Both observation types plateau at 63--65\% while the experts are at 99--100\%; a safer teacher
+and DAgger add a few points. (b) Final evaluation: the improved policies raise raw success from 57\% to 71\%,
+and with the pixel-based CBF the best policy reaches 96.5\% (bars: sd over 3 seeds).}
+\label{fig:scale}
+\end{figure}
+
+\subsection{Phase 6 -- Final evaluation on the locked test set}\label{sec:final}
+Each new policy was evaluated on the locked test set exactly once (Fig.~\ref{fig:scale}b, Table~\ref{tab:final}).
+BC-1000 and DAgger are significantly better than the original BC in every seed ($p\le0.014$), whereas the
+margin-0.3 policy is consistently better but not significant per seed ($p=0.07$--$0.17$). DAgger's lead over its
+own starting point BC-1000 is not significant ($p=0.17$--$0.86$), in line with the control above. With the
+CBF from pixels every policy is nearly collision-free, and better base policies need the filter less:
+timeouts under the filter drop from 10.5\% (BC-250) to 3.0\% (DAgger). The learned policy and the filter are
+therefore complementary. The density sweep (Fig.~\ref{fig:gail}b) shows the same ranking at every density,
+and Fig.~\ref{fig:gallery} shows a typical case fixed by the improved policy.
+
+\begin{table}[h]
+\centering\small
+\caption{Locked test set (200 scenes $\times$ 3 seeds). Paired McNemar vs BC-250 without filter.}
+\label{tab:final}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Policy & No filter (\%) & 95\% CI & Coll.\ (\%) & CBF, pixels+$\varepsilon$ & CBF, true geom.\\
+\midrule
+BC, 250 demos (original) & $57.3\pm1.7$ & [53.3, 61.2] & 42.0 & $89.3\pm2.8$ & $94.7\pm1.9$\\
+PPO-GAIL (dev-selected) & $56.5\pm2.9$ & [52.5, 60.4] & 42.5 & $89.0\pm3.6$ & $94.5\pm1.8$\\
+BC, 250 demos, margin 0.3 & $63.2\pm1.0$ & [59.2, 66.9] & 36.3 & $94.2\pm1.9$ & $97.0\pm1.5$\\
+BC, 1000 demos & $68.3\pm1.3$ & [64.5, 71.9] & 31.3 & $94.8\pm0.2$ & $97.8\pm0.5$\\
+\textbf{DAgger (BC-1000 + 750 roll.)} & $\mathbf{70.7\pm0.9}$ & [66.9, 74.2] & \textbf{29.2} & $\mathbf{96.5\pm0.4}$ & $\mathbf{99.2\pm0.2}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/gallery_row.png}
+\caption{Dev scene 40005: the original BC (left) cuts too close and collides (circle); the VO expert (centre)
+and the improved DAgger policy (right) pass the obstacle and reach the goal (star).}
+\label{fig:gallery}
+\end{figure}
+
+%================ 5 DISCUSSION =================
+\section{Iterations, testing and fixes}\label{sec:iter}
+The results above are the end of many iterations. Each finding raised the next question
+(Fig.~\ref{fig:timeline}). No change was kept until a regression test, a reproduction of an earlier number,
+or a control experiment had confirmed it. Table~\ref{tab:iter} lists the most important iterations in each
+direction, including those that did not work.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=4mm,
+  st/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,text width=2.45cm,minimum height=1.25cm,fill=#1!10},
+  ar/.style={-{Stealth[length=1.8mm]},thick}]
+\node[st=red] (a) {\textbf{1. GAIL validation}\\GAIL $\approx$ BC; discriminator collapses};
+\node[st=green,right=of a] (b) {\textbf{2. CBF filter}\\collisions 42\%$\to$0.2\% from pixels};
+\node[st=gray,right=of b] (c) {\textbf{3. Control}\\go-to-goal + CBF is as good: the filter does the work};
+\node[st=blue,right=of c] (d) {\textbf{4. IL comparison}\\BC, DAgger, GAIL, AIRL all plateau 35--45\pp below expert};
+\node[st=orange,right=of d] (e) {\textbf{5. Diagnostics}\\7 tests: compounding error is the main cause};
+\node[st=violet,right=of e] (f) {\textbf{6. Fixes}\\data, safer teacher, DAgger: 57\%$\to$71\% (97\% with CBF)};
+\draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d); \draw[ar] (d)--(e); \draw[ar] (e)--(f);
+\end{tikzpicture}}
+\caption{How the project evolved: each result changed the direction of the next phase.}
+\label{fig:timeline}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Main iterations and fixes, by direction (problem $\to$ what was tried $\to$ outcome).}
+\label{tab:iter}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{1.75cm}L{4.4cm}YL{3.4cm}@{}}
+\toprule
+Direction & Problem found & Iterations / fix & Outcome\\
+\midrule
+Adversarial IL & GAIL/AIRL loiter under a positive reward and end episodes early under a negative one; noisy PPO erodes the BC warm start & Logit vs positive reward, DAC absorbing states, BC warm start, critic warm-up, lr $3{\cdot}10^{-4}\!\to\!3{\cdot}10^{-5}$, $\log\sigma$ $-0.5\!\to\!-1.5$, 3\,M-step runs & Stable, but never above BC; best checkpoint chosen on dev; every attempt reported\\
+GAIL validation & Earlier runs stopped at iteration 20, hiding the decline & Full 80 iterations $\times$ 3 seeds, $\beta_{\text{BC}}$ ablation, discriminator logging & Collapse mechanism identified\\
+CBF numerics & Active constraint violated; rare closed-loop collisions & Keep action in float64; 1\,mm numerical buffer & 0 collisions with true geometry\\
+CBF solver & OSQP install stalled; overflow with near-parallel constraints & Exact 2-D active-set solver, drop far vertices; OSQP kept as test oracle & 0.4\,ms per QP, matches OSQP\\
+Moving obstacles & Collisions without any constraint relaxation & Found that wall-bounce clamping changes the true velocity; exact per-step velocities + regression test & 0 unrelaxed collisions\\
+Perception & Pixel CBF still 35\% collisions; corrupted labels; GPU (MPS) crash & Calibrated margin $\varepsilon_p$ (99th pct); removed flip augmentation; float32 targets; near-obstacle sampling & 0.2\% collisions; recall 99.5\%\\
+Expert & 20\,ms per step made data collection and DAgger slow & Vectorised safety check and scoring & 10$\times$ faster, 0 action differences in 8{,}251 steps\\
+Statistics & Pooled McNemar overstated DAgger's gain on lidar & Per-seed paired tests, Wilson CIs, locked test used once & DAgger significant in 1/3 seeds only\\
+Diagnostics & Smoke test showed an unfair error baseline; sorted object list scored below lidar & Compare with BC's error on the expert's \emph{near-obstacle} states; added fixed-order expert-input arm & Fair baseline; representation, not information, limits object-list MLPs\\
+Visual fixes & Larger margins can make the expert fail; DAgger gain might be extra training & Expert-only check before collecting; fine-tune-only control & Margin +4\pp; DAgger's own gain $\approx$\,+1.7\pp\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Testing.} The unit-test suite grew from 9 to 48 tests. They cover CBF constraint satisfaction,
+optimality against OSQP and closed-loop safety; unchanged static behaviour of the environment and correct
+wall bounces; detector target encoding and decoding and tracker velocity; the IL models; and the McNemar and
+Wilson statistics. Every refactor was checked for \emph{bit-identical} behaviour: the vectorised expert, the
+dynamic environment in static mode, and the 1000-demo dataset, whose first 250 episodes equal the original
+data. Before any new experiment, the old number was reproduced first: the scaling study reproduces visual
+BC's 54.8\% exactly, and the classifier-head study reproduces the MSE rows (57.3\%, 52.0\%). Model selection
+used dev scenes only.
+
+\section{Discussion}\label{sec:discussion}
+\textbf{Agreement with the literature.} Our diagnostics reproduce, in a controlled setting, the central
+observation of the reviewed papers: a vision policy cloned from a privileged expert imitates the expert well
+on the expert's own states but fails in closed loop, because of compounding error~\cite{ross2011dagger}. The
+fixes that work in those papers (on-policy expert labels, RL fine-tuning with a stable critic, temporal
+context, auxiliary representation losses) all target this same problem. Our results add two practical points.
+First, the \emph{dose} of on-policy data matters. A cheap, fine-tuned DAgger gave only $\approx$2 points, and
+its gain is easy to confuse with extra training unless a control is run. Second, adversarial IL is fragile
+when the discriminator wins or stays at chance. Both the agile-flight and RAPID papers spend considerable
+design effort to avoid this.
+\textbf{Safety layer vs learned policy.} The CBF filter supplies a guarantee that no learned policy here
+reaches. Because its margin is calibrated from measured detector errors, it works from pixels. Still, the
+learned policy matters: better policies need fewer interventions and time out less (10.5\%$\to$3.0\%), so the two
+are complementary~\cite{ames2019cbf}.
+\textbf{Limitations.} The world is 2-D, rendered and fully observed from above, with circular obstacles. The
+policy uses a single frame, so it cannot see obstacle motion. Dev results use 200 scenes, which gives about
+$\pm7$-point intervals on a single rate. Nearby checkpoints differ by 3--6 points, so small differences
+should be read with care. The expert is not perfect in dense scenes (91\% at 10 obstacles). The visual DAgger
+was a fast fine-tuning variant, not textbook DAgger.
+
+
+%================ 6 CONCLUSION =================
+\section{Conclusion and future work}
+The project met the proposed goals (multi-seed validation of PPO-GAIL, robustness and scalability
+studies, a comparison against the VO expert and BC, a CBF safety extension and alternative representations)
+and went further in the direction of vision-to-action learning. The main findings are:
+(1) BC-regularised PPO-GAIL does not improve on BC here because its discriminator collapses;
+(2) a CBF filter with a calibrated perception margin makes any of these policies nearly collision-free from
+pixels (0.2--0.5\% collisions);
+(3) the remaining gap between the learned policy and the expert is caused mainly by compounding error, not by
+bugs, capacity, visibility or the loss;
+(4) more data, a safer teacher and DAgger raise the raw vision-to-action policy from 57.3\% to 70.7\% and, with
+the filter, to 96.5\%.
+\textbf{Future work.} The results and the open problems in the reviewed literature suggest these directions:
+\begin{itemize}
+\item \emph{Closing the imitation gap:} a stronger DAgger (retrain from scratch, more weight on learner
+states, checkpoint selection by closed-loop success), DART-style noise injection while recording
+demonstrations, and RL fine-tuning of the student with a privileged critic, as in the agile-flight work.
+\item \emph{Temporal understanding:} a single frame cannot show obstacle motion; frame stacking or a recurrent
+or state-space encoder should reduce the remaining collisions with moving obstacles.
+\item \emph{Safety:} extend the one-step CBF to a multi-step (MPC-style) or high-order CBF, so that the filter
+can anticipate moving obstacles instead of reacting at the last step.
+\item \emph{Visual robustness and generalisation:} test under lighting changes, blur, noise and occlusion,
+and train one policy across layouts, densities and tasks (e.g.\ a set/attention encoder over objects).
+\item \emph{Sim-to-real and sample efficiency:} move the pipeline to a camera-equipped ground robot or drone
+in a realistic simulator (Gazebo/AirSim), using a privileged teacher and DAgger in simulation so that no
+risky RL is needed on hardware.
+\item \emph{Interpretability:} saliency or attention maps of the CNN, extending the failure-moment analysis,
+to show which image regions drive each action near obstacles.
+\end{itemize}
+
+\vspace{2pt}\noindent\textbf{Code and documentation.} All code, configs, run logs, tests and a step-by-step
+record of every experiment (including negative results) are available at
+\url{https://github.com/aaravsingla/Honors_project_monsoons_2026} (see \texttt{docs/record\_work.md} and
+\texttt{docs/add\_on.md}).
+
+\footnotesize
+\setlength{\bibsep}{1pt plus 0.5pt}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

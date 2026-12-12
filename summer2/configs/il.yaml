@@ -1,0 +1,43 @@
+# IL comparison (Entry 2). FINAL configuration (frozen 2026-10-10, chosen on dev scenes only).
+# Every change from the first attempt is annotated inline and explained in docs/BUILD_LOG.md Part B.
+common:
+  hidden: 256
+  num_obstacles: 8          # training density (design-time check: expert 97 %, straight-to-goal 32 %; locked test: 95 % / 33.5 %)
+  dev_scenes: 100           # model selection only; the locked test set is never used for selection
+
+bc:
+  epochs: 100
+  batch_size: 256
+  learning_rate: 0.001
+  val_fraction: 0.1          # split by EPISODE, not by frame
+
+dagger:
+  iterations: 10
+  episodes_per_iteration: 20 # learner rollouts per iteration, every visited state labelled by the VO expert
+  epochs: 60                 # retrain from scratch on the aggregate dataset each iteration
+  batch_size: 256
+  learning_rate: 0.001
+
+adversarial:                 # shared by GAIL and AIRL
+  iterations: 400           # attempt 1: 300 (from scratch)
+  num_envs: 16
+  steps_per_env: 128         # 2048 transitions per iteration
+  gamma: 0.99
+  gae_lambda: 0.95
+  ppo_epochs: 10
+  minibatch_size: 256
+  clip_ratio: 0.2
+  learning_rate: 0.00003    # attempt 1-3: 0.0003; lowered for BC fine-tuning (BUILD_LOG B7)
+  value_coef: 0.5
+  entropy_coef: 0.0
+  max_grad_norm: 0.5
+  target_kl: 0.02
+  initial_log_std: -1.5     # attempt 1-2: -0.5; smaller exploration noise around the BC mean
+  discriminator_learning_rate: 0.0003
+  discriminator_updates: 4   # passes over the policy batch per iteration
+  gradient_penalty: 10.0     # zero-centred R1 penalty on expert samples
+  evaluation_interval: 20
+  absorbing: false          # tried in attempt 2-3 (DAC absorbing state), not adopted; BUILD_LOG B5
+  reward_type: logit        # logit = log D - log(1-D); positive = -log(1-D)
+  bc_warm_start: true       # attempt 1-2: false (from scratch); see BUILD_LOG B6-B7
+  critic_warmup_iterations: 10  # attempt 1-2: 0

@@ -1,0 +1,158 @@
+% Draft paper for the IL comparison (Entry 2). Compile with pdflatex (e.g. on Overleaf; upload this
+% file plus the PNGs from ../runs/il/benchmark/). Every number is copied from
+% runs/il/benchmark/results.md; the development history is in docs/BUILD_LOG.md (Part B).
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\graphicspath{{../runs/il/benchmark/}{./}}
+\title{When Does Interaction Help Imitation? A Controlled Comparison of BC, DAgger, GAIL and AIRL for Obstacle Avoidance\\[2pt]\large Draft --- \today}
+\author{Aarav Singla\\IIIT Hyderabad}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare four imitation-learning (IL) algorithms---Behaviour Cloning (BC), DAgger, GAIL and AIRL---on
+continuous-control 2-D navigation among static obstacles, all imitating the same Velocity-Obstacle expert.
+Unlike an earlier version of this study, the task is designed so that a policy which ignores obstacles fails
+(random start and goal; 33.5\% success for ``drive straight at the goal''), and the policy observes a lidar
+scan that remains valid as obstacle density changes. With 200 demonstrations, three training seeds per method
+and a locked 200-scene test set, BC reaches $52.0\pm0.7\%$ success against the expert's 95\%. DAgger adds a
+small improvement ($55.5\pm1.8\%$) that is significant in only one of three seeds. Adversarial methods do not
+improve on BC: trained from scratch they barely learn within 0.6--3M environment steps, and warm-started from
+BC they erode it (final iterates: GAIL $31.7\%$, AIRL $5.8\%$); dev-set selection returns early checkpoints close
+to the BC initialisation. AIRL nevertheless recovers a goal-centred reward. Under an obstacle-density shift
+(3--15 obstacles, trained at 8) all learners degrade alike while the expert only falls from 100\% to 78\%. We document the
+failure modes encountered (termination and survival bias, absorbing-state variance) and the protocol used to
+avoid selection on test data.
+\end{abstract}
+
+\section{Introduction}
+Imitation learning trains a policy from expert demonstrations without a hand-designed reward. Offline BC
+\cite{pomerleau1989} treats this as supervised regression and suffers from compounding errors once the learner
+leaves the expert's state distribution \cite{ross2011}. DAgger \cite{ross2011} counters this by querying the
+expert on learner-visited states; adversarial methods such as GAIL \cite{ho2016} and AIRL \cite{fu2018} instead
+match the expert's state--action distribution through environment interaction, with AIRL additionally recovering
+a reward function (inverse RL \cite{ng2000}).
+
+Which of these trade-offs pays off in a concrete control task is an empirical question. This report asks it
+under a protocol designed to make the answer trustworthy: a task where avoidance is necessary, an observation
+that does not break under distribution shift, identical evaluation scenes for every method, multiple training
+seeds, model selection on a separate dev set, and paired significance tests.
+
+\paragraph{Contributions.} (i) A navigation benchmark where the no-avoidance baseline fails and density shift is
+testable; (ii) a seeded comparison of BC, DAgger, GAIL and AIRL with paired statistics; (iii) a documented
+negative result for adversarial IL, with the failure modes we hit and the fixes we tried.
+
+\section{Task and protocol}
+\paragraph{Environment.} A $10\times10$ world with a point robot (radius 0.25) obeying $p_{k+1}=p_k+u_k\Delta t$,
+$\Delta t=0.15$\,s, $\|u\|\le1$, and circular static obstacles (radius 0.35--0.70). Start and goal are sampled
+uniformly in $[1,9]^2$ at least 6 apart; an episode succeeds within 0.35 of the goal, fails on collision, and
+times out after 300 steps.
+\paragraph{Observation.} 32 lidar ranges at fixed world angles (range 5, normalised), the goal vector and the
+goal distance (35-D). Every obstacle is observable at any density.
+\paragraph{Expert.} A sampling-based Velocity-Obstacle controller \cite{fiorini1998} with privileged geometry
+(2\,s horizon; 289 candidate velocities scored by goal progress, deviation and clearance).
+\paragraph{Training density.} We measured expert and straight-to-goal success at 5--15 obstacles and chose 8,
+where the expert succeeds 97\% (measurement scenes) and the baseline 32\%.
+\paragraph{Data and splits.} 200 successful expert episodes (11{,}208 pairs). Disjoint seed bands: dev (100
+scenes, model selection only), locked test (200 scenes, evaluated once), density sweep (100 scenes per density).
+
+\section{Methods}
+All policies are MLPs ($2\times256$, tanh).
+\textbf{BC}: MSE on expert pairs, 100 epochs, best validation MSE on an episode-level split.
+\textbf{DAgger}: iteration 0 is BC; then 10 iterations of 20 learner episodes, expert labels on every visited
+state, aggregation and retraining from scratch.
+\textbf{GAIL}: PPO \cite{schulman2017} with a tanh-Gaussian policy and reward
+$\log D-\log(1-D)$ from a state--action discriminator with a zero-centred gradient penalty.
+\textbf{AIRL}: as GAIL but with $f(s,a,s')=g(s)+\gamma h(s')-h(s)$, so $g$ is a state-only recovered reward.
+\paragraph{Final adversarial recipe.} Both adversarial methods use the same recipe, chosen on dev scenes after
+the from-scratch variants failed (Section~\ref{sec:attempts}): actor initialised from BC (no BC loss afterwards),
+10 critic-only warm-up iterations, actor learning rate $3\times10^{-5}$, initial log-std $-1.5$, 400 iterations of
+2048 steps (819k steps). We report both the dev-selected and the final checkpoint.
+
+\section{Results}
+\begin{table}[t]\centering\small
+\caption{Locked test set (200 scenes, 8 obstacles). Mean $\pm$ std over 3 training seeds.}
+\label{tab:test}
+\begin{tabular}{lccc}\toprule
+Method & Success & Collision & Timeout\\\midrule
+VO expert (privileged) & 95.0 & 1.5 & 3.5\\
+Straight to goal & 33.5 & 66.5 & 0.0\\\midrule
+BC & $52.0\pm0.7$ & 48.0 & 0.0\\
+DAgger (dev-sel.) & $55.5\pm1.8$ & 44.5 & 0.0\\
+DAgger (final) & $54.5\pm3.9$ & 45.0 & 0.5\\
+GAIL (dev-sel.) & $52.0\pm3.3$ & 46.0 & 2.0\\
+GAIL (final) & $31.7\pm2.7$ & 64.2 & 4.2\\
+AIRL (dev-sel.) & $45.7\pm7.0$ & 40.2 & 14.2\\
+AIRL (final) & $5.8\pm1.6$ & 80.2 & 14.0\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{Held-out performance.} Table~\ref{tab:test}. Every dev-selected learner beats the no-avoidance baseline
+by 12--22 points (paired exact McNemar, pooled $p<10^{-7}$). Against BC, per-seed paired tests give: DAgger
+(dev-selected) $+6.5$, $+1.5$, $+2.5$ points ($p=0.01, 0.65, 0.30$); GAIL (dev-selected) $+4.5$, $-1.0$, $-3.5$
+(all n.s.); GAIL final $-16.5$ to $-24.5$ ($p<10^{-6}$ in every seed); AIRL final about $-45$ in every seed.
+Pooling seeds treats repeated scenes as independent and overstates significance (pooled DAgger vs BC: $p=0.0075$);
+we therefore read DAgger's gain as small and not robust.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{density_sweep.png}
+\caption{Success vs obstacle density (trained at 8; 100 scenes per density; shaded: $\pm$1 std over seeds).}
+\label{fig:density}\end{figure}
+
+\paragraph{Distribution shift.} Figure~\ref{fig:density}. From 3 to 15 obstacles BC falls from 84\% to 15\% and
+DAgger from 85\% to 17\%, while the expert only falls from 100\% to 78\%. BC and DAgger remain above the baseline at every density (AIRL falls below it at 3 obstacles, 66\% vs 70\%) but
+degrade at the same rate as each other: DAgger's on-policy data does not buy robustness to density shift.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{training_curves.png}
+\caption{Left: DAgger dev success per iteration (flat within dev noise). Middle: GAIL/AIRL dev success during
+training from the BC warm start (both erode). Right: discriminator balanced accuracy.}
+\label{fig:curves}\end{figure}
+
+\paragraph{Adversarial training erodes the BC initialisation.} Figure~\ref{fig:curves}. Dev success starts at the
+BC level and decays as soon as policy updates begin; the AIRL discriminator separates expert and policy more
+easily (balanced accuracy $\approx0.7$ vs $\approx0.55$--$0.6$ for GAIL) and its policy degrades faster.
+Dev-set selection consequently returns iterations 20--40, close to BC, which explains why ``dev-selected GAIL
+$\approx$ BC''.
+
+\paragraph{AIRL recovers a sensible reward.} The learned $g(s)$ (\texttt{airl\_reward\_map.png}) peaks around the
+goal and decreases away from it, so the failure lies in optimising a policy against a moving reward rather than in
+recovering the reward itself.
+
+\section{What we tried for adversarial IL}\label{sec:attempts}
+All attempts are retained with configurations and logs. (1) \emph{From scratch} (600k steps): 4--8\% dev success
+with most rollouts ending in collisions (57--86\% on average per run)---\emph{termination bias}: with mostly negative logit
+rewards, ending an episode early maximises return \cite{kostrikov2019}. (2) \emph{Always-positive reward}
+$-\log(1-D)$: collisions nearly vanish but timeouts reach 88\% (peak 100\%) (survival bias; the agent loiters). (3) \emph{Absorbing
+states} \cite{kostrikov2019}: the absorbing value $r_\text{abs}/(1-\gamma)$ amplified discriminator noise
+$100\times$ (swinging between $-79$ and $+375$). (4) \emph{BC warm start} (cf.~\cite{jena2020}) with standard
+learning rate: immediate erosion. (5) \emph{3M steps from scratch}: GAIL climbs slowly to 17\%; AIRL stays below
+8\%. (6) \emph{Warm start with $10\times$ lower actor learning rate}: slow erosion (GAIL) or collapse (AIRL); adopted
+as the final recipe because it is best on dev.
+
+\section{Limitations and next steps}
+A 2-D point-mass simulator with an ideal lidar and static obstacles; one expert and one dataset size; adversarial
+methods tuned within a small compute budget and without spectral normalisation or replay-buffer discriminators;
+no compounding-error analysis yet. Next steps: a demonstration-count scaling study, trajectory-level
+compounding-error measurements for BC vs DAgger, moving obstacles, and stronger adversarial stabilisers.
+
+\section{Conclusion}
+On a task where imitation must actually produce avoidance, BC is a strong baseline; expert queries on learner
+states (DAgger) add a few points at best, and adversarial distribution matching does not improve on BC within our
+budget---it erodes a BC initialisation and learns slowly from scratch, despite AIRL recovering a sensible reward.
+The dominant gap is between the privileged expert and all learners, and it widens under density shift.
+
+\begin{thebibliography}{9}\small
+\bibitem{pomerleau1989} D.~Pomerleau. ALVINN: An autonomous land vehicle in a neural network. NeurIPS, 1989.
+\bibitem{ross2011} S.~Ross, G.~Gordon, D.~Bagnell. A reduction of imitation learning and structured prediction to no-regret online learning. AISTATS, 2011.
+\bibitem{ho2016} J.~Ho, S.~Ermon. Generative adversarial imitation learning. NeurIPS, 2016.
+\bibitem{fu2018} J.~Fu, K.~Luo, S.~Levine. Learning robust rewards with adversarial inverse reinforcement learning. ICLR, 2018.
+\bibitem{ng2000} A.~Ng, S.~Russell. Algorithms for inverse reinforcement learning. ICML, 2000.
+\bibitem{schulman2017} J.~Schulman et al. Proximal policy optimization algorithms. arXiv:1707.06347, 2017.
+\bibitem{kostrikov2019} I.~Kostrikov et al. Discriminator-actor-critic: Addressing sample inefficiency and reward bias in adversarial imitation learning. ICLR, 2019.
+\bibitem{fiorini1998} P.~Fiorini, Z.~Shiller. Motion planning in dynamic environments using velocity obstacles. IJRR, 1998.
+\bibitem{jena2020} R.~Jena, C.~Liu, K.~Sycara. Augmenting GAIL with BC for sample efficient imitation learning. CoRL, 2020.
+\end{thebibliography}
+\end{document}

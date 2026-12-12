@@ -1,0 +1,52 @@
+# BC-regularized PPO-GAIL, FINAL multi-seed configuration.
+#
+# This is the configuration used for the reported final results. It is identical
+# in algorithm to gail_ppo_warm_v3.yaml (KL early-stopping + BC anchor +
+# per-rollout reward standardisation) but fixes three evidentiary weaknesses of
+# the earlier 20-iteration development runs:
+#
+#   1. Training budget: 80 iterations x 1024 rollout steps (~82k environment
+#      steps) instead of 20 x 512 (~10k). The earlier budget was too small to
+#      support any claim about on-policy adversarial imitation.
+#   2. Checkpoint selection: selection/eval now uses the 200-episode dev set
+#      (data/expert_dev200) instead of a 50-episode dev set whose +/-14pp noise
+#      band was wider than the effect being measured.
+#   3. Seeds: run at seeds 42/43/44 with disjoint rollout scene bands
+#      (--train-seed-start 20000/22000/24000) so success rate can be reported as
+#      mean +/- std rather than a single point estimate.
+#
+# The locked test set (data/expert_test200) is never used for selection.
+data:
+  expert_root: data/expert_train
+  dev_root: data/expert_dev200
+  test_root: data/expert_test200
+
+model:
+  image_channels: 3
+  action_dim: 2
+  action_scale: 1.0
+  feature_dim: 256
+
+training:
+  seed: 42
+  device: auto
+  iterations: 80
+  rollout_steps: 1024
+  train_seed_start: 20000
+  num_obstacles: 5
+  learning_rate: 0.00002
+  discriminator_learning_rate: 0.0001
+  ppo_epochs: 2
+  discriminator_updates: 2
+  minibatch_size: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.001
+  bc_coef: 2.0
+  target_kl: 0.05
+  normalize_rewards: true
+  initial_log_std: -2.0
+  max_grad_norm: 0.5
+  evaluation_interval: 5

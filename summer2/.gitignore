@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/expert_train/
+data/expert_test/
+runs/
+*.pt
+*.pth
+*.npz
+*.csv
+*.png
