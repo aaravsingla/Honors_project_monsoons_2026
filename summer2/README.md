@@ -10,12 +10,14 @@ A small, fully reproducible 2-D simulation study:
 
 | Question | Answer (details in [docs/RESULTS.md](docs/RESULTS.md)) |
 |---|---|
-| Does PPO-GAIL beat visual BC? | No. 56.5 % vs 57.3 % (n.s., 3 seeds); the discriminator collapses, and the final GAIL iterate drops to 10 %. |
+| Does PPO-GAIL beat visual BC? | No. 56.5 % vs 57.3 % (n.s., 3 seeds), and the final GAIL iterate drops to 10 %. The cause (found in Dec 2026, [docs/VISUAL_GAIL_DIAGNOSIS.md](docs/VISUAL_GAIL_DIAGNOSIS.md)) was critic gradients through the shared CNN encoder. Fixed: final 57.8 ± 2.4 % (≈ BC), but a random-reward control does as well, so the pixel discriminator adds nothing. |
 | Does the CBF filter make the learned policies safe? | Yes, under stated assumptions. BC collisions fall from 42 % to 0 % with true geometry, and to 0.2 % from pixels plus a measured error margin. |
 | Is it real-time? | The full image → policy → detector → QP loop takes about 11 ms (≈ 90 Hz) on a laptop CPU or GPU. |
 | Does a classification head (instead of MSE) fix BC? | Not substantially. Visual BC 57.3 % → 60.8 % (higher in 3/3 seeds, not significant per seed); lidar BC 52.0 % → 48.7 % (n.s.). See [docs/RESULTS.md](docs/RESULTS.md) §6. |
 | Then why is BC ~40 points below the expert? | Not a bug, capacity or visibility. Mostly compounding error: BC tracks the expert on expert states, drifts, and fails to steer away 1–2 steps before impact (58–66 % of collisions). Lidar BC solves only 52.8 % of its own training scenes; 4× more demos give only 54 → 63 %; better observations give at most +3. See [docs/record_work.md](docs/record_work.md). |
 | BC vs DAgger vs GAIL vs AIRL (lidar, random start/goal)? | BC 52 %, DAgger 55.5 % (small, not robust), GAIL 52 % (≈ BC), AIRL 46 %; expert 95 %, no-avoidance baseline 33.5 %. Adversarial training erodes BC. See [docs/IL_COMPARISON.md](docs/IL_COMPARISON.md). |
+| Why did GAIL/AIRL erode BC on lidar, and can it be fixed? | Recipe faults, not bugs: a near-noise discriminator reward (GP 10), no BC anchor, termination bias. Fixed recipe: = BC at 200 demos, +12 pp over BC with 5–10 demos; DAgger still best. See [docs/GAIL_AIRL_DIAGNOSIS.md](docs/GAIL_AIRL_DIAGNOSIS.md) and [`../gail_airl_fixed/`](../gail_airl_fixed/README.md). |
+| Does on-policy data (DAgger) help the visual policy? | Yes, with an equal-budget design (DAgger v2): 72.5 ± 1.1 % vs BC 57.3 % and vs the same pipeline on demos only 65.3 % (both 3/3 seeds significant); vs BC-1000 68.3 %, +4 n.s. See [docs/RESULTS.md](docs/RESULTS.md) and BUILD_LOG E8. |
 
 ## Documentation
 
@@ -26,6 +28,8 @@ A small, fully reproducible 2-D simulation study:
 | [docs/record_work.md](docs/record_work.md) | Why BC trails the expert: diagnostic tests 1–5 (no bug; mostly compounding error) |
 | [docs/CBF_SAFETY_FILTER.md](docs/CBF_SAFETY_FILTER.md) | The safety layer: math, proofs, assumptions, limitations, results |
 | [docs/IL_COMPARISON.md](docs/IL_COMPARISON.md) | IL comparison (BC / DAgger / GAIL / AIRL): task, protocol, results, interpretation |
+| [docs/GAIL_AIRL_DIAGNOSIS.md](docs/GAIL_AIRL_DIAGNOSIS.md) | Why lidar GAIL/AIRL failed: probes, literature check, fixes (runs in `../gail_airl_fixed/`) |
+| [docs/VISUAL_GAIL_DIAGNOSIS.md](docs/VISUAL_GAIL_DIAGNOSIS.md) | Why visual PPO-GAIL collapsed (shared encoder) and the fixed recipe |
 | [docs/BUILD_LOG.md](docs/BUILD_LOG.md) | **Interview prep:** every failure, retry, design change and fix, as short stories |
 | [report/il_comparison_paper.tex](report/il_comparison_paper.tex) | Draft paper for the IL comparison (compile on Overleaf) |
 | [docs/CODE_GUIDE.md](docs/CODE_GUIDE.md) | What each module and script does, and how they connect |
@@ -39,11 +43,12 @@ A small, fully reproducible 2-D simulation study:
 summer2/
 ├── src/            library code (env, expert, models, PPO buffer, CBF filter, perception, ...)
 ├── scripts/        command-line entry points (collect, train, evaluate, benchmark, plot, time)
-├── tests/          pytest suite, 47 tests (incl. numerical checks of every CBF guarantee)
-├── configs/        bc.yaml, bc_cls.yaml, gail_ppo_final.yaml (visual), il.yaml (IL comparison, final + history)
+├── tests/          pytest suite, 52 tests (incl. numerical checks of every CBF guarantee)
+├── configs/        bc.yaml, bc_cls.yaml, gail_ppo_final.yaml + gail_ppo_fixed.yaml (visual), il.yaml (IL comparison)
 ├── data/           visual demos: expert_train (250), expert_dev200, expert_test200 (locked);
 │                   il/ (lidar demos + dev / locked-test / sweep scene lists)
-├── runs/           checkpoints, logs and generated results (see runs/README.md)
+├── runs/           generated results (see runs/README.md); only tables, JSON, figures and logs
+│                   are in git, checkpoints and rollout data stay local
 ├── docs/           documentation (above)
 └── report/         il_comparison_paper.tex (draft paper, IL comparison). The submitted
                     summer report is ../journey/4_summer_project_submission/ (PDF); its
@@ -57,7 +62,7 @@ cd summer2
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt   # numpy, torch, matplotlib, pyyaml, pytest, scipy, osqp
-python -m pytest -q                         # 47 tests, ~15 s
+python -m pytest -q                         # 52 tests, ~10 s
 ```
 
 ## Reproducing everything
@@ -96,6 +101,12 @@ for s in 0 1 2; do
 done
 python -m scripts.benchmark_action_head --task visual --workers 9   # -> runs/action_head/visual/
 python -m scripts.benchmark_action_head --task lidar  --workers 9   # needs the hard-label and sigma-sweep runs too (runs/README.md)
+
+# 7. Dec 2026: fixed visual GAIL (+ random-reward control) and equal-budget visual DAgger v2
+bash scripts/run_gail_fixed.sh               # -> runs/gail_fixed_s*/ ; benchmark: runs/benchmark_gail_fixed/
+bash scripts/run_dagger_v2.sh                # DAgger v2, demos-only control, BC + shift
+python -m scripts.benchmark_dagger           # -> runs/benchmark_dagger_v2/
+# Lidar GAIL/AIRL fixed recipe and demo-scaling sweep: see ../gail_airl_fixed/README.md
 ```
 
 Single runs and quick checks:
@@ -149,6 +160,9 @@ iterations ≈ 10–12 min per seed; detector training ≈ 35 min; CBF benchmark
   (expert 95 %).
 - **Classification head: σ was chosen on lidar dev scenes and reused for visual BC.** Hard
   labels and other σ values are kept in `runs/il_cls/` and `runs/action_head_attempts/`.
+- **Fixed visual GAIL ≈ BC, and a random-reward control does as well**, so the gain is BC
+  fine-tuning, not the discriminator. **DAgger v2 vs BC-1000 (+4 pp) is not significant per
+  seed**: do not claim DAgger beats more demonstrations.
 - **This is a synthetic 2-D simulation**, with a top-down camera and the robot's own position
   taken from the simulator. It is not a real-robot result.
 

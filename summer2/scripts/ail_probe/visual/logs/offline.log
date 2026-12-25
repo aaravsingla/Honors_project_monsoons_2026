@@ -1,0 +1,9 @@
+BC-init stochastic rollouts: success 0.66, 4898 frames; expert frames 8000
+action norms: expert mean 0.885 max 1.000 | policy mean 0.893, frac>1 0.349
+variant | held-out balanced acc | crash gap (logit) | logit std
+  as trained: 160 steps    acc 0.540 | gap +1.09 | std 2.05
+  1500 steps               acc 0.717 | gap +0.73 | std 10.33
+  1500 + random shift      acc 0.611 | gap +0.33 | std 14.12
+  1500 state-only          acc 0.684 | gap +0.80 | std 10.60
+  1500 action-only         acc 0.536 | gap -0.05 | std 0.14
+  1500 + shift + GP10      acc 0.505 | gap +0.65 | std 1.16

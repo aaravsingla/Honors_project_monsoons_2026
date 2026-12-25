@@ -1,0 +1,234 @@
+{
+  "methods": {
+    "bc": {
+      "aggregate": {
+        "collision": {
+          "max": 0.42,
+          "mean": 0.42,
+          "min": 0.42,
+          "n_seeds": 1,
+          "per_seed": [
+            0.42
+          ],
+          "std": 0.0
+        },
+        "success": {
+          "max": 0.58,
+          "mean": 0.58,
+          "min": 0.58,
+          "n_seeds": 1,
+          "per_seed": [
+            0.58
+          ],
+          "std": 0.0
+        },
+        "timeout": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n_seeds": 1,
+          "per_seed": [
+            0.0
+          ],
+          "std": 0.0
+        }
+      },
+      "per_seed": {
+        "42": {
+          "collision": 84,
+          "collision_ci95": [
+            0.3537,
+            0.4893
+          ],
+          "collision_rate": 0.42,
+          "episodes": 200,
+          "mean_path_length": 8.580126892272382,
+          "mean_steps_success": 84.4396551724138,
+          "success": 116,
+          "success_ci95": [
+            0.5107,
+            0.6463
+          ],
+          "success_rate": 0.58,
+          "timeout": 0,
+          "timeout_rate": 0.0
+        }
+      }
+    },
+    "expert": {
+      "aggregate": null,
+      "per_seed": {},
+      "summary": {
+        "collision": 0,
+        "collision_ci95": [
+          0.0,
+          0.0188
+        ],
+        "collision_rate": 0.0,
+        "episodes": 200,
+        "mean_path_length": 11.179087906312198,
+        "mean_steps_success": 84.175,
+        "success": 200,
+        "success_ci95": [
+          0.9812,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "timeout": 0,
+        "timeout_rate": 0.0
+      }
+    },
+    "gail_dev_selected": {
+      "aggregate": {
+        "collision": {
+          "max": 0.35,
+          "mean": 0.35,
+          "min": 0.35,
+          "n_seeds": 1,
+          "per_seed": [
+            0.35
+          ],
+          "std": 0.0
+        },
+        "success": {
+          "max": 0.64,
+          "mean": 0.64,
+          "min": 0.64,
+          "n_seeds": 1,
+          "per_seed": [
+            0.64
+          ],
+          "std": 0.0
+        },
+        "timeout": {
+          "max": 0.01,
+          "mean": 0.01,
+          "min": 0.01,
+          "n_seeds": 1,
+          "per_seed": [
+            0.01
+          ],
+          "std": 0.0
+        }
+      },
+      "per_seed": {
+        "42": {
+          "collision": 70,
+          "collision_ci95": [
+            0.2873,
+            0.4184
+          ],
+          "collision_rate": 0.35,
+          "episodes": 200,
+          "mean_path_length": 9.191781453024596,
+          "mean_steps_success": 84.2265625,
+          "success": 128,
+          "success_ci95": [
+            0.5714,
+            0.7033
+          ],
+          "success_rate": 0.64,
+          "timeout": 2,
+          "timeout_rate": 0.01
+        }
+      }
+    },
+    "gail_final_iterate": {
+      "aggregate": {
+        "collision": {
+          "max": 0.365,
+          "mean": 0.365,
+          "min": 0.365,
+          "n_seeds": 1,
+          "per_seed": [
+            0.365
+          ],
+          "std": 0.0
+        },
+        "success": {
+          "max": 0.615,
+          "mean": 0.615,
+          "min": 0.615,
+          "n_seeds": 1,
+          "per_seed": [
+            0.615
+          ],
+          "std": 0.0
+        },
+        "timeout": {
+          "max": 0.02,
+          "mean": 0.02,
+          "min": 0.02,
+          "n_seeds": 1,
+          "per_seed": [
+            0.02
+          ],
+          "std": 0.0
+        }
+      },
+      "per_seed": {
+        "42": {
+          "collision": 73,
+          "collision_ci95": [
+            0.3014,
+            0.4337
+          ],
+          "collision_rate": 0.365,
+          "episodes": 200,
+          "mean_path_length": 9.02538234917447,
+          "mean_steps_success": 84.52032520325203,
+          "success": 123,
+          "success_ci95": [
+            0.546,
+            0.6797
+          ],
+          "success_rate": 0.615,
+          "timeout": 4,
+          "timeout_rate": 0.02
+        }
+      }
+    }
+  },
+  "num_obstacles": 5,
+  "paired_bc_vs_gail": {
+    "gail_dev_selected": {
+      "42": {
+        "bc_only_success": 5,
+        "both_fail": 67,
+        "both_success": 111,
+        "diff_ci95": [
+          0.0148,
+          0.1052
+        ],
+        "discordant": 22,
+        "gail_only_success": 17,
+        "mcnemar_exact_p_value": 0.0169,
+        "n_paired": 200,
+        "significant_at_0.05": true,
+        "success_diff_gail_minus_bc": 0.06
+      }
+    },
+    "gail_final_iterate": {
+      "42": {
+        "bc_only_success": 10,
+        "both_fail": 67,
+        "both_success": 106,
+        "diff_ci95": [
+          -0.0157,
+          0.0857
+        ],
+        "discordant": 27,
+        "gail_only_success": 17,
+        "mcnemar_exact_p_value": 0.2478,
+        "n_paired": 200,
+        "significant_at_0.05": false,
+        "success_diff_gail_minus_bc": 0.035
+      }
+    }
+  },
+  "seed_manifest": "data/expert_test200",
+  "test_episodes": 200,
+  "training_seeds": [
+    42
+  ]
+}

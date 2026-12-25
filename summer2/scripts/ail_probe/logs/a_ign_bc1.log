@@ -1,0 +1,12 @@
+  BC warm start: dev success 0.59
+  airl it  20 | D loss 1.679 acc E/P 0.43/0.52 | V_abs +0.0 | rollouts S/C/T 0.67/0.33/0.00 | dev 0.60 | 17s
+  airl it  40 | D loss 1.584 acc E/P 0.41/0.61 | V_abs +0.0 | rollouts S/C/T 0.54/0.46/0.00 | dev 0.50 | 36s
+  airl it  60 | D loss 1.530 acc E/P 0.43/0.60 | V_abs +0.0 | rollouts S/C/T 0.53/0.44/0.03 | dev 0.50 | 55s
+  airl it  80 | D loss 1.504 acc E/P 0.44/0.61 | V_abs +0.0 | rollouts S/C/T 0.57/0.43/0.00 | dev 0.54 | 74s
+  airl it 100 | D loss 1.515 acc E/P 0.41/0.63 | V_abs +0.0 | rollouts S/C/T 0.51/0.49/0.00 | dev 0.59 | 95s
+  airl it 120 | D loss 1.456 acc E/P 0.46/0.63 | V_abs +0.0 | rollouts S/C/T 0.59/0.41/0.00 | dev 0.55 | 117s
+  airl it 140 | D loss 1.460 acc E/P 0.47/0.62 | V_abs +0.0 | rollouts S/C/T 0.49/0.51/0.00 | dev 0.55 | 143s
+  airl it 160 | D loss 1.522 acc E/P 0.47/0.61 | V_abs +0.0 | rollouts S/C/T 0.64/0.36/0.00 | dev 0.51 | 159s
+  airl it 180 | D loss 1.449 acc E/P 0.51/0.62 | V_abs +0.0 | rollouts S/C/T 0.30/0.70/0.00 | dev 0.52 | 171s
+  airl it 200 | D loss 1.488 acc E/P 0.47/0.61 | V_abs +0.0 | rollouts S/C/T 0.40/0.60/0.00 | dev 0.55 | 181s
+/private/tmp/claude-501/s/282017428706/scratchpad/probe/runs/a_ign_bc1: {'best_dev_success': 0.6, 'best_iteration': 20, 'final_dev_success': 0.55, 'absorbing': False, 'reward_type': 'logit', 'bc_warm_start': True, 'critic_warmup_iterations': 10, 'wall_clock_s': 187.8}

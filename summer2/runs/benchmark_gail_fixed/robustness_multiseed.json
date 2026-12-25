@@ -1,0 +1,294 @@
+{
+  "episodes": 100,
+  "methods": {
+    "bc": {
+      "3": {
+        "aggregate": {
+          "max": 0.82,
+          "mean": 0.7967,
+          "min": 0.77,
+          "n_seeds": 3,
+          "per_seed": [
+            0.8,
+            0.82,
+            0.77
+          ],
+          "std": 0.0205
+        },
+        "per_seed": {
+          "42": 0.8,
+          "43": 0.82,
+          "44": 0.77
+        }
+      },
+      "5": {
+        "aggregate": {
+          "max": 0.68,
+          "mean": 0.6433,
+          "min": 0.6,
+          "n_seeds": 3,
+          "per_seed": [
+            0.65,
+            0.6,
+            0.68
+          ],
+          "std": 0.033
+        },
+        "per_seed": {
+          "42": 0.65,
+          "43": 0.6,
+          "44": 0.68
+        }
+      },
+      "8": {
+        "aggregate": {
+          "max": 0.32,
+          "mean": 0.3,
+          "min": 0.29,
+          "n_seeds": 3,
+          "per_seed": [
+            0.29,
+            0.29,
+            0.32
+          ],
+          "std": 0.0141
+        },
+        "per_seed": {
+          "42": 0.29,
+          "43": 0.29,
+          "44": 0.32
+        }
+      },
+      "10": {
+        "aggregate": {
+          "max": 0.15,
+          "mean": 0.14,
+          "min": 0.13,
+          "n_seeds": 3,
+          "per_seed": [
+            0.13,
+            0.15,
+            0.14
+          ],
+          "std": 0.0082
+        },
+        "per_seed": {
+          "42": 0.13,
+          "43": 0.15,
+          "44": 0.14
+        }
+      }
+    },
+    "expert": {
+      "3": {
+        "aggregate": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n_seeds": 1,
+          "per_seed": [
+            1.0
+          ],
+          "std": 0.0
+        },
+        "note": "deterministic, seed-independent"
+      },
+      "5": {
+        "aggregate": {
+          "max": 0.99,
+          "mean": 0.99,
+          "min": 0.99,
+          "n_seeds": 1,
+          "per_seed": [
+            0.99
+          ],
+          "std": 0.0
+        },
+        "note": "deterministic, seed-independent"
+      },
+      "8": {
+        "aggregate": {
+          "max": 0.93,
+          "mean": 0.93,
+          "min": 0.93,
+          "n_seeds": 1,
+          "per_seed": [
+            0.93
+          ],
+          "std": 0.0
+        },
+        "note": "deterministic, seed-independent"
+      },
+      "10": {
+        "aggregate": {
+          "max": 0.91,
+          "mean": 0.91,
+          "min": 0.91,
+          "n_seeds": 1,
+          "per_seed": [
+            0.91
+          ],
+          "std": 0.0
+        },
+        "note": "deterministic, seed-independent"
+      }
+    },
+    "gail_dev_selected": {
+      "3": {
+        "aggregate": {
+          "max": 0.8,
+          "mean": 0.7833,
+          "min": 0.76,
+          "n_seeds": 3,
+          "per_seed": [
+            0.8,
+            0.79,
+            0.76
+          ],
+          "std": 0.017
+        },
+        "per_seed": {
+          "42": 0.8,
+          "43": 0.79,
+          "44": 0.76
+        }
+      },
+      "5": {
+        "aggregate": {
+          "max": 0.65,
+          "mean": 0.6267,
+          "min": 0.58,
+          "n_seeds": 3,
+          "per_seed": [
+            0.65,
+            0.58,
+            0.65
+          ],
+          "std": 0.033
+        },
+        "per_seed": {
+          "42": 0.65,
+          "43": 0.58,
+          "44": 0.65
+        }
+      },
+      "8": {
+        "aggregate": {
+          "max": 0.33,
+          "mean": 0.32,
+          "min": 0.3,
+          "n_seeds": 3,
+          "per_seed": [
+            0.33,
+            0.3,
+            0.33
+          ],
+          "std": 0.0141
+        },
+        "per_seed": {
+          "42": 0.33,
+          "43": 0.3,
+          "44": 0.33
+        }
+      },
+      "10": {
+        "aggregate": {
+          "max": 0.18,
+          "mean": 0.1567,
+          "min": 0.14,
+          "n_seeds": 3,
+          "per_seed": [
+            0.14,
+            0.18,
+            0.15
+          ],
+          "std": 0.017
+        },
+        "per_seed": {
+          "42": 0.14,
+          "43": 0.18,
+          "44": 0.15
+        }
+      }
+    },
+    "gail_final_iterate": {
+      "3": {
+        "aggregate": {
+          "max": 0.79,
+          "mean": 0.7667,
+          "min": 0.75,
+          "n_seeds": 3,
+          "per_seed": [
+            0.75,
+            0.76,
+            0.79
+          ],
+          "std": 0.017
+        },
+        "per_seed": {
+          "42": 0.75,
+          "43": 0.76,
+          "44": 0.79
+        }
+      },
+      "5": {
+        "aggregate": {
+          "max": 0.65,
+          "mean": 0.62,
+          "min": 0.6,
+          "n_seeds": 3,
+          "per_seed": [
+            0.61,
+            0.6,
+            0.65
+          ],
+          "std": 0.0216
+        },
+        "per_seed": {
+          "42": 0.61,
+          "43": 0.6,
+          "44": 0.65
+        }
+      },
+      "8": {
+        "aggregate": {
+          "max": 0.35,
+          "mean": 0.3367,
+          "min": 0.33,
+          "n_seeds": 3,
+          "per_seed": [
+            0.35,
+            0.33,
+            0.33
+          ],
+          "std": 0.0094
+        },
+        "per_seed": {
+          "42": 0.35,
+          "43": 0.33,
+          "44": 0.33
+        }
+      },
+      "10": {
+        "aggregate": {
+          "max": 0.19,
+          "mean": 0.16,
+          "min": 0.14,
+          "n_seeds": 3,
+          "per_seed": [
+            0.15,
+            0.19,
+            0.14
+          ],
+          "std": 0.0216
+        },
+        "per_seed": {
+          "42": 0.15,
+          "43": 0.19,
+          "44": 0.14
+        }
+      }
+    }
+  },
+  "seed_start": 7000
+}

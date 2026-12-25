@@ -1,0 +1,7 @@
+{
+  "bc_warmstart_dev": 0.62,
+  "best_dev_success": 0.58,
+  "best_iteration": 20,
+  "final_dev_success": 0.37,
+  "wall_clock_s": 420.2
+}

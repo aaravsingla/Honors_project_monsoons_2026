@@ -190,7 +190,7 @@ in Section 7 below.
 
 ```bash
 cd summer2 && source .venv/bin/activate
-python -m pytest -q                                    # 47 tests, incl. every guarantee above
+python -m pytest -q                                    # 52 tests, incl. every guarantee above
 python -m scripts.train_perception --epochs 25         # ~35 min on an M-series laptop (MPS)
 python -m scripts.evaluate_cbf --workers 9             # full benchmark (~65 min on 9 cores)
 python -m scripts.plot_cbf_examples --policy bc        # logged example figures

@@ -1,0 +1,36 @@
+[s43] round 1: rollouts {'success': 186, 'collision': 64, 'timeout': 0}, 17630 labelled frames (0.3 min)
+  epoch 1 train 0.00176 val 0.00367
+  epoch 2 train 0.00140 val 0.00358
+  epoch 3 train 0.00124 val 0.00360
+  epoch 4 train 0.00110 val 0.00363
+  epoch 5 train 0.00105 val 0.00361
+  epoch 6 train 0.00099 val 0.00379
+  epoch 7 train 0.00096 val 0.00365
+  epoch 8 train 0.00086 val 0.00401
+  epoch 9 train 0.00084 val 0.00363
+  epoch 10 train 0.00078 val 0.00382
+[s43] round 1: dev success 0.680 (17.3 min)
+[s43] round 2: rollouts {'success': 183, 'collision': 67, 'timeout': 0}, 18192 labelled frames (17.9 min)
+  epoch 1 train 0.00209 val 0.00265
+  epoch 2 train 0.00170 val 0.00271
+  epoch 3 train 0.00154 val 0.00269
+  epoch 4 train 0.00145 val 0.00271
+  epoch 5 train 0.00131 val 0.00264
+  epoch 6 train 0.00127 val 0.00272
+  epoch 7 train 0.00119 val 0.00284
+  epoch 8 train 0.00114 val 0.00297
+  epoch 9 train 0.00106 val 0.00289
+  epoch 10 train 0.00103 val 0.00279
+[s43] round 2: dev success 0.680 (34.2 min)
+[s43] round 3: rollouts {'success': 191, 'collision': 58, 'timeout': 1}, 18792 labelled frames (34.8 min)
+  epoch 1 train 0.00245 val 0.00643
+  epoch 2 train 0.00199 val 0.00601
+  epoch 3 train 0.00178 val 0.00571
+  epoch 4 train 0.00159 val 0.00693
+  epoch 5 train 0.00149 val 0.00581
+  epoch 6 train 0.00138 val 0.00643
+  epoch 7 train 0.00129 val 0.00498
+  epoch 8 train 0.00118 val 0.00666
+  epoch 9 train 0.00114 val 0.00706
+  epoch 10 train 0.00103 val 0.00647
+[s43] round 3: dev success 0.695 (52.4 min)

@@ -1,0 +1,132 @@
+/Users/aaravsingla/Desktop/research/summer2/.venv/bin/python -m scripts.train_bc --config configs/bc.yaml --data-root data/expert_margin0p10 --seed 44 --run-name m0p10_s44 --runs-dir runs/margin
+Device: mps | train frames: 16817 | validation frames: 4209
+Epoch 001/40 | train MSE=0.044743 | val MSE=0.035891
+Epoch 002/40 | train MSE=0.016654 | val MSE=0.014519
+Epoch 003/40 | train MSE=0.011411 | val MSE=0.011698
+Epoch 004/40 | train MSE=0.009644 | val MSE=0.010508
+Epoch 005/40 | train MSE=0.007008 | val MSE=0.008484
+Epoch 006/40 | train MSE=0.004752 | val MSE=0.008044
+Epoch 007/40 | train MSE=0.003918 | val MSE=0.007575
+Epoch 008/40 | train MSE=0.003283 | val MSE=0.007511
+Epoch 009/40 | train MSE=0.002779 | val MSE=0.007101
+Epoch 010/40 | train MSE=0.002403 | val MSE=0.007437
+Epoch 011/40 | train MSE=0.002148 | val MSE=0.007386
+Epoch 012/40 | train MSE=0.001940 | val MSE=0.007268
+Epoch 013/40 | train MSE=0.001739 | val MSE=0.007065
+Epoch 014/40 | train MSE=0.001566 | val MSE=0.007182
+Epoch 015/40 | train MSE=0.001485 | val MSE=0.007301
+Epoch 016/40 | train MSE=0.001333 | val MSE=0.007272
+Epoch 017/40 | train MSE=0.001312 | val MSE=0.007554
+Epoch 018/40 | train MSE=0.001240 | val MSE=0.007037
+Epoch 019/40 | train MSE=0.001121 | val MSE=0.006935
+Epoch 020/40 | train MSE=0.001106 | val MSE=0.007181
+Epoch 021/40 | train MSE=0.001062 | val MSE=0.007198
+Epoch 022/40 | train MSE=0.001069 | val MSE=0.007079
+Epoch 023/40 | train MSE=0.000983 | val MSE=0.007038
+Epoch 024/40 | train MSE=0.000958 | val MSE=0.007132
+Epoch 025/40 | train MSE=0.000918 | val MSE=0.007183
+Epoch 026/40 | train MSE=0.000892 | val MSE=0.007243
+Epoch 027/40 | train MSE=0.000878 | val MSE=0.006774
+Epoch 028/40 | train MSE=0.000855 | val MSE=0.006856
+Epoch 029/40 | train MSE=0.000801 | val MSE=0.007034
+Epoch 030/40 | train MSE=0.000798 | val MSE=0.006868
+Epoch 031/40 | train MSE=0.000750 | val MSE=0.006959
+Epoch 032/40 | train MSE=0.000760 | val MSE=0.007022
+Epoch 033/40 | train MSE=0.000714 | val MSE=0.007216
+Epoch 034/40 | train MSE=0.000688 | val MSE=0.007100
+Epoch 035/40 | train MSE=0.000656 | val MSE=0.006785
+Epoch 036/40 | train MSE=0.000685 | val MSE=0.006928
+Epoch 037/40 | train MSE=0.000642 | val MSE=0.007105
+Epoch 038/40 | train MSE=0.000660 | val MSE=0.006854
+Epoch 039/40 | train MSE=0.000590 | val MSE=0.006955
+Epoch 040/40 | train MSE=0.000546 | val MSE=0.007056
+Training complete. Best validation MSE: 0.006774
+Best checkpoint: runs/margin/m0p10_s44/checkpoint_best.pt
+/Users/aaravsingla/Desktop/research/summer2/.venv/bin/python -m scripts.train_bc --config configs/bc.yaml --data-root data/expert_margin0p20 --seed 44 --run-name m0p20_s44 --runs-dir runs/margin
+Device: mps | train frames: 16909 | validation frames: 4232
+Epoch 001/40 | train MSE=0.048604 | val MSE=0.041525
+Epoch 002/40 | train MSE=0.021611 | val MSE=0.018097
+Epoch 003/40 | train MSE=0.014057 | val MSE=0.016752
+Epoch 004/40 | train MSE=0.011952 | val MSE=0.013411
+Epoch 005/40 | train MSE=0.008533 | val MSE=0.010661
+Epoch 006/40 | train MSE=0.006159 | val MSE=0.009511
+Epoch 007/40 | train MSE=0.004950 | val MSE=0.009463
+Epoch 008/40 | train MSE=0.004112 | val MSE=0.010275
+Epoch 009/40 | train MSE=0.003615 | val MSE=0.009222
+Epoch 010/40 | train MSE=0.003025 | val MSE=0.008955
+Epoch 011/40 | train MSE=0.002792 | val MSE=0.008680
+Epoch 012/40 | train MSE=0.002439 | val MSE=0.008491
+Epoch 013/40 | train MSE=0.002294 | val MSE=0.008655
+Epoch 014/40 | train MSE=0.002173 | val MSE=0.008909
+Epoch 015/40 | train MSE=0.002003 | val MSE=0.009045
+Epoch 016/40 | train MSE=0.001894 | val MSE=0.008783
+Epoch 017/40 | train MSE=0.001743 | val MSE=0.009423
+Epoch 018/40 | train MSE=0.001707 | val MSE=0.009397
+Epoch 019/40 | train MSE=0.001702 | val MSE=0.008901
+Epoch 020/40 | train MSE=0.001592 | val MSE=0.009136
+Epoch 021/40 | train MSE=0.001487 | val MSE=0.008786
+Epoch 022/40 | train MSE=0.001513 | val MSE=0.009550
+Epoch 023/40 | train MSE=0.001380 | val MSE=0.008934
+Epoch 024/40 | train MSE=0.001345 | val MSE=0.009350
+Epoch 025/40 | train MSE=0.001264 | val MSE=0.008820
+Epoch 026/40 | train MSE=0.001230 | val MSE=0.009279
+Epoch 027/40 | train MSE=0.001151 | val MSE=0.008573
+Epoch 028/40 | train MSE=0.001142 | val MSE=0.008928
+Epoch 029/40 | train MSE=0.001176 | val MSE=0.008990
+Epoch 030/40 | train MSE=0.001049 | val MSE=0.008888
+Epoch 031/40 | train MSE=0.001099 | val MSE=0.008991
+Epoch 032/40 | train MSE=0.001048 | val MSE=0.009626
+Epoch 033/40 | train MSE=0.000977 | val MSE=0.009180
+Epoch 034/40 | train MSE=0.001005 | val MSE=0.008970
+Epoch 035/40 | train MSE=0.000887 | val MSE=0.008555
+Epoch 036/40 | train MSE=0.000888 | val MSE=0.008651
+Epoch 037/40 | train MSE=0.000798 | val MSE=0.008581
+Epoch 038/40 | train MSE=0.000774 | val MSE=0.008587
+Epoch 039/40 | train MSE=0.000746 | val MSE=0.008971
+Epoch 040/40 | train MSE=0.000761 | val MSE=0.008944
+Training complete. Best validation MSE: 0.008491
+Best checkpoint: runs/margin/m0p20_s44/checkpoint_best.pt
+/Users/aaravsingla/Desktop/research/summer2/.venv/bin/python -m scripts.train_bc --config configs/bc.yaml --data-root data/expert_margin0p30 --seed 44 --run-name m0p30_s44 --runs-dir runs/margin
+Device: mps | train frames: 17100 | validation frames: 4237
+Epoch 001/40 | train MSE=0.053028 | val MSE=0.042777
+Epoch 002/40 | train MSE=0.026038 | val MSE=0.017211
+Epoch 003/40 | train MSE=0.017681 | val MSE=0.016027
+Epoch 004/40 | train MSE=0.012691 | val MSE=0.012200
+Epoch 005/40 | train MSE=0.008126 | val MSE=0.010414
+Epoch 006/40 | train MSE=0.005946 | val MSE=0.009750
+Epoch 007/40 | train MSE=0.004773 | val MSE=0.009767
+Epoch 008/40 | train MSE=0.004174 | val MSE=0.008953
+Epoch 009/40 | train MSE=0.003628 | val MSE=0.008847
+Epoch 010/40 | train MSE=0.003306 | val MSE=0.009636
+Epoch 011/40 | train MSE=0.003014 | val MSE=0.008572
+Epoch 012/40 | train MSE=0.002787 | val MSE=0.009522
+Epoch 013/40 | train MSE=0.002534 | val MSE=0.009008
+Epoch 014/40 | train MSE=0.002388 | val MSE=0.008297
+Epoch 015/40 | train MSE=0.002262 | val MSE=0.008359
+Epoch 016/40 | train MSE=0.002193 | val MSE=0.008425
+Epoch 017/40 | train MSE=0.002078 | val MSE=0.008032
+Epoch 018/40 | train MSE=0.002015 | val MSE=0.008221
+Epoch 019/40 | train MSE=0.001972 | val MSE=0.008578
+Epoch 020/40 | train MSE=0.001833 | val MSE=0.008230
+Epoch 021/40 | train MSE=0.001775 | val MSE=0.008327
+Epoch 022/40 | train MSE=0.001745 | val MSE=0.008144
+Epoch 023/40 | train MSE=0.001671 | val MSE=0.007668
+Epoch 024/40 | train MSE=0.001586 | val MSE=0.008527
+Epoch 025/40 | train MSE=0.001531 | val MSE=0.008118
+Epoch 026/40 | train MSE=0.001542 | val MSE=0.007919
+Epoch 027/40 | train MSE=0.001476 | val MSE=0.008618
+Epoch 028/40 | train MSE=0.001517 | val MSE=0.008232
+Epoch 029/40 | train MSE=0.001391 | val MSE=0.007855
+Epoch 030/40 | train MSE=0.001409 | val MSE=0.008300
+Epoch 031/40 | train MSE=0.001313 | val MSE=0.008238
+Epoch 032/40 | train MSE=0.001320 | val MSE=0.007890
+Epoch 033/40 | train MSE=0.001256 | val MSE=0.008015
+Epoch 034/40 | train MSE=0.001258 | val MSE=0.008428
+Epoch 035/40 | train MSE=0.001187 | val MSE=0.008030
+Epoch 036/40 | train MSE=0.001270 | val MSE=0.008160
+Epoch 037/40 | train MSE=0.001164 | val MSE=0.007775
+Epoch 038/40 | train MSE=0.001158 | val MSE=0.007745
+Epoch 039/40 | train MSE=0.001133 | val MSE=0.007917
+Epoch 040/40 | train MSE=0.001083 | val MSE=0.008028
+Training complete. Best validation MSE: 0.007668
+Best checkpoint: runs/margin/m0p30_s44/checkpoint_best.pt

@@ -1,82 +1,107 @@
-# Research folder — index
+# From Pixels to Safe Actions
 
-Aarav Singla (2024122004). Imitation learning, visual navigation, perception and
-safety-aware control. This file maps the folder: what each project is, where it lives, how
-far it got, and which numbers are current.
+**Benchmarking, diagnosing and safeguarding visual imitation learning for robot obstacle avoidance**
+
+Honors project, Monsoon 2026 · Aarav Singla (2024122004) · Advisor: Dr. Harikumar Kandath · Robotics Research Center, IIIT Hyderabad
+
+A robot sees only an 84×84 top-down camera image and must reach a goal without hitting obstacles. It learns by imitating a privileged velocity-obstacle (VO) expert. This repository holds a year of work on that problem, from first prototypes to a reproducible codebase. It asks three questions:
+
+1. **Learning:** how well do imitation-learning methods (BC, DAgger, GAIL, AIRL) learn this task, and why do they fall short of the expert?
+2. **Safety:** can a control barrier function (CBF) filter make a weak learned policy safe, using only the camera image?
+3. **Process:** each result raised the next question. Every failed attempt is kept and explained.
+
+## Headline results
+
+All numbers are on a locked 200-scene test set used once per policy, with 3 training seeds and per-seed paired McNemar tests.
+
+| Result | Number | Source |
+|---|---|---|
+| CBF filter from pixels, with a calibrated detection-error margin | collisions **42% → 0.2%** | [`summer2/runs/cbf_benchmark/results.md`](summer2/runs/cbf_benchmark/results.md) |
+| Best raw vision-to-action policy (equal-budget DAgger v2) | success **57.3% → 72.5%** (3/3 seeds significant) | [`summer2/runs/benchmark_dagger_v2/results.md`](summer2/runs/benchmark_dagger_v2/results.md) |
+| Best policy + pixel CBF | **96.5%** success, 0.5% collisions | [`summer2/runs/addon/test.md`](summer2/runs/addon/test.md) |
+| Why the policy trails the expert | compounding error in unseen states (58–66% of collisions), not bugs, capacity or the loss | [`summer2/docs/record_work.md`](summer2/docs/record_work.md) |
+| Adversarial IL, after diagnosis and repair | GAIL = BC with 200 demos; **+12 pp over BC with 5–10 demos**; DAgger best throughout | [`gail_airl_fixed/README.md`](gail_airl_fixed/README.md) |
+
+<p align="center">
+<img src="report/figures/cbf_trajectories.png" width="85%" alt="Same test scene: raw BC collides; CBF with true geometry and CBF from pixels plus margin both reach the goal"><br>
+<em>The same test scene: raw BC collides; the CBF filter with true geometry, and from pixels with a calibrated margin, both reach the goal.</em>
+</p>
+
+<p align="center">
+<img src="report/figures/visual_dagger_v2.png" width="95%" alt="Visual DAgger v2: dev success per round, locked-test bars, density sweep"><br>
+<em>Equal-budget DAgger v2 against BC and an identical demos-only control: per round, on the locked test, and across obstacle densities.</em>
+</p>
+
+**Honest caveat:** in this 2-D world, a go-straight-to-goal controller with the same CBF filter does as well as a learned policy with it. The filter supplies most of the safety. The learned policy mainly reduces timeouts. Making the policy matter needs a harder robot (see future work in the reports).
+
+## How the work grew
+
+The early stages were learning exercises with real flaws. From July 2026 everything was rebuilt in one codebase (`summer2/`) with a strict protocol: a trivial baseline in every table, a locked test set, 3 seeds, paired tests, and every old number reproduced before a new experiment.
+
+| Stage | When | Work | Outcome | Where |
+|---|---|---|---|---|
+| 1 | Dec 2025 | RL foundations: PPO, DDPG, TRPO theory | Background for GAIL/AIRL (no logged results) | [`journey/1_rl_foundations/`](journey/1_rl_foundations/) |
+| 2 | Spring 2026 | IL comparison v1 (NavWorld) | Flawed: "GAIL" had no RL step, no trivial baseline, one seed. Redone in Stage 6 | [`journey/2_il_comparison_v1_navworld/`](journey/2_il_comparison_v1_navworld/) |
+| 3 | May 2026 | Independent study: CBF, YOLO + MiDaS, CNN visual BC | Prototype; some figures were synthetic. Redone in Stages 4–5 | [`journey/3_independent_study/`](journey/3_independent_study/) |
+| 4 | Jul–Aug 2026 | Visual BC vs PPO-GAIL, rebuilt properly | GAIL never beats BC (57.3%) and erodes it with training | `summer2/` Parts 1–8 |
+| 5 | Oct 2026 | Discrete-time CBF filter driven by a learned detector | Collisions 42% → 0.2% from pixels | [`summer2/docs/CBF_SAFETY_FILTER.md`](summer2/docs/CBF_SAFETY_FILTER.md) |
+| 6 | Oct 2026 | IL comparison v2 on a lidar task: BC, DAgger, GAIL, AIRL | All methods plateau 35–45 pp below the expert | [`summer2/docs/IL_COMPARISON.md`](summer2/docs/IL_COMPARISON.md) |
+| 7 | Dec 2026 | Seven diagnostics on why BC trails the expert; remedies | Compounding error is the main cause; 4× data and DAgger raise success to 70.7% | [`summer2/docs/record_work.md`](summer2/docs/record_work.md), [`add_on.md`](summer2/docs/add_on.md) |
+| 8 | Dec 2026 | Diagnosing and repairing GAIL/AIRL (lidar and pixels); equal-budget visual DAgger v2 | Recipe faults found and fixed; GAIL helps with few demos; DAgger v2 reaches 72.5% | [`summer2/docs/GAIL_AIRL_DIAGNOSIS.md`](summer2/docs/GAIL_AIRL_DIAGNOSIS.md), [`VISUAL_GAIL_DIAGNOSIS.md`](summer2/docs/VISUAL_GAIL_DIAGNOSIS.md), [`gail_airl_fixed/`](gail_airl_fixed/) |
+
+The full story, with every decision, mistake and verified number, is in **[`RESEARCH_JOURNEY.md`](RESEARCH_JOURNEY.md)**. Every failure, retry and fix is told as a short story in [`summer2/docs/BUILD_LOG.md`](summer2/docs/BUILD_LOG.md).
+
+## Repository map
 
 ```
 research/
-├── slides/     the current talk (Beamer): the whole research story, current numbers only
-├── summer2/    the maintained, reproducible codebase: every current result comes from here
-└── journey/    earlier work, in the order it was done; kept to show how the work evolved
-    ├── 1_rl_foundations/              honors report: RL theory, PPO / DDPG
-    ├── 2_il_comparison_v1_navworld/   first IL comparison (flawed; redone in summer2 Part 10)
-    ├── 3_independent_study/           CBF, perception and visual-BC prototypes (redone in Part 9)
-    └── 4_summer_project_submission/   summer plan + submitted report (numbers superseded)
+├── README.md               this page
+├── RESEARCH_JOURNEY.md     the whole story, stage by stage, with verified numbers and owned mistakes
+├── report/                 honors report → progress report 1 → progress report 2, and the advisor presentation
+├── summer2/                main reproducible codebase (Stages 4–8): env, expert, policies, CBF, perception, tests
+│   ├── docs/               results, design docs, diagnoses, build log
+│   └── runs/               result tables, summaries, figures and logs (checkpoints stay local)
+├── gail_airl_fixed/        Stage 8 follow-up: fixed GAIL/AIRL recipe, 3-seed runs and demo-scaling sweep (self-contained)
+├── journey/                Stages 1–4 as they were submitted; kept as a record, numbers superseded
+└── slides/                 earlier Beamer talk (Dec 12); superseded by report/honors_presentation_dec2026.pptx
 ```
 
-> **Start here:** [`slides/research_talk.tex`](slides/research_talk.tex) for the story, and
-> [`summer2/README.md`](summer2/README.md) for the code. Anything in `journey/` is a
-> historical record. Quote its numbers only as "what the first version found". Superseded
-> and duplicate files are in `~/Desktop/research_archive_2026-10-10/`; its
-> `ARCHIVE_MANIFEST.md` says why each was moved.
+## Documents
 
-## The research story, in order
-
-| # | When | Work | Where | Status |
-|---|---|---|---|---|
-| 1 | Dec 2025 | RL foundations: Silver lectures, TRPO, PPO, DDPG; CartPole (PPO) and Pendulum (DDPG) | `journey/1_rl_foundations/` | finished; PPO is used later inside GAIL |
-| 2 | Spring 2026 | IL comparison v1 (NavWorld): BC, DAgger, simplified GAIL and "IRL", VO expert | `journey/2_il_comparison_v1_navworld/` | **superseded by #6**; flaws listed below |
-| 3 | May 2026 | Independent study: CBF-QP on a scripted controller, YOLOv8 + MiDaS sensing, stereo calibration, CNN visual BC | `journey/3_independent_study/` | **superseded by #5**; contains synthetic figures |
-| 4 | Jul–Aug 2026 | Visual BC vs BC-regularised PPO-GAIL from 84×84 RGB, 3 seeds, locked test set | `summer2/` Parts 1–8 | **current** (the submitted PDF in `journey/4_…` is not) |
-| 5 | Oct 2026 | Discrete-time CBF safety layer for the learned policies: learned detector with a measured error bound, moving obstacles, ~11 ms loop | `summer2/` Part 9 | **current, headline result** |
-| 6 | Oct 2026 | IL comparison v2: BC / DAgger / GAIL / AIRL, lidar, random start/goal, 3 seeds, all failed attempts kept | `summer2/` Part 10 | **current**; paper draft `summer2/report/il_comparison_paper.tex` |
-| 7 | Dec 2026 | Does BC lose because MSE averages the expert's choices? Classification head vs MSE on both tasks | `summer2/` Part 11 | **current**; mostly a negative result |
-
-## Key documents
-
-| Document | Purpose |
+| Read this | For |
 |---|---|
-| [`slides/research_talk.tex`](slides/research_talk.tex), [`slides/SPEAKER_NOTES.md`](slides/SPEAKER_NOTES.md) | The talk and what to say on each slide |
+| [`report/progress_report2.pdf`](report/progress_report2.pdf) | The most complete write-up (Phases 1–9, 14 pages); [`report/README.md`](report/README.md) lists every report |
+| [`report/honors_presentation_dec2026.pptx`](report/honors_presentation_dec2026.pptx) | Advisor presentation with speaker notes |
+| [`RESEARCH_JOURNEY.md`](RESEARCH_JOURNEY.md) | The research story, likely questions, what was low-value or overclaimed |
+| [`summer2/docs/RESULTS.md`](summer2/docs/RESULTS.md) | Every current headline number with its source file |
 | [`summer2/README.md`](summer2/README.md) | Setup, every command, seed bands, what must be disclosed |
-| [`summer2/docs/record_work.md`](summer2/docs/record_work.md) | Why BC trails the expert: diagnostic tests 1–5 (raw material for the report) |
-| [`summer2/docs/RESULTS.md`](summer2/docs/RESULTS.md) | Every current headline number, with its source file |
-| [`summer2/docs/CBF_SAFETY_FILTER.md`](summer2/docs/CBF_SAFETY_FILTER.md) | CBF safety layer: design, proofs, assumptions, results |
-| [`summer2/docs/IL_COMPARISON.md`](summer2/docs/IL_COMPARISON.md) | IL comparison v2 |
-| [`summer2/docs/BUILD_LOG.md`](summer2/docs/BUILD_LOG.md) | Every failure, retry and fix, written as stories |
-| [`summer2/docs/INTERVIEW_QA.md`](summer2/docs/INTERVIEW_QA.md), `PRESENTATION_SCRIPT_ENTRY{1,2}.md` | Q&A prep and spoken scripts for the two main projects |
-| [`summer2/docs/CODE_GUIDE.md`](summer2/docs/CODE_GUIDE.md), [`summer2/runs/README.md`](summer2/runs/README.md) | What each module, script and run directory is |
+| [`summer2/docs/BUILD_LOG.md`](summer2/docs/BUILD_LOG.md) | Failures, retries and fixes, as stories |
+| [`summer2/docs/CODE_GUIDE.md`](summer2/docs/CODE_GUIDE.md) | What each module and script does |
 
-## Which numbers are current (read before quoting anything)
+## Quick start
 
-| Topic | Current source of truth | Superseded numbers to avoid |
-|---|---|---|
-| Visual BC vs PPO-GAIL | `summer2/runs/benchmark_multiseed/results.md`: BC 57.3 ± 1.7 %, GAIL dev-selected 56.5 ± 2.9 % (n.s.), GAIL final 10.3 ± 7.6 % | "GAIL 56 % vs BC 51 %, +5 pp" in the submitted summer PDF |
-| CBF safety layer | `summer2/runs/cbf_benchmark/results.md`: BC collisions 42 % → 0 % (true geometry), → 0.2 % (pixels + margin) | Independent Study CBF results (scripted controller, single trajectory, h = 0.0402) |
-| IL comparison | `summer2/runs/il/benchmark/results.md`: BC 52.0 %, DAgger 55.5 %, GAIL 52.0 %, AIRL 45.7 % (dev-selected), expert 95 %, no-avoidance baseline 33.5 % | Everything from NavWorld: `Comparative_Study_Report.pdf` (expert 74 %, "DAgger 32 %, most consistent") and the notebook's own outputs |
-| BC action head | `summer2/runs/action_head/{visual,lidar}/results.md`: visual BC 57.3 → 60.8 % (n.s. per seed), lidar BC 52.0 → 48.7 % (n.s.) | — |
-| Perception | `summer2/runs/perception/metrics.json`: precision 100 %, recall 99.5 %, error bound 0.153 | "98.5 % depth rank accuracy" in `VisionToAction.ipynb` (scored against MiDaS itself, no ground truth) |
+```bash
+cd summer2
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q          # 52 tests, ~10 s
+```
 
-## Known issues in the older projects (be ready to explain these)
+Every experiment's commands are in [`summer2/README.md`](summer2/README.md) and [`gail_airl_fixed/README.md`](gail_airl_fixed/README.md). Checkpoints and demonstration data are not in the repository. The scripts regenerate them, with explicit seeds.
 
-1. **`Independent_Study.pdf` contains plotted values that do not come from experiments.** The
-   h(x) "Safety Reliability" curve in Part III was generated from a sine curve plus noise.
-   Some collision/timeout values were estimated, and some sweep points were interpolated.
-   The PDF restarts figure numbers in each part. The generating notebook (`Untitled0.ipynb`)
-   is in the archive. The 100 % audit number itself is logged in `CNNencoderIS.ipynb`; the
-   plotted curve is not. Do not present these figures. The logged replacement is
-   `summer2/runs/cbf_benchmark/barrier_trace.png`.
-2. **NavWorld learners do not clearly beat a no-avoidance baseline.** A straight-to-goal
-   policy scores about 22 % at 5 obstacles (measured during the redesign,
-   `summer2/docs/BUILD_LOG.md` B1); the learners score 16–22 % there.
-3. **NavWorld GAIL and IRL are simplified.** GAIL has no RL step: the policy is trained by
-   backpropagating through the discriminator. The "IRL" is a reward model trained against
-   uniform noise, followed by reward-weighted BC.
-4. **The NavWorld density sweep truncates the input** to 5 obstacles, so at 8, 10 and 15
-   obstacles the policy cannot see most of them.
-5. **The NavWorld comparison uses one seed**, with a different set of test seeds for each method.
-6. **`Comparative_Study_Report.pdf` reports pre-bug-fix numbers** (expert 74 %). The notebook's
-   stored outputs come from a later rerun (expert 100 %) and match no report.
+## Which numbers are current
 
-Issues 2–6 are fixed by the v2 comparison (summer2 Part 10; `BUILD_LOG.md` B1–B2). Issue 1
-is fixed by the CBF work (Part 9); the old PDF itself is left unchanged as a record.
+Quote numbers only from `summer2/` and `gail_airl_fixed/`. The files in `journey/` are historical. Their known problems are listed in [`RESEARCH_JOURNEY.md`](RESEARCH_JOURNEY.md) (Stages 1–3):
+- the NavWorld "GAIL" and "IRL" were simplified versions without an RL step;
+- no trivial baseline was used, and the density sweep truncated the input;
+- one seed was used;
+- some Independent Study figures were synthetic.
+
+Each was fixed in the rebuilt work.
+
+| Topic | Current source of truth |
+|---|---|
+| Visual BC vs PPO-GAIL | `summer2/runs/benchmark_multiseed/results.md` (original), `summer2/runs/benchmark_gail_fixed/results.md` (fixed) |
+| CBF safety filter | `summer2/runs/cbf_benchmark/results.md`, `summer2/runs/perception/metrics.json` |
+| IL comparison (lidar) | `summer2/runs/il/benchmark/results.md` (original), `gail_airl_fixed/results/test_table.md` (fixed recipe, demo scaling) |
+| Diagnostics and remedies | `summer2/runs/diagnostics/`, `summer2/runs/addon/test.md`, `summer2/runs/benchmark_dagger_v2/results.md` |

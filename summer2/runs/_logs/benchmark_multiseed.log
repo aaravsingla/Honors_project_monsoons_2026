@@ -1,0 +1,35 @@
+Device: mps | output: runs/benchmark_multiseed
+Locked test set: data/expert_test200 (200 seeds, 5 obstacles)
+
+Held-out evaluation on the locked test set...
+  expert                success=1.000
+  bc                   seed 42 success=0.580 collision=0.420
+  bc                   seed 43 success=0.550 collision=0.435
+  bc                   seed 44 success=0.590 collision=0.405
+  gail_dev_selected    seed 42 success=0.575 collision=0.420
+  gail_dev_selected    seed 43 success=0.525 collision=0.460
+  gail_dev_selected    seed 44 success=0.595 collision=0.395
+  gail_final_iterate   seed 42 success=0.210 collision=0.580
+  gail_final_iterate   seed 43 success=0.055 collision=0.595
+  gail_final_iterate   seed 44 success=0.045 collision=0.760
+
+Paired BC vs GAIL (same scenes, per seed):
+  BC vs gail_dev_selected    seed 42: diff= -0.5pp p=1.0000 ns
+  BC vs gail_dev_selected    seed 43: diff= -2.5pp p=0.2266 ns
+  BC vs gail_dev_selected    seed 44: diff= +0.5pp p=1.0000 ns
+  BC vs gail_final_iterate   seed 42: diff=-37.0pp p=0.0000 SIGNIFICANT
+  BC vs gail_final_iterate   seed 43: diff=-49.5pp p=0.0000 SIGNIFICANT
+  BC vs gail_final_iterate   seed 44: diff=-54.5pp p=0.0000 SIGNIFICANT
+
+Robustness sweep: 100 seeds x densities [3, 5, 8, 10]...
+  d= 3 | expert=1.00 bc=0.80+/-0.02 gail_sel=0.77 gail_fin=0.22
+  d= 5 | expert=0.99 bc=0.64+/-0.03 gail_sel=0.61 gail_fin=0.15
+  d= 8 | expert=0.93 bc=0.30+/-0.01 gail_sel=0.32 gail_fin=0.05
+  d=10 | expert=0.91 bc=0.14+/-0.01 gail_sel=0.17 gail_fin=0.02
+  saved runs/benchmark_multiseed/heldout_multiseed.png
+  saved runs/benchmark_multiseed/gail_training_collapse.png
+  saved runs/benchmark_multiseed/discriminator_mechanism.png
+  saved runs/benchmark_multiseed/robustness_multiseed.png
+  saved runs/benchmark_multiseed/results.md
+
+Benchmark complete. Assets in runs/benchmark_multiseed

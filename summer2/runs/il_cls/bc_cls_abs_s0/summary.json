@@ -1,0 +1,10 @@
+{
+  "best_val_ce": 6.166444301605225,
+  "dev_success": 0.14,
+  "head": {
+    "mode": "absolute",
+    "n_angles": 360
+  },
+  "selection": "lowest validation cross-entropy (best == last)",
+  "wall_clock_s": 22.5
+}

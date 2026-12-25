@@ -1,0 +1,252 @@
+{
+ "seed": 42,
+ "mode": "dagger",
+ "start": "runs/bc_s42/checkpoint_best.pt",
+ "start_dev_success": 0.56,
+ "demo_frames": 21002,
+ "config": {
+  "rounds": 6,
+  "rollouts": 125,
+  "steps": 1500,
+  "eval_every": 300,
+  "lr": 0.0001,
+  "batch": 64,
+  "augment": "random_shift pad 4"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "rollout_outcomes": {
+    "success": 69,
+    "collision": 56,
+    "timeout": 0
+   },
+   "labelled_frames": 8009,
+   "learner_frames_total": 8009,
+   "candidates": [
+    [
+     0,
+     0.56
+    ],
+    [
+     300,
+     0.48
+    ],
+    [
+     600,
+     0.43
+    ],
+    [
+     900,
+     0.53
+    ],
+    [
+     1200,
+     0.575
+    ],
+    [
+     1500,
+     0.58
+    ]
+   ],
+   "selected_step": 1500,
+   "dev_success": 0.58,
+   "minutes": 3.974728000164032
+  },
+  {
+   "round": 2,
+   "rollout_outcomes": {
+    "success": 78,
+    "collision": 42,
+    "timeout": 5
+   },
+   "labelled_frames": 9585,
+   "learner_frames_total": 17594,
+   "candidates": [
+    [
+     0,
+     0.58
+    ],
+    [
+     300,
+     0.59
+    ],
+    [
+     600,
+     0.62
+    ],
+    [
+     900,
+     0.625
+    ],
+    [
+     1200,
+     0.65
+    ],
+    [
+     1500,
+     0.655
+    ]
+   ],
+   "selected_step": 1500,
+   "dev_success": 0.655,
+   "minutes": 9.123718881607056
+  },
+  {
+   "round": 3,
+   "rollout_outcomes": {
+    "success": 91,
+    "collision": 33,
+    "timeout": 1
+   },
+   "labelled_frames": 9029,
+   "learner_frames_total": 26623,
+   "candidates": [
+    [
+     0,
+     0.655
+    ],
+    [
+     300,
+     0.625
+    ],
+    [
+     600,
+     0.63
+    ],
+    [
+     900,
+     0.625
+    ],
+    [
+     1200,
+     0.665
+    ],
+    [
+     1500,
+     0.635
+    ]
+   ],
+   "selected_step": 1200,
+   "dev_success": 0.665,
+   "minutes": 13.764278411865234
+  },
+  {
+   "round": 4,
+   "rollout_outcomes": {
+    "success": 83,
+    "collision": 42,
+    "timeout": 0
+   },
+   "labelled_frames": 8345,
+   "learner_frames_total": 34968,
+   "candidates": [
+    [
+     0,
+     0.665
+    ],
+    [
+     300,
+     0.645
+    ],
+    [
+     600,
+     0.665
+    ],
+    [
+     900,
+     0.67
+    ],
+    [
+     1200,
+     0.635
+    ],
+    [
+     1500,
+     0.645
+    ]
+   ],
+   "selected_step": 900,
+   "dev_success": 0.67,
+   "minutes": 18.485225331783294
+  },
+  {
+   "round": 5,
+   "rollout_outcomes": {
+    "success": 77,
+    "collision": 47,
+    "timeout": 1
+   },
+   "labelled_frames": 8470,
+   "learner_frames_total": 43438,
+   "candidates": [
+    [
+     0,
+     0.67
+    ],
+    [
+     300,
+     0.645
+    ],
+    [
+     600,
+     0.62
+    ],
+    [
+     900,
+     0.64
+    ],
+    [
+     1200,
+     0.64
+    ],
+    [
+     1500,
+     0.66
+    ]
+   ],
+   "selected_step": 0,
+   "dev_success": 0.67,
+   "minutes": 22.739616131782533
+  },
+  {
+   "round": 6,
+   "rollout_outcomes": {
+    "success": 90,
+    "collision": 35,
+    "timeout": 0
+   },
+   "labelled_frames": 8963,
+   "learner_frames_total": 52401,
+   "candidates": [
+    [
+     0,
+     0.67
+    ],
+    [
+     300,
+     0.64
+    ],
+    [
+     600,
+     0.675
+    ],
+    [
+     900,
+     0.63
+    ],
+    [
+     1200,
+     0.63
+    ],
+    [
+     1500,
+     0.65
+    ]
+   ],
+   "selected_step": 600,
+   "dev_success": 0.675,
+   "minutes": 25.39436109860738
+  }
+ ]
+}

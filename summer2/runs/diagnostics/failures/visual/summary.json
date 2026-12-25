@@ -1,0 +1,32 @@
+{
+ "episodes": 600,
+ "outcomes": {
+  "success": 329,
+  "collision": 269,
+  "timeout": 2
+ },
+ "collisions_analysed": 269,
+ "labels": {
+  "not_seen": 0,
+  "averaging": 24,
+  "compounding": 178,
+  "other": 67
+ },
+ "flags": {
+  "any_flip_in_window": 48,
+  "any_averaging_in_window": 24,
+  "expert_recovers_from_10_before": 265,
+  "expert_recovers_from_1_before": 119,
+  "never_recoverable_on_bc_path": 0
+ },
+ "error_means": {
+  "bc_on_expert_path_collision_scenes": 0.09750838469002697,
+  "bc_on_expert_path_near_obstacles_collision_scenes": 0.12305949863076754,
+  "bc_on_expert_path_success_scenes": 0.040251813115451784,
+  "bc_own_path_early_collision_scenes": 0.16168780755929182,
+  "bc_own_path_last10_collision_scenes": 0.376540666394443,
+  "bc_own_path_success_scenes": 0.05097969999478737
+ },
+ "latest_recoverable_steps_before_impact_median": 2.0,
+ "hit_obstacle_radius_px_median": 4.0
+}

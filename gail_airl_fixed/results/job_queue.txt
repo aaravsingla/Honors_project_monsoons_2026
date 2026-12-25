@@ -1,0 +1,48 @@
+scripts/run.sh final gail_n200_s0 gail 0
+scripts/run.sh final airl_n200_s0 airl 0
+scripts/run.sh final gail_n200_s1 gail 1
+scripts/run.sh final airl_n200_s1 airl 1
+scripts/run.sh final gail_n200_s2 gail 2
+scripts/run.sh final airl_n200_s2 airl 2
+scripts/run.sh scaling gail_n5_s0 gail 0 --ndemos 5
+scripts/run.sh scaling airl_n5_s0 airl 0 --ndemos 5
+scripts/run.sh scaling gail_n5_s1 gail 1 --ndemos 5
+scripts/run.sh scaling airl_n5_s1 airl 1 --ndemos 5
+scripts/run.sh scaling gail_n5_s2 gail 2 --ndemos 5
+scripts/run.sh scaling airl_n5_s2 airl 2 --ndemos 5
+scripts/run.sh scaling gail_n10_s0 gail 0 --ndemos 10
+scripts/run.sh scaling airl_n10_s0 airl 0 --ndemos 10
+scripts/run.sh scaling gail_n10_s1 gail 1 --ndemos 10
+scripts/run.sh scaling airl_n10_s1 airl 1 --ndemos 10
+scripts/run.sh scaling gail_n10_s2 gail 2 --ndemos 10
+scripts/run.sh scaling airl_n10_s2 airl 2 --ndemos 10
+scripts/run.sh scaling gail_n25_s0 gail 0 --ndemos 25
+scripts/run.sh scaling airl_n25_s0 airl 0 --ndemos 25
+scripts/run.sh scaling gail_n25_s1 gail 1 --ndemos 25
+scripts/run.sh scaling airl_n25_s1 airl 1 --ndemos 25
+scripts/run.sh scaling gail_n25_s2 gail 2 --ndemos 25
+scripts/run.sh scaling airl_n25_s2 airl 2 --ndemos 25
+.venv/bin/python -m scripts.train_baseline --ndemos 5 -- --method bc --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n5_s0 > logs/baselines/bc_n5_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 5 -- --method dagger --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n5_s0 > logs/baselines/dagger_n5_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 5 -- --method bc --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n5_s1 > logs/baselines/bc_n5_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 5 -- --method dagger --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n5_s1 > logs/baselines/dagger_n5_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 5 -- --method bc --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n5_s2 > logs/baselines/bc_n5_s2.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 5 -- --method dagger --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n5_s2 > logs/baselines/dagger_n5_s2.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 10 -- --method bc --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n10_s0 > logs/baselines/bc_n10_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 10 -- --method dagger --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n10_s0 > logs/baselines/dagger_n10_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 10 -- --method bc --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n10_s1 > logs/baselines/bc_n10_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 10 -- --method dagger --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n10_s1 > logs/baselines/dagger_n10_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 10 -- --method bc --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n10_s2 > logs/baselines/bc_n10_s2.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 10 -- --method dagger --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n10_s2 > logs/baselines/dagger_n10_s2.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 25 -- --method bc --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n25_s0 > logs/baselines/bc_n25_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 25 -- --method dagger --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n25_s0 > logs/baselines/dagger_n25_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 25 -- --method bc --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n25_s1 > logs/baselines/bc_n25_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 25 -- --method dagger --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n25_s1 > logs/baselines/dagger_n25_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 25 -- --method bc --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n25_s2 > logs/baselines/bc_n25_s2.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 25 -- --method dagger --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n25_s2 > logs/baselines/dagger_n25_s2.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 0 -- --method bc --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n200_s0 > logs/baselines/bc_n200_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 0 -- --method dagger --seed 0 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n200_s0 > logs/baselines/dagger_n200_s0.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 0 -- --method bc --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n200_s1 > logs/baselines/bc_n200_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 0 -- --method dagger --seed 1 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n200_s1 > logs/baselines/dagger_n200_s1.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 0 -- --method bc --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name bc_n200_s2 > logs/baselines/bc_n200_s2.log 2>&1
+.venv/bin/python -m scripts.train_baseline --ndemos 0 -- --method dagger --seed 2 --config configs/il_original.yaml --runs-root runs/baselines --run-name dagger_n200_s2 > logs/baselines/dagger_n200_s2.log 2>&1

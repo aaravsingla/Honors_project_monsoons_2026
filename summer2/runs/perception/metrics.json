@@ -1,0 +1,72 @@
+{
+  "cbf_margin_dynamic": 0.2556877213339038,
+  "cbf_margin_static": 0.1531133819371462,
+  "decode_threshold": 0.4,
+  "eps_position": 0.1531133819371462,
+  "eps_velocity": 0.6838289293117172,
+  "margin_rule": "margin = eps_position (+ eps_velocity * dt when obstacles move); see docs/CBF_SAFETY_FILTER.md",
+  "protocol": {
+    "bound_quantile": 0.99,
+    "obstacles_per_image": "uniform 2..10",
+    "seed_bands": {
+      "test": 300000,
+      "train": 100000,
+      "val": 200000
+    },
+    "sizes": {
+      "test": 2000,
+      "train": 20000,
+      "val": 2000
+    },
+    "threshold_and_bounds_chosen_on": "val"
+  },
+  "test": {
+    "centre_error_max": 0.21947750449180603,
+    "centre_error_mean": 0.052806432155611066,
+    "centre_error_q95": 0.09332154132425785,
+    "centre_error_q99": 0.10989553108811378,
+    "combined_error_max": 0.27850428223609924,
+    "combined_error_mean": 0.07844184699194301,
+    "combined_error_q95": 0.13072164729237556,
+    "combined_error_q99": 0.15374367125332355,
+    "false_positives": 0,
+    "fraction_within_eps_position": 0.9893509978198893,
+    "missed_obstacles": 54,
+    "precision": 1.0,
+    "radius_error_max": 0.2566054165363312,
+    "radius_error_mean": 0.02563541483633194,
+    "radius_error_q95": 0.05629909038543701,
+    "radius_error_q99": 0.06530839204788208,
+    "recall": 0.9954924874791319,
+    "true_positives": 11926
+  },
+  "val": {
+    "centre_error_max": 0.28315770626068115,
+    "centre_error_mean": 0.05268230821154552,
+    "centre_error_q95": 0.09324500896036625,
+    "centre_error_q99": 0.11011888086795807,
+    "combined_error_max": 0.43271076679229736,
+    "combined_error_mean": 0.0782932390011933,
+    "combined_error_q95": 0.13045081309974194,
+    "combined_error_q99": 0.1531133819371462,
+    "false_positives": 0,
+    "missed_obstacles": 65,
+    "precision": 1.0,
+    "radius_error_max": 0.19226619601249695,
+    "radius_error_mean": 0.025610930789647775,
+    "radius_error_q95": 0.056587062776088715,
+    "radius_error_q99": 0.0656866580247879,
+    "recall": 0.9946017772610248,
+    "true_positives": 11976
+  },
+  "velocity": {
+    "samples_test": 25799,
+    "samples_val": 25076,
+    "test_fraction_within_eps_velocity": 0.9900383735803713,
+    "test_mean": 0.109572880801388,
+    "test_q95": 0.254276130094752,
+    "test_q99": 0.6807244785460304,
+    "val_mean": 0.1096815771446775,
+    "val_q99": 0.6838289293117172
+  }
+}

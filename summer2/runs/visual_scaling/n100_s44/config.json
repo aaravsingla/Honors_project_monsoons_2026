@@ -1,0 +1,23 @@
+{
+  "data": {
+    "split_seed": 2026,
+    "train_root": "data/expert_scaling1000_n100",
+    "validation_fraction": 0.2
+  },
+  "device": "mps",
+  "model": {
+    "action_dim": 2,
+    "action_scale": 1.0,
+    "feature_dim": 256,
+    "image_channels": 3
+  },
+  "training": {
+    "batch_size": 64,
+    "device": "auto",
+    "epochs": 40,
+    "learning_rate": 0.0003,
+    "num_workers": 0,
+    "seed": 44,
+    "weight_decay": 1e-05
+  }
+}

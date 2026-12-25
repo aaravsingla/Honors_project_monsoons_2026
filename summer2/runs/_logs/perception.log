@@ -1,0 +1,29 @@
+Device: mps. Generating data...
+  data ready in 31s
+  epoch  1 train 1.1658 val 0.4269
+  epoch  2 train 0.4134 val 0.4353
+  epoch  3 train 0.4028 val 0.3949
+  epoch  4 train 0.3950 val 0.3899
+  epoch  5 train 0.3908 val 0.3903
+  epoch  6 train 0.3885 val 0.3863
+  epoch  7 train 0.3847 val 0.3864
+  epoch  8 train 0.3848 val 0.3828
+  epoch  9 train 0.3811 val 0.3811
+  epoch 10 train 0.3798 val 0.3888
+  epoch 11 train 0.3791 val 0.3800
+  epoch 12 train 0.3778 val 0.3796
+  epoch 13 train 0.3765 val 0.3783
+  epoch 14 train 0.3760 val 0.3780
+  epoch 15 train 0.3748 val 0.3787
+  epoch 16 train 0.3738 val 0.3806
+  epoch 17 train 0.3734 val 0.3811
+  epoch 18 train 0.3724 val 0.3766
+  epoch 19 train 0.3717 val 0.3798
+  epoch 20 train 0.3710 val 0.3765
+  epoch 21 train 0.3704 val 0.3761
+  epoch 22 train 0.3700 val 0.3758
+  epoch 23 train 0.3696 val 0.3758
+  epoch 24 train 0.3694 val 0.3758
+  epoch 25 train 0.3691 val 0.3757
+Measuring velocity error on dynamic rollouts...
+Done. test precision 1.000 recall 0.995 | eps_pos 0.153 eps_vel 0.684 | margin static 0.153 dynamic 0.256

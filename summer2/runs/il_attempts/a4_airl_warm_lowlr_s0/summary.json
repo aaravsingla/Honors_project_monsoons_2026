@@ -1,0 +1,10 @@
+{
+  "absorbing": false,
+  "bc_warm_start": true,
+  "best_dev_success": 0.45,
+  "best_iteration": 20,
+  "critic_warmup_iterations": 10,
+  "final_dev_success": 0.01,
+  "reward_type": "logit",
+  "wall_clock_s": 419.6
+}

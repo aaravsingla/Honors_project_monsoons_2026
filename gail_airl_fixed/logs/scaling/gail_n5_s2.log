@@ -1,0 +1,22 @@
+  BC warm start: dev 0.11
+  gail it  20 | D acc E/P 0.68/0.68 | crash-gap +0.04 | rollouts S/C/T 0.08/0.82/0.10 | dev 0.12 | 18s
+  gail it  40 | D acc E/P 0.92/0.47 | crash-gap +0.01 | rollouts S/C/T 0.06/0.89/0.06 | dev 0.10 | 36s
+  gail it  60 | D acc E/P 0.97/0.67 | crash-gap +0.05 | rollouts S/C/T 0.10/0.78/0.12 | dev 0.16 | 56s
+  gail it  80 | D acc E/P 0.95/0.71 | crash-gap +0.10 | rollouts S/C/T 0.12/0.62/0.25 | dev 0.16 | 76s
+  gail it 100 | D acc E/P 0.95/0.81 | crash-gap +0.16 | rollouts S/C/T 0.05/0.81/0.14 | dev 0.16 | 95s
+  gail it 120 | D acc E/P 0.99/0.65 | crash-gap +0.06 | rollouts S/C/T 0.17/0.67/0.17 | dev 0.16 | 112s
+  gail it 140 | D acc E/P 0.98/0.67 | crash-gap +0.19 | rollouts S/C/T 0.29/0.68/0.03 | dev 0.17 | 130s
+  gail it 160 | D acc E/P 1.00/0.86 | crash-gap +0.03 | rollouts S/C/T 0.12/0.69/0.19 | dev 0.15 | 149s
+  gail it 180 | D acc E/P 1.00/0.82 | crash-gap +0.18 | rollouts S/C/T 0.23/0.65/0.13 | dev 0.14 | 172s
+  gail it 200 | D acc E/P 1.00/0.80 | crash-gap +0.22 | rollouts S/C/T 0.15/0.79/0.06 | dev 0.17 | 222s
+  gail it 220 | D acc E/P 0.99/0.72 | crash-gap +0.17 | rollouts S/C/T 0.19/0.74/0.06 | dev 0.13 | 251s
+  gail it 240 | D acc E/P 1.00/0.78 | crash-gap +0.21 | rollouts S/C/T 0.11/0.77/0.11 | dev 0.13 | 276s
+  gail it 260 | D acc E/P 1.00/0.69 | crash-gap +0.28 | rollouts S/C/T 0.15/0.74/0.12 | dev 0.16 | 305s
+  gail it 280 | D acc E/P 1.00/0.80 | crash-gap +0.39 | rollouts S/C/T 0.17/0.78/0.06 | dev 0.12 | 334s
+  gail it 300 | D acc E/P 1.00/0.79 | crash-gap +0.67 | rollouts S/C/T 0.26/0.63/0.11 | dev 0.16 | 366s
+  gail it 320 | D acc E/P 1.00/0.85 | crash-gap +0.58 | rollouts S/C/T 0.17/0.61/0.22 | dev 0.12 | 397s
+  gail it 340 | D acc E/P 1.00/0.84 | crash-gap +0.75 | rollouts S/C/T 0.20/0.72/0.08 | dev 0.14 | 429s
+  gail it 360 | D acc E/P 1.00/0.79 | crash-gap +0.88 | rollouts S/C/T 0.07/0.78/0.15 | dev 0.12 | 463s
+  gail it 380 | D acc E/P 1.00/0.89 | crash-gap +0.78 | rollouts S/C/T 0.24/0.59/0.17 | dev 0.08 | 494s
+  gail it 400 | D acc E/P 1.00/0.83 | crash-gap +1.26 | rollouts S/C/T 0.26/0.63/0.11 | dev 0.15 | 530s
+runs/scaling/gail_n5_s2: {'bc_warmstart_dev': 0.11, 'best_dev_success': 0.17, 'best_iteration': 140, 'final_dev_success': 0.15, 'wall_clock_s': 532.3}

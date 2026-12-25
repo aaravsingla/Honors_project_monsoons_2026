@@ -1,0 +1,22 @@
+  BC warm start: dev success 0.62
+  airl it  20 | D loss 1.679 acc E/P 0.42/0.54 | V_abs +0.0 | rollouts S/C/T 0.52/0.48/0.00 | dev 0.59 | 24s
+  airl it  40 | D loss 1.515 acc E/P 0.49/0.63 | V_abs +0.0 | rollouts S/C/T 0.47/0.41/0.12 | dev 0.28 | 71s
+  airl it  60 | D loss 1.438 acc E/P 0.52/0.67 | V_abs +0.0 | rollouts S/C/T 0.67/0.28/0.06 | dev 0.33 | 119s
+  airl it  80 | D loss 1.331 acc E/P 0.55/0.72 | V_abs +0.0 | rollouts S/C/T 0.50/0.41/0.09 | dev 0.41 | 167s
+  airl it 100 | D loss 1.202 acc E/P 0.60/0.75 | V_abs +0.0 | rollouts S/C/T 0.52/0.44/0.04 | dev 0.36 | 215s
+  airl it 120 | D loss 1.180 acc E/P 0.62/0.75 | V_abs +0.0 | rollouts S/C/T 0.15/0.69/0.15 | dev 0.26 | 263s
+  airl it 140 | D loss 1.206 acc E/P 0.60/0.75 | V_abs +0.0 | rollouts S/C/T 0.35/0.57/0.09 | dev 0.24 | 310s
+  airl it 160 | D loss 1.135 acc E/P 0.62/0.73 | V_abs +0.0 | rollouts S/C/T 0.26/0.68/0.06 | dev 0.31 | 357s
+  airl it 180 | D loss 1.248 acc E/P 0.59/0.74 | V_abs +0.0 | rollouts S/C/T 0.30/0.65/0.04 | dev 0.16 | 414s
+  airl it 200 | D loss 1.233 acc E/P 0.58/0.77 | V_abs +0.0 | rollouts S/C/T 0.16/0.68/0.16 | dev 0.09 | 468s
+  airl it 220 | D loss 1.074 acc E/P 0.67/0.78 | V_abs +0.0 | rollouts S/C/T 0.19/0.72/0.08 | dev 0.08 | 520s
+  airl it 240 | D loss 1.151 acc E/P 0.65/0.77 | V_abs +0.0 | rollouts S/C/T 0.17/0.75/0.08 | dev 0.11 | 571s
+  airl it 260 | D loss 1.233 acc E/P 0.61/0.72 | V_abs +0.0 | rollouts S/C/T 0.29/0.65/0.06 | dev 0.16 | 622s
+  airl it 280 | D loss 1.133 acc E/P 0.64/0.78 | V_abs +0.0 | rollouts S/C/T 0.16/0.75/0.09 | dev 0.08 | 674s
+  airl it 300 | D loss 1.057 acc E/P 0.69/0.77 | V_abs +0.0 | rollouts S/C/T 0.07/0.90/0.02 | dev 0.09 | 721s
+  airl it 320 | D loss 0.999 acc E/P 0.69/0.83 | V_abs +0.0 | rollouts S/C/T 0.10/0.85/0.05 | dev 0.07 | 763s
+  airl it 340 | D loss 1.029 acc E/P 0.69/0.80 | V_abs +0.0 | rollouts S/C/T 0.15/0.85/0.00 | dev 0.05 | 805s
+  airl it 360 | D loss 1.067 acc E/P 0.66/0.78 | V_abs +0.0 | rollouts S/C/T 0.06/0.81/0.12 | dev 0.08 | 847s
+  airl it 380 | D loss 1.157 acc E/P 0.65/0.75 | V_abs +0.0 | rollouts S/C/T 0.14/0.83/0.03 | dev 0.09 | 888s
+  airl it 400 | D loss 1.217 acc E/P 0.60/0.74 | V_abs +0.0 | rollouts S/C/T 0.03/0.94/0.03 | dev 0.08 | 930s
+runs/il/airl_s1: {'best_dev_success': 0.59, 'best_iteration': 20, 'final_dev_success': 0.08, 'absorbing': False, 'reward_type': 'logit', 'bc_warm_start': True, 'critic_warmup_iterations': 10, 'wall_clock_s': 939.4}

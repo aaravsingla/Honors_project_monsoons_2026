@@ -1,0 +1,47 @@
+{
+ "lidar": {
+  "episodes": 200,
+  "replay_outcomes": {
+   "success": 200
+  },
+  "steps_compared": 11208,
+  "episode_length_mismatches": 0,
+  "max_abs_obs_diff_train_vs_eval": 0.0,
+  "max_abs_diff_saved_action_vs_expert_on_same_state": 0.0,
+  "action_norm_max": 1.0,
+  "actions_above_max_speed": 0,
+  "obs_range": [
+   -0.7469907999038696,
+   1.0
+  ]
+ },
+ "visual_train": {
+  "root": "data/expert_train",
+  "episodes": 250,
+  "replay_outcomes": {
+   "success": 250
+  },
+  "steps_compared": 21002,
+  "episode_length_mismatches": 0,
+  "max_abs_pixel_diff_saved_vs_eval_frame": 0,
+  "max_abs_diff_train_tensor_vs_eval_tensor": 0.0,
+  "max_abs_diff_saved_action_vs_expert_on_same_state": 0.0,
+  "action_norm_max": 1.0,
+  "actions_changed_by_env_clip": 0
+ },
+ "conventions": {
+  "dt": 0.15,
+  "max_speed": 1.0,
+  "displacement_for_unit_x_action": 0.1499999761581421,
+  "displacement_matches_dt": true,
+  "clip_is_by_magnitude": true,
+  "robot_pixel_centre_rc": [
+   75.0,
+   8.0
+  ],
+  "expected_pixel_centre_rc": [
+   74.69999694824219,
+   8.300000190734863
+  ]
+ }
+}

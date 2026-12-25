@@ -1,0 +1,43 @@
+Device: mps | train frames: 16819 | validation frames: 4183
+Epoch 001/40 | train MSE=0.045026 | val MSE=0.033008
+Epoch 002/40 | train MSE=0.022360 | val MSE=0.012083
+Epoch 003/40 | train MSE=0.013623 | val MSE=0.009956
+Epoch 004/40 | train MSE=0.012685 | val MSE=0.008695
+Epoch 005/40 | train MSE=0.010412 | val MSE=0.005417
+Epoch 006/40 | train MSE=0.007286 | val MSE=0.004080
+Epoch 007/40 | train MSE=0.006469 | val MSE=0.004171
+Epoch 008/40 | train MSE=0.005612 | val MSE=0.003529
+Epoch 009/40 | train MSE=0.005161 | val MSE=0.003046
+Epoch 010/40 | train MSE=0.004670 | val MSE=0.002911
+Epoch 011/40 | train MSE=0.004307 | val MSE=0.002922
+Epoch 012/40 | train MSE=0.004066 | val MSE=0.003719
+Epoch 013/40 | train MSE=0.003835 | val MSE=0.002749
+Epoch 014/40 | train MSE=0.003629 | val MSE=0.002827
+Epoch 015/40 | train MSE=0.003429 | val MSE=0.002689
+Epoch 016/40 | train MSE=0.003274 | val MSE=0.002589
+Epoch 017/40 | train MSE=0.003075 | val MSE=0.002529
+Epoch 018/40 | train MSE=0.003106 | val MSE=0.002738
+Epoch 019/40 | train MSE=0.002879 | val MSE=0.002736
+Epoch 020/40 | train MSE=0.002729 | val MSE=0.002464
+Epoch 021/40 | train MSE=0.002743 | val MSE=0.002376
+Epoch 022/40 | train MSE=0.002637 | val MSE=0.002233
+Epoch 023/40 | train MSE=0.002585 | val MSE=0.002595
+Epoch 024/40 | train MSE=0.002545 | val MSE=0.002375
+Epoch 025/40 | train MSE=0.002406 | val MSE=0.002429
+Epoch 026/40 | train MSE=0.002396 | val MSE=0.002526
+Epoch 027/40 | train MSE=0.002349 | val MSE=0.002562
+Epoch 028/40 | train MSE=0.002359 | val MSE=0.002419
+Epoch 029/40 | train MSE=0.002219 | val MSE=0.002282
+Epoch 030/40 | train MSE=0.002217 | val MSE=0.002208
+Epoch 031/40 | train MSE=0.002154 | val MSE=0.002344
+Epoch 032/40 | train MSE=0.002114 | val MSE=0.002308
+Epoch 033/40 | train MSE=0.002099 | val MSE=0.002350
+Epoch 034/40 | train MSE=0.002019 | val MSE=0.002366
+Epoch 035/40 | train MSE=0.002114 | val MSE=0.002174
+Epoch 036/40 | train MSE=0.002041 | val MSE=0.002329
+Epoch 037/40 | train MSE=0.001932 | val MSE=0.002278
+Epoch 038/40 | train MSE=0.002033 | val MSE=0.002273
+Epoch 039/40 | train MSE=0.001878 | val MSE=0.002336
+Epoch 040/40 | train MSE=0.001835 | val MSE=0.002167
+Training complete. Best validation MSE: 0.002167
+Best checkpoint: runs/bc_shift_s44/checkpoint_best.pt

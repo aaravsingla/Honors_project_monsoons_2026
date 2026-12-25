@@ -1,0 +1,428 @@
+{
+  "methods": {
+    "bc": {
+      "aggregate": {
+        "collision": {
+          "max": 0.435,
+          "mean": 0.42,
+          "min": 0.405,
+          "n_seeds": 3,
+          "per_seed": [
+            0.42,
+            0.435,
+            0.405
+          ],
+          "std": 0.0122
+        },
+        "success": {
+          "max": 0.59,
+          "mean": 0.5733,
+          "min": 0.55,
+          "n_seeds": 3,
+          "per_seed": [
+            0.58,
+            0.55,
+            0.59
+          ],
+          "std": 0.017
+        },
+        "timeout": {
+          "max": 0.015,
+          "mean": 0.0067,
+          "min": 0.0,
+          "n_seeds": 3,
+          "per_seed": [
+            0.0,
+            0.015,
+            0.005
+          ],
+          "std": 0.0062
+        }
+      },
+      "per_seed": {
+        "42": {
+          "collision": 84,
+          "collision_ci95": [
+            0.3537,
+            0.4893
+          ],
+          "collision_rate": 0.42,
+          "episodes": 200,
+          "mean_path_length": 8.580126892272382,
+          "mean_steps_success": 84.4396551724138,
+          "success": 116,
+          "success_ci95": [
+            0.5107,
+            0.6463
+          ],
+          "success_rate": 0.58,
+          "timeout": 0,
+          "timeout_rate": 0.0
+        },
+        "43": {
+          "collision": 87,
+          "collision_ci95": [
+            0.3682,
+            0.5043
+          ],
+          "collision_rate": 0.435,
+          "episodes": 200,
+          "mean_path_length": 8.556411173008382,
+          "mean_steps_success": 84.06363636363636,
+          "success": 110,
+          "success_ci95": [
+            0.4808,
+            0.6174
+          ],
+          "success_rate": 0.55,
+          "timeout": 3,
+          "timeout_rate": 0.015
+        },
+        "44": {
+          "collision": 81,
+          "collision_ci95": [
+            0.3394,
+            0.4742
+          ],
+          "collision_rate": 0.405,
+          "episodes": 200,
+          "mean_path_length": 8.65665695393458,
+          "mean_steps_success": 83.72881355932203,
+          "success": 118,
+          "success_ci95": [
+            0.5208,
+            0.6558
+          ],
+          "success_rate": 0.59,
+          "timeout": 1,
+          "timeout_rate": 0.005
+        }
+      }
+    },
+    "expert": {
+      "aggregate": null,
+      "per_seed": {},
+      "summary": {
+        "collision": 0,
+        "collision_ci95": [
+          0.0,
+          0.0188
+        ],
+        "collision_rate": 0.0,
+        "episodes": 200,
+        "mean_path_length": 11.179087906312198,
+        "mean_steps_success": 84.175,
+        "success": 200,
+        "success_ci95": [
+          0.9812,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "timeout": 0,
+        "timeout_rate": 0.0
+      }
+    },
+    "gail_dev_selected": {
+      "aggregate": {
+        "collision": {
+          "max": 0.45,
+          "mean": 0.4183,
+          "min": 0.385,
+          "n_seeds": 3,
+          "per_seed": [
+            0.385,
+            0.45,
+            0.42
+          ],
+          "std": 0.0266
+        },
+        "success": {
+          "max": 0.61,
+          "mean": 0.5733,
+          "min": 0.54,
+          "n_seeds": 3,
+          "per_seed": [
+            0.61,
+            0.54,
+            0.57
+          ],
+          "std": 0.0287
+        },
+        "timeout": {
+          "max": 0.01,
+          "mean": 0.0083,
+          "min": 0.005,
+          "n_seeds": 3,
+          "per_seed": [
+            0.005,
+            0.01,
+            0.01
+          ],
+          "std": 0.0024
+        }
+      },
+      "per_seed": {
+        "42": {
+          "collision": 77,
+          "collision_ci95": [
+            0.3203,
+            0.454
+          ],
+          "collision_rate": 0.385,
+          "episodes": 200,
+          "mean_path_length": 8.820828916467725,
+          "mean_steps_success": 86.88524590163935,
+          "success": 122,
+          "success_ci95": [
+            0.5409,
+            0.6749
+          ],
+          "success_rate": 0.61,
+          "timeout": 1,
+          "timeout_rate": 0.005
+        },
+        "43": {
+          "collision": 90,
+          "collision_ci95": [
+            0.3826,
+            0.5192
+          ],
+          "collision_rate": 0.45,
+          "episodes": 200,
+          "mean_path_length": 8.46244403136894,
+          "mean_steps_success": 84.21296296296296,
+          "success": 108,
+          "success_ci95": [
+            0.4708,
+            0.6077
+          ],
+          "success_rate": 0.54,
+          "timeout": 2,
+          "timeout_rate": 0.01
+        },
+        "44": {
+          "collision": 84,
+          "collision_ci95": [
+            0.3537,
+            0.4893
+          ],
+          "collision_rate": 0.42,
+          "episodes": 200,
+          "mean_path_length": 8.642408355884253,
+          "mean_steps_success": 83.12280701754386,
+          "success": 114,
+          "success_ci95": [
+            0.5007,
+            0.6367
+          ],
+          "success_rate": 0.57,
+          "timeout": 2,
+          "timeout_rate": 0.01
+        }
+      }
+    },
+    "gail_final_iterate": {
+      "aggregate": {
+        "collision": {
+          "max": 0.425,
+          "mean": 0.4067,
+          "min": 0.395,
+          "n_seeds": 3,
+          "per_seed": [
+            0.395,
+            0.425,
+            0.4
+          ],
+          "std": 0.0131
+        },
+        "success": {
+          "max": 0.595,
+          "mean": 0.5783,
+          "min": 0.545,
+          "n_seeds": 3,
+          "per_seed": [
+            0.595,
+            0.545,
+            0.595
+          ],
+          "std": 0.0236
+        },
+        "timeout": {
+          "max": 0.03,
+          "mean": 0.015,
+          "min": 0.005,
+          "n_seeds": 3,
+          "per_seed": [
+            0.01,
+            0.03,
+            0.005
+          ],
+          "std": 0.0108
+        }
+      },
+      "per_seed": {
+        "42": {
+          "collision": 79,
+          "collision_ci95": [
+            0.3298,
+            0.4641
+          ],
+          "collision_rate": 0.395,
+          "episodes": 200,
+          "mean_path_length": 8.78852481212467,
+          "mean_steps_success": 88.08403361344538,
+          "success": 119,
+          "success_ci95": [
+            0.5258,
+            0.6606
+          ],
+          "success_rate": 0.595,
+          "timeout": 2,
+          "timeout_rate": 0.01
+        },
+        "43": {
+          "collision": 85,
+          "collision_ci95": [
+            0.3585,
+            0.4943
+          ],
+          "collision_rate": 0.425,
+          "episodes": 200,
+          "mean_path_length": 8.715244388896972,
+          "mean_steps_success": 85.41284403669725,
+          "success": 109,
+          "success_ci95": [
+            0.4758,
+            0.6125
+          ],
+          "success_rate": 0.545,
+          "timeout": 6,
+          "timeout_rate": 0.03
+        },
+        "44": {
+          "collision": 80,
+          "collision_ci95": [
+            0.3346,
+            0.4692
+          ],
+          "collision_rate": 0.4,
+          "episodes": 200,
+          "mean_path_length": 8.681046827677637,
+          "mean_steps_success": 83.5126050420168,
+          "success": 119,
+          "success_ci95": [
+            0.5258,
+            0.6606
+          ],
+          "success_rate": 0.595,
+          "timeout": 1,
+          "timeout_rate": 0.005
+        }
+      }
+    }
+  },
+  "num_obstacles": 5,
+  "paired_bc_vs_gail": {
+    "gail_dev_selected": {
+      "42": {
+        "bc_only_success": 3,
+        "both_fail": 75,
+        "both_success": 113,
+        "diff_ci95": [
+          -0.0037,
+          0.0637
+        ],
+        "discordant": 12,
+        "gail_only_success": 9,
+        "mcnemar_exact_p_value": 0.146,
+        "n_paired": 200,
+        "significant_at_0.05": false,
+        "success_diff_gail_minus_bc": 0.03
+      },
+      "43": {
+        "bc_only_success": 6,
+        "both_fail": 86,
+        "both_success": 104,
+        "diff_ci95": [
+          -0.041,
+          0.021
+        ],
+        "discordant": 10,
+        "gail_only_success": 4,
+        "mcnemar_exact_p_value": 0.7539,
+        "n_paired": 200,
+        "significant_at_0.05": false,
+        "success_diff_gail_minus_bc": -0.01
+      },
+      "44": {
+        "bc_only_success": 6,
+        "both_fail": 80,
+        "both_success": 112,
+        "diff_ci95": [
+          -0.0476,
+          0.0076
+        ],
+        "discordant": 8,
+        "gail_only_success": 2,
+        "mcnemar_exact_p_value": 0.2891,
+        "n_paired": 200,
+        "significant_at_0.05": false,
+        "success_diff_gail_minus_bc": -0.02
+      }
+    },
+    "gail_final_iterate": {
+      "42": {
+        "bc_only_success": 6,
+        "both_fail": 75,
+        "both_success": 110,
+        "diff_ci95": [
+          -0.0229,
+          0.0529
+        ],
+        "discordant": 15,
+        "gail_only_success": 9,
+        "mcnemar_exact_p_value": 0.6072,
+        "n_paired": 200,
+        "significant_at_0.05": false,
+        "success_diff_gail_minus_bc": 0.015
+      },
+      "43": {
+        "bc_only_success": 13,
+        "both_fail": 78,
+        "both_success": 97,
+        "diff_ci95": [
+          -0.054,
+          0.044
+        ],
+        "discordant": 25,
+        "gail_only_success": 12,
+        "mcnemar_exact_p_value": 1.0,
+        "n_paired": 200,
+        "significant_at_0.05": false,
+        "success_diff_gail_minus_bc": -0.005
+      },
+      "44": {
+        "bc_only_success": 2,
+        "both_fail": 79,
+        "both_success": 116,
+        "diff_ci95": [
+          -0.0169,
+          0.0269
+        ],
+        "discordant": 5,
+        "gail_only_success": 3,
+        "mcnemar_exact_p_value": 1.0,
+        "n_paired": 200,
+        "significant_at_0.05": false,
+        "success_diff_gail_minus_bc": 0.005
+      }
+    }
+  },
+  "seed_manifest": "data/expert_test200",
+  "test_episodes": 200,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ]
+}

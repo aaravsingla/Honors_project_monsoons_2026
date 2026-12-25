@@ -1,0 +1,6 @@
+{
+  "best_val_mse": 0.020364414900541306,
+  "dev_success": 0.15,
+  "selection": "lowest validation MSE (best == last)",
+  "wall_clock_s": 8.3
+}

@@ -1,0 +1,60 @@
+ceiling lidar lidar32 [0.52, 0.55, 0.545]
+ceiling lidar lidar128 [0.595, 0.555, 0.555]
+ceiling lidar privileged [0.345, 0.35, 0.33]
+ceiling visual privileged [0.36, 0.38, 0.385]
+{
+ "lidar_task/lidar32": {
+  "obs_dim": 35,
+  "success_mean": 0.5383333333333334,
+  "success_std": 0.013123346456686365,
+  "per_seed": [
+   0.52,
+   0.55,
+   0.545
+  ],
+  "collision_mean": 0.46166666666666667,
+  "timeout_mean": 0.0
+ },
+ "lidar_task/lidar128": {
+  "obs_dim": 131,
+  "success_mean": 0.5683333333333334,
+  "success_std": 0.018856180831641232,
+  "per_seed": [
+   0.595,
+   0.555,
+   0.555
+  ],
+  "collision_mean": 0.4316666666666667,
+  "timeout_mean": 0.0
+ },
+ "lidar_task/privileged": {
+  "obs_dim": 35,
+  "success_mean": 0.3416666666666666,
+  "success_std": 0.008498365855987957,
+  "per_seed": [
+   0.345,
+   0.35,
+   0.33
+  ],
+  "collision_mean": 0.6566666666666667,
+  "timeout_mean": 0.0016666666666666668
+ },
+ "visual_task/privileged": {
+  "obs_dim": 23,
+  "success_mean": 0.375,
+  "success_std": 0.010801234497346443,
+  "per_seed": [
+   0.36,
+   0.38,
+   0.385
+  ],
+  "collision_mean": 0.6183333333333333,
+  "timeout_mean": 0.006666666666666667
+ },
+ "lidar_task/expert": {
+  "success_mean": 0.99
+ },
+ "visual_task/expert": {
+  "success_mean": 1.0
+ }
+}

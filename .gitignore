@@ -1,8 +1,14 @@
-.venv/
+# Python / OS
 __pycache__/
 *.pyc
-.DS_Store
 .pytest_cache/
+.DS_Store
+
+# virtualenvs: ".venv/" matches real directories, ".venv" also matches the
+# symlink gail_airl_fixed/.venv -> ../summer2/.venv
+.venv/
+.venv
+
 # large binaries: model checkpoints, datasets, rollout data
 *.pt
 *.pth
@@ -10,3 +16,14 @@ __pycache__/
 *.pkl
 summer2/data/
 report/*.zip
+
+# LaTeX build by-products
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+slides/*.aux
+slides/*.log
+slides/*.out

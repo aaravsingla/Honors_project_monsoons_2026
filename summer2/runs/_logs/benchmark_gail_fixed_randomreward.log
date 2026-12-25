@@ -1,0 +1,18 @@
+Device: mps | output: runs/benchmark_gail_fixed_randomreward
+Locked test set: data/expert_test200 (200 seeds, 5 obstacles)
+
+Held-out evaluation on the locked test set...
+  expert                success=1.000
+  bc                   seed 42 success=0.580 collision=0.420
+  gail_dev_selected    seed 42 success=0.640 collision=0.350
+  gail_final_iterate   seed 42 success=0.615 collision=0.365
+
+Paired BC vs GAIL (same scenes, per seed):
+  BC vs gail_dev_selected    seed 42: diff= +6.0pp p=0.0169 SIGNIFICANT
+  BC vs gail_final_iterate   seed 42: diff= +3.5pp p=0.2478 ns
+  saved runs/benchmark_gail_fixed_randomreward/heldout_multiseed.png
+  saved runs/benchmark_gail_fixed_randomreward/gail_training_collapse.png
+  saved runs/benchmark_gail_fixed_randomreward/discriminator_mechanism.png
+  saved runs/benchmark_gail_fixed_randomreward/results.md
+
+Benchmark complete. Assets in runs/benchmark_gail_fixed_randomreward

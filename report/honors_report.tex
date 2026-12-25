@@ -316,7 +316,7 @@ own starting point BC-1000 is not significant ($p=0.17$--$0.86$), in line with t
 CBF from pixels every policy is nearly collision-free, and better base policies need the filter less:
 timeouts under the filter drop from 10.5\% (BC-250) to 3.0\% (DAgger). The learned policy and the filter are
 therefore complementary. The density sweep (Fig.~\ref{fig:gail}b) shows the same ranking at every density,
-and Fig.~\ref{fig:gallery} shows a typical case fixed by the improved policy.
+and Fig.~\ref{fig:gallery} shows typical cases fixed by the improved policy.
 
 \begin{table}[h]
 \centering\small
@@ -336,11 +336,13 @@ BC, 1000 demos & $68.3\pm1.3$ & [64.5, 71.9] & 31.3 & $94.8\pm0.2$ & $97.8\pm0.5
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.80\textwidth]{figures/gallery_row.png}
-\caption{Dev scene 40005: the original BC (left) cuts too close and collides (circle); the VO expert (centre)
-and the improved DAgger policy (right) pass the obstacle and reach the goal (star).}
+\includegraphics[width=0.72\textwidth]{figures/failure_gallery_dagger.png}
+\caption{Failure gallery: the first three dev scenes (40005, 40009, 40015; seed-42 policies) where the original
+BC collides and DAgger succeeds. Columns: original BC (crash point circled), VO expert, improved DAgger policy.
+In every scene BC cuts too close to an obstacle the expert steers around, while DAgger follows nearly the
+expert's line to the goal (star).}
 \label{fig:gallery}
 \end{figure}
 

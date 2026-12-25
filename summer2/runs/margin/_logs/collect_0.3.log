@@ -1,0 +1,28 @@
+/Users/aaravsingla/Desktop/research/summer2/.venv/bin/python -m scripts.collect_expert_data --split margin0p30 --episodes 250 --seed-start 1000 --safety-margin 0.3
+Saved 25/250 successful episodes after 27 attempts
+Saved 50/250 successful episodes after 52 attempts
+Saved 75/250 successful episodes after 77 attempts
+Saved 100/250 successful episodes after 103 attempts
+Saved 125/250 successful episodes after 131 attempts
+Saved 150/250 successful episodes after 159 attempts
+Saved 175/250 successful episodes after 186 attempts
+Saved 200/250 successful episodes after 212 attempts
+Saved 225/250 successful episodes after 238 attempts
+Saved 250/250 successful episodes after 266 attempts
+Saved manifest: data/expert_margin0p30/manifest.json
+{
+  "split": "margin0p30",
+  "requested_successful_episodes": 250,
+  "attempted_episodes": 266,
+  "seed_start": 1000,
+  "num_obstacles": 5,
+  "outcomes_over_attempts": {
+    "success": 250,
+    "collision": 6,
+    "timeout": 10
+  },
+  "observation": "84x84 RGB uint8 image",
+  "action": "2D velocity in world units per second",
+  "expert": "VelocityObstacleExpert",
+  "expert_safety_margin": 0.3
+}

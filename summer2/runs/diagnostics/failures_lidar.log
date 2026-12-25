@@ -1,0 +1,157 @@
+0 410000 other err win 0.530 vs exp 0.265 recover@-10 True avg 0
+0 410001 compounding err win 0.257 vs exp 0.095 recover@-10 True avg 0
+0 410005 other err win 0.120 vs exp 0.107 recover@-10 True avg 0
+0 410008 compounding err win 0.386 vs exp 0.187 recover@-10 True avg 0
+0 410009 other err win 0.401 vs exp 0.250 recover@-10 False avg 0
+0 410011 compounding err win 0.151 vs exp 0.091 recover@-10 True avg 0
+0 410013 compounding err win 0.211 vs exp 0.121 recover@-10 True avg 0
+0 410015 compounding err win 0.333 vs exp 0.173 recover@-10 True avg 0
+0 410019 compounding err win 1.336 vs exp 0.280 recover@-10 True avg 0
+0 410020 averaging err win 0.790 vs exp 0.253 recover@-10 False avg 1
+0 410021 averaging err win 0.590 vs exp 0.222 recover@-10 True avg 4
+0 410023 other err win 0.293 vs exp 0.119 recover@-10 False avg 0
+0 410025 compounding err win 0.421 vs exp 0.216 recover@-10 True avg 0
+0 410027 compounding err win 0.392 vs exp 0.148 recover@-10 True avg 0
+0 410032 compounding err win 0.791 vs exp 0.225 recover@-10 True avg 0
+0 410035 other err win 0.488 vs exp 0.283 recover@-10 True avg 0
+0 410036 compounding err win 0.605 vs exp 0.133 recover@-10 True avg 0
+0 410042 compounding err win 0.653 vs exp 0.131 recover@-10 True avg 0
+0 410043 other err win 0.480 vs exp 0.287 recover@-10 True avg 0
+0 410050 averaging err win 0.608 vs exp 0.196 recover@-10 False avg 1
+0 410053 other err win 0.241 vs exp 0.130 recover@-10 True avg 0
+0 410054 other err win 0.425 vs exp 0.266 recover@-10 True avg 0
+0 410055 compounding err win 0.470 vs exp 0.215 recover@-10 True avg 0
+0 410061 compounding err win 0.608 vs exp 0.197 recover@-10 True avg 0
+0 410064 compounding err win 0.439 vs exp 0.145 recover@-10 True avg 0
+0 410065 compounding err win 0.378 vs exp 0.168 recover@-10 True avg 0
+0 410066 compounding err win 0.697 vs exp 0.267 recover@-10 True avg 0
+0 410067 compounding err win 0.336 vs exp 0.166 recover@-10 True avg 0
+0 410068 compounding err win 0.319 vs exp 0.107 recover@-10 True avg 0
+0 410071 other err win 0.425 vs exp 0.203 recover@-10 True avg 0
+0 410074 compounding err win 0.227 vs exp 0.122 recover@-10 True avg 0
+0 410075 compounding err win 0.710 vs exp 0.346 recover@-10 True avg 0
+0 410076 compounding err win 0.657 vs exp 0.169 recover@-10 True avg 0
+0 410080 compounding err win 0.327 vs exp 0.132 recover@-10 True avg 0
+0 410082 other err win 0.313 vs exp 0.203 recover@-10 True avg 0
+0 410090 compounding err win 0.553 vs exp 0.165 recover@-10 True avg 0
+0 410093 averaging err win 0.651 vs exp 0.224 recover@-10 True avg 3
+0 410094 other err win 0.193 vs exp 0.114 recover@-10 True avg 0
+0 410096 compounding err win 0.733 vs exp 0.292 recover@-10 True avg 0
+1 410000 compounding err win 0.721 vs exp 0.271 recover@-10 True avg 0
+1 410001 other err win 0.222 vs exp 0.104 recover@-10 True avg 0
+1 410005 other err win 0.104 vs exp 0.158 recover@-10 True avg 0
+1 410008 other err win 0.209 vs exp 0.187 recover@-10 True avg 0
+1 410009 other err win 0.441 vs exp 0.316 recover@-10 False avg 0
+1 410011 compounding err win 0.196 vs exp 0.096 recover@-10 True avg 0
+1 410013 other err win 0.140 vs exp 0.129 recover@-10 True avg 0
+1 410015 other err win 0.191 vs exp 0.130 recover@-10 True avg 0
+1 410019 compounding err win 1.004 vs exp 0.265 recover@-10 True avg 0
+1 410020 averaging err win 0.705 vs exp 0.261 recover@-10 True avg 1
+1 410021 averaging err win 0.688 vs exp 0.204 recover@-10 True avg 3
+1 410023 compounding err win 0.202 vs exp 0.096 recover@-10 True avg 0
+1 410025 compounding err win 0.429 vs exp 0.223 recover@-10 True avg 0
+1 410027 other err win 0.313 vs exp 0.150 recover@-10 True avg 0
+1 410032 compounding err win 0.765 vs exp 0.250 recover@-10 True avg 0
+1 410035 compounding err win 0.527 vs exp 0.253 recover@-10 True avg 0
+1 410036 compounding err win 0.839 vs exp 0.137 recover@-10 True avg 0
+1 410037 other err win 0.119 vs exp 0.169 recover@-10 True avg 0
+1 410042 averaging err win 0.497 vs exp 0.127 recover@-10 True avg 2
+1 410043 other err win 0.307 vs exp 0.210 recover@-10 True avg 0
+1 410050 averaging err win 0.681 vs exp 0.168 recover@-10 False avg 1
+1 410053 other err win 0.197 vs exp 0.094 recover@-10 True avg 0
+1 410054 compounding err win 0.545 vs exp 0.233 recover@-10 True avg 0
+1 410055 compounding err win 0.481 vs exp 0.195 recover@-10 True avg 0
+1 410061 averaging err win 0.767 vs exp 0.176 recover@-10 True avg 1
+1 410064 compounding err win 0.479 vs exp 0.137 recover@-10 True avg 0
+1 410065 other err win 0.277 vs exp 0.183 recover@-10 True avg 0
+1 410066 compounding err win 0.610 vs exp 0.285 recover@-10 True avg 0
+1 410067 compounding err win 0.349 vs exp 0.141 recover@-10 True avg 0
+1 410068 averaging err win 0.778 vs exp 0.124 recover@-10 True avg 1
+1 410070 compounding err win 0.708 vs exp 0.197 recover@-10 True avg 0
+1 410071 compounding err win 0.471 vs exp 0.189 recover@-10 True avg 0
+1 410074 compounding err win 0.255 vs exp 0.109 recover@-10 True avg 0
+1 410075 compounding err win 0.765 vs exp 0.325 recover@-10 True avg 0
+1 410076 compounding err win 0.595 vs exp 0.195 recover@-10 True avg 0
+1 410080 other err win 0.252 vs exp 0.162 recover@-10 True avg 0
+1 410089 other err win 0.258 vs exp 0.163 recover@-10 True avg 0
+1 410090 compounding err win 0.434 vs exp 0.152 recover@-10 True avg 0
+1 410093 averaging err win 0.719 vs exp 0.236 recover@-10 True avg 3
+1 410096 compounding err win 0.777 vs exp 0.290 recover@-10 True avg 0
+2 410000 averaging err win 0.499 vs exp 0.251 recover@-10 True avg 1
+2 410001 compounding err win 0.258 vs exp 0.095 recover@-10 True avg 0
+2 410008 compounding err win 0.494 vs exp 0.173 recover@-10 True avg 0
+2 410009 other err win 0.466 vs exp 0.295 recover@-10 False avg 0
+2 410011 compounding err win 0.262 vs exp 0.124 recover@-10 True avg 0
+2 410013 other err win 0.132 vs exp 0.098 recover@-10 True avg 0
+2 410015 other err win 0.281 vs exp 0.150 recover@-10 True avg 0
+2 410019 compounding err win 1.225 vs exp 0.271 recover@-10 True avg 0
+2 410020 compounding err win 0.627 vs exp 0.252 recover@-10 True avg 0
+2 410021 averaging err win 0.608 vs exp 0.227 recover@-10 True avg 1
+2 410023 compounding err win 0.200 vs exp 0.112 recover@-10 True avg 0
+2 410024 other err win 0.186 vs exp 0.105 recover@-10 True avg 0
+2 410025 compounding err win 0.456 vs exp 0.228 recover@-10 True avg 0
+2 410027 other err win 0.336 vs exp 0.161 recover@-10 True avg 0
+2 410032 compounding err win 0.908 vs exp 0.248 recover@-10 True avg 0
+2 410035 other err win 0.452 vs exp 0.282 recover@-10 True avg 0
+2 410036 compounding err win 0.628 vs exp 0.120 recover@-10 True avg 0
+2 410042 compounding err win 0.538 vs exp 0.118 recover@-10 True avg 0
+2 410043 other err win 0.432 vs exp 0.241 recover@-10 True avg 0
+2 410050 compounding err win 0.598 vs exp 0.185 recover@-10 True avg 0
+2 410053 other err win 0.217 vs exp 0.120 recover@-10 True avg 0
+2 410054 compounding err win 0.610 vs exp 0.300 recover@-10 True avg 0
+2 410055 other err win 0.398 vs exp 0.210 recover@-10 True avg 0
+2 410061 compounding err win 0.599 vs exp 0.197 recover@-10 True avg 0
+2 410064 compounding err win 0.492 vs exp 0.152 recover@-10 True avg 0
+2 410065 compounding err win 0.481 vs exp 0.215 recover@-10 True avg 0
+2 410066 compounding err win 0.627 vs exp 0.248 recover@-10 True avg 0
+2 410067 compounding err win 0.346 vs exp 0.140 recover@-10 True avg 0
+2 410068 compounding err win 0.545 vs exp 0.119 recover@-10 True avg 0
+2 410071 other err win 0.378 vs exp 0.220 recover@-10 False avg 0
+2 410072 compounding err win 0.254 vs exp 0.131 recover@-10 True avg 0
+2 410074 compounding err win 0.257 vs exp 0.107 recover@-10 True avg 0
+2 410075 compounding err win 0.641 vs exp 0.322 recover@-10 True avg 0
+2 410076 compounding err win 0.623 vs exp 0.169 recover@-10 True avg 0
+2 410079 other err win 0.164 vs exp 0.150 recover@-10 True avg 0
+2 410080 compounding err win 0.650 vs exp 0.174 recover@-10 True avg 0
+2 410082 compounding err win 0.526 vs exp 0.199 recover@-10 True avg 0
+2 410089 other err win 0.289 vs exp 0.150 recover@-10 True avg 0
+2 410090 averaging err win 0.423 vs exp 0.151 recover@-10 True avg 1
+2 410093 averaging err win 0.529 vs exp 0.215 recover@-10 True avg 2
+2 410096 compounding err win 0.732 vs exp 0.272 recover@-10 True avg 0
+{
+ "episodes": 300,
+ "outcomes": {
+  "success": 180,
+  "collision": 120,
+  "timeout": 0
+ },
+ "collisions_analysed": 120,
+ "labels": {
+  "not_seen": 0,
+  "averaging": 15,
+  "compounding": 69,
+  "other": 36
+ },
+ "flags": {
+  "any_flip_in_window": 44,
+  "any_averaging_in_window": 15,
+  "expert_recovers_from_10_before": 112,
+  "expert_recovers_from_1_before": 31,
+  "never_recoverable_on_bc_path": 3
+ },
+ "error_means": {
+  "bc_on_expert_path_collision_scenes": 0.1883245146340418,
+  "bc_on_expert_path_near_obstacles_collision_scenes": 0.19313174086182278,
+  "bc_on_expert_path_success_scenes": 0.10699619123422327,
+  "bc_own_path_early_collision_scenes": 0.3359417439626731,
+  "bc_own_path_last10_collision_scenes": 0.4743775877483169,
+  "bc_own_path_success_scenes": 0.10924008379995413
+ },
+ "latest_recoverable_steps_before_impact_median": 2.0,
+ "hit_obstacle_radius_px_median": 5.0,
+ "visibility": {
+  "never_seen_in_last10": 0,
+  "seen_at_last_step": 120,
+  "median_steps_seen_of_10": 10.0
+ }
+}

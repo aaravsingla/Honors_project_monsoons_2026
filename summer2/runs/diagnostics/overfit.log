@@ -1,0 +1,24 @@
+lidar 1 0 mse=0.00055 success=1.00
+lidar 1 1 mse=0.00056 success=1.00
+lidar 1 2 mse=0.00062 success=0.00
+lidar 5 0 mse=0.00097 success=0.60
+lidar 5 1 mse=0.00088 success=1.00
+lidar 5 2 mse=0.00086 success=0.80
+lidar 20 0 mse=0.00173 success=1.00
+lidar 20 1 mse=0.00172 success=1.00
+lidar 20 2 mse=0.00165 success=0.95
+visual 1 42 mse=0.00001 success=1.00
+visual 1 43 mse=0.00000 success=1.00
+visual 1 44 mse=0.00000 success=1.00
+visual 5 42 mse=0.00018 success=0.80
+visual 5 43 mse=0.00016 success=1.00
+visual 5 44 mse=0.00020 success=1.00
+visual 20 42 mse=0.00044 success=0.85
+visual 20 43 mse=0.00063 success=0.75
+visual 20 44 mse=0.00062 success=0.85
+{'task': 'lidar', 'checkpoint': 'runs/il/bc_s0', 'scenes': '200 training scenes', 'success': 100, 'collision': 100, 'timeout': 0}
+{'task': 'lidar', 'checkpoint': 'runs/il/bc_s1', 'scenes': '200 training scenes', 'success': 111, 'collision': 89, 'timeout': 0}
+{'task': 'lidar', 'checkpoint': 'runs/il/bc_s2', 'scenes': '200 training scenes', 'success': 106, 'collision': 94, 'timeout': 0}
+{'task': 'visual', 'checkpoint': 'runs/bc_s42', 'scenes': '250 training scenes', 'success': 201, 'collision': 49, 'timeout': 0}
+{'task': 'visual', 'checkpoint': 'runs/bc_s43', 'scenes': '250 training scenes', 'success': 201, 'collision': 46, 'timeout': 3}
+{'task': 'visual', 'checkpoint': 'runs/bc_s44', 'scenes': '250 training scenes', 'success': 210, 'collision': 40, 'timeout': 0}

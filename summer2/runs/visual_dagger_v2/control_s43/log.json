@@ -1,0 +1,216 @@
+{
+ "seed": 43,
+ "mode": "control",
+ "start": "runs/bc_s43/checkpoint_best.pt",
+ "start_dev_success": 0.53,
+ "demo_frames": 21002,
+ "config": {
+  "rounds": 6,
+  "rollouts": 125,
+  "steps": 1500,
+  "eval_every": 300,
+  "lr": 0.0001,
+  "batch": 64,
+  "augment": "random_shift pad 4"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "learner_frames_total": 0,
+   "candidates": [
+    [
+     0,
+     0.53
+    ],
+    [
+     300,
+     0.455
+    ],
+    [
+     600,
+     0.52
+    ],
+    [
+     900,
+     0.515
+    ],
+    [
+     1200,
+     0.525
+    ],
+    [
+     1500,
+     0.535
+    ]
+   ],
+   "selected_step": 1500,
+   "dev_success": 0.535,
+   "minutes": 2.6461897015571596
+  },
+  {
+   "round": 2,
+   "learner_frames_total": 0,
+   "candidates": [
+    [
+     0,
+     0.535
+    ],
+    [
+     300,
+     0.575
+    ],
+    [
+     600,
+     0.59
+    ],
+    [
+     900,
+     0.6
+    ],
+    [
+     1200,
+     0.595
+    ],
+    [
+     1500,
+     0.585
+    ]
+   ],
+   "selected_step": 900,
+   "dev_success": 0.6,
+   "minutes": 5.866151197751363
+  },
+  {
+   "round": 3,
+   "learner_frames_total": 0,
+   "candidates": [
+    [
+     0,
+     0.6
+    ],
+    [
+     300,
+     0.585
+    ],
+    [
+     600,
+     0.575
+    ],
+    [
+     900,
+     0.56
+    ],
+    [
+     1200,
+     0.58
+    ],
+    [
+     1500,
+     0.58
+    ]
+   ],
+   "selected_step": 0,
+   "dev_success": 0.6,
+   "minutes": 9.717131463686625
+  },
+  {
+   "round": 4,
+   "learner_frames_total": 0,
+   "candidates": [
+    [
+     0,
+     0.6
+    ],
+    [
+     300,
+     0.585
+    ],
+    [
+     600,
+     0.615
+    ],
+    [
+     900,
+     0.59
+    ],
+    [
+     1200,
+     0.605
+    ],
+    [
+     1500,
+     0.575
+    ]
+   ],
+   "selected_step": 600,
+   "dev_success": 0.615,
+   "minutes": 13.50893771648407
+  },
+  {
+   "round": 5,
+   "learner_frames_total": 0,
+   "candidates": [
+    [
+     0,
+     0.615
+    ],
+    [
+     300,
+     0.61
+    ],
+    [
+     600,
+     0.62
+    ],
+    [
+     900,
+     0.62
+    ],
+    [
+     1200,
+     0.625
+    ],
+    [
+     1500,
+     0.625
+    ]
+   ],
+   "selected_step": 1200,
+   "dev_success": 0.625,
+   "minutes": 17.17107581694921
+  },
+  {
+   "round": 6,
+   "learner_frames_total": 0,
+   "candidates": [
+    [
+     0,
+     0.625
+    ],
+    [
+     300,
+     0.58
+    ],
+    [
+     600,
+     0.625
+    ],
+    [
+     900,
+     0.63
+    ],
+    [
+     1200,
+     0.585
+    ],
+    [
+     1500,
+     0.6
+    ]
+   ],
+   "selected_step": 900,
+   "dev_success": 0.63,
+   "minutes": 21.108994948863984
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "absorbing": false,
+  "best_dev_success": 0.02,
+  "best_iteration": 40,
+  "final_dev_success": 0.0,
+  "reward_type": "positive",
+  "wall_clock_s": 124.2
+}

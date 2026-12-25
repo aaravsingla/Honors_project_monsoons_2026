@@ -1,0 +1,12 @@
+  BC warm start: dev success 0.59
+  gail it  20 | D loss 1.384 acc E/P 0.50/0.59 | V_abs +0.0 | rollouts S/C/T 0.57/0.43/0.00 | dev 0.57 | 12s
+  gail it  40 | D loss 1.379 acc E/P 0.50/0.58 | V_abs +0.0 | rollouts S/C/T 0.49/0.46/0.06 | dev 0.43 | 25s
+  gail it  60 | D loss 1.386 acc E/P 0.51/0.53 | V_abs +0.0 | rollouts S/C/T 0.41/0.59/0.00 | dev 0.40 | 39s
+  gail it  80 | D loss 1.367 acc E/P 0.56/0.64 | V_abs +0.0 | rollouts S/C/T 0.52/0.39/0.09 | dev 0.37 | 54s
+  gail it 100 | D loss 1.184 acc E/P 0.72/0.66 | V_abs +0.0 | rollouts S/C/T 0.35/0.55/0.10 | dev 0.24 | 70s
+  gail it 120 | D loss 1.138 acc E/P 0.79/0.57 | V_abs +0.0 | rollouts S/C/T 0.43/0.33/0.24 | dev 0.20 | 89s
+  gail it 140 | D loss 1.163 acc E/P 0.76/0.55 | V_abs +0.0 | rollouts S/C/T 0.55/0.30/0.15 | dev 0.21 | 106s
+  gail it 160 | D loss 1.168 acc E/P 0.77/0.56 | V_abs +0.0 | rollouts S/C/T 0.38/0.41/0.21 | dev 0.19 | 123s
+  gail it 180 | D loss 1.006 acc E/P 0.79/0.69 | V_abs +0.0 | rollouts S/C/T 0.25/0.38/0.38 | dev 0.20 | 139s
+  gail it 200 | D loss 1.031 acc E/P 0.78/0.67 | V_abs +0.0 | rollouts S/C/T 0.26/0.53/0.21 | dev 0.17 | 154s
+/private/tmp/claude-501/s/282017428706/scratchpad/probe/runs/g_random: {'best_dev_success': 0.57, 'best_iteration': 20, 'final_dev_success': 0.17, 'absorbing': False, 'reward_type': 'random', 'bc_warm_start': True, 'critic_warmup_iterations': 10, 'wall_clock_s': 160.4}

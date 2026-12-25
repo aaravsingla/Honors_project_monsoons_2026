@@ -1,0 +1,45 @@
+{
+  "bc_warm_start": "runs/bc_s42/checkpoint_best.pt",
+  "data": {
+    "dev_root": "data/expert_dev200",
+    "expert_root": "data/expert_train",
+    "test_root": "data/expert_test200"
+  },
+  "device": "mps",
+  "model": {
+    "action_dim": 2,
+    "action_scale": 1.0,
+    "feature_dim": 256,
+    "image_channels": 3
+  },
+  "training": {
+    "bc_coef": 2.0,
+    "bootstrap_timeouts": true,
+    "clip_disc_action": true,
+    "clip_ratio": 0.2,
+    "critic_detach": true,
+    "critic_warmup_iterations": 5,
+    "device": "auto",
+    "disc_augment": true,
+    "discriminator_learning_rate": 0.0001,
+    "discriminator_updates": 16,
+    "entropy_coef": 0.001,
+    "evaluation_interval": 5,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "initial_log_std": -2.0,
+    "iterations": 80,
+    "learning_rate": 2e-05,
+    "max_grad_norm": 0.5,
+    "minibatch_size": 128,
+    "normalize_rewards": true,
+    "num_obstacles": 5,
+    "ppo_epochs": 2,
+    "reward_type": "random",
+    "rollout_steps": 1024,
+    "seed": 42,
+    "target_kl": 0.05,
+    "train_seed_start": 20000,
+    "value_coef": 0.5
+  }
+}

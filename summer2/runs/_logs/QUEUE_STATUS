@@ -1,0 +1,16 @@
+[2026-08-31 01:56:34] QUEUE START
+[2026-08-31 01:56:34] START bc_s42
+[2026-08-31 02:03:18] DONE  bc_s42
+[2026-08-31 02:03:18] START bc_s43
+[2026-08-31 02:09:51] DONE  bc_s43
+[2026-08-31 02:09:51] START bc_s44
+[2026-08-31 02:16:24] DONE  bc_s44
+[2026-08-31 02:16:24] START gail_final_s42 (seed=42, rollout band=20000)
+[2026-08-31 02:26:50] DONE  gail_final_s42
+[2026-08-31 02:26:50] START gail_final_s43 (seed=43, rollout band=22000)
+[2026-08-31 02:38:27] DONE  gail_final_s43
+[2026-08-31 02:38:27] START gail_final_s44 (seed=44, rollout band=24000)
+[2026-08-31 02:48:02] DONE  gail_final_s44
+[2026-08-31 02:48:02] START gail_ablate_bccoef025_s42 (bc_coef=0.25)
+[2026-08-31 02:57:39] DONE  gail_ablate_bccoef025_s42
+[2026-08-31 02:57:39] QUEUE COMPLETE

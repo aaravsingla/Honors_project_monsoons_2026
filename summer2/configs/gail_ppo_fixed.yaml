@@ -1,0 +1,45 @@
+# BC-regularised PPO-GAIL, FIXED recipe (2026-12-17).
+#
+# Identical to gail_ppo_final.yaml except for the FIX switches at the end of `training`.
+# Diagnosis behind each fix: docs/VISUAL_GAIL_DIAGNOSIS.md, docs/BUILD_LOG.md Part E.
+#
+data:
+  expert_root: data/expert_train
+  dev_root: data/expert_dev200
+  test_root: data/expert_test200
+
+model:
+  image_channels: 3
+  action_dim: 2
+  action_scale: 1.0
+  feature_dim: 256
+
+training:
+  seed: 42
+  device: auto
+  iterations: 80
+  rollout_steps: 1024
+  train_seed_start: 20000
+  num_obstacles: 5
+  learning_rate: 0.00002
+  discriminator_learning_rate: 0.0001
+  ppo_epochs: 2
+  minibatch_size: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.001
+  bc_coef: 2.0
+  target_kl: 0.05
+  normalize_rewards: true
+  initial_log_std: -2.0
+  max_grad_norm: 0.5
+  evaluation_interval: 5
+  # ---- FIX switches (defaults in train_gail.py reproduce the original runs) ----
+  critic_detach: true             # critic reads stop-gradient encoder features (was: critic loss rewrote the BC encoder)
+  critic_warmup_iterations: 5     # value-only updates before the policy moves
+  bootstrap_timeouts: true        # timeout = truncation, bootstrap V(s') (was: treated as a terminal)
+  clip_disc_action: true          # discriminator sees the executed action, ||a|| <= 1 (was: pre-clip tanh output)
+  disc_augment: true              # random shift (pad 4) on expert and policy frames for the discriminator
+  discriminator_updates: 16       # was 2 (160 steps in the whole run: D never trained)

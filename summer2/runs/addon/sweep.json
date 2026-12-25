@@ -1,0 +1,292 @@
+{
+ "rows": [
+  {
+   "p": "bc1000",
+   "s": 42,
+   "d": 3,
+   "success": 0.87,
+   "collision": 0.13,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 42,
+   "d": 5,
+   "success": 0.72,
+   "collision": 0.28,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 42,
+   "d": 8,
+   "success": 0.36,
+   "collision": 0.64,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 42,
+   "d": 10,
+   "success": 0.26,
+   "collision": 0.74,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 43,
+   "d": 3,
+   "success": 0.87,
+   "collision": 0.13,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 43,
+   "d": 5,
+   "success": 0.74,
+   "collision": 0.26,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 43,
+   "d": 8,
+   "success": 0.43,
+   "collision": 0.57,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 43,
+   "d": 10,
+   "success": 0.23,
+   "collision": 0.71,
+   "timeout": 0.06
+  },
+  {
+   "p": "bc1000",
+   "s": 44,
+   "d": 3,
+   "success": 0.86,
+   "collision": 0.14,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 44,
+   "d": 5,
+   "success": 0.72,
+   "collision": 0.28,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 44,
+   "d": 8,
+   "success": 0.42,
+   "collision": 0.58,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc1000",
+   "s": 44,
+   "d": 10,
+   "success": 0.26,
+   "collision": 0.74,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 42,
+   "d": 3,
+   "success": 0.84,
+   "collision": 0.16,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 42,
+   "d": 5,
+   "success": 0.69,
+   "collision": 0.31,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 42,
+   "d": 8,
+   "success": 0.39,
+   "collision": 0.6,
+   "timeout": 0.01
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 42,
+   "d": 10,
+   "success": 0.2,
+   "collision": 0.8,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 43,
+   "d": 3,
+   "success": 0.79,
+   "collision": 0.2,
+   "timeout": 0.01
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 43,
+   "d": 5,
+   "success": 0.64,
+   "collision": 0.34,
+   "timeout": 0.02
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 43,
+   "d": 8,
+   "success": 0.38,
+   "collision": 0.6,
+   "timeout": 0.02
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 43,
+   "d": 10,
+   "success": 0.23,
+   "collision": 0.72,
+   "timeout": 0.05
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 44,
+   "d": 3,
+   "success": 0.82,
+   "collision": 0.18,
+   "timeout": 0.0
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 44,
+   "d": 5,
+   "success": 0.68,
+   "collision": 0.3,
+   "timeout": 0.02
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 44,
+   "d": 8,
+   "success": 0.41,
+   "collision": 0.57,
+   "timeout": 0.02
+  },
+  {
+   "p": "bc_m0p30",
+   "s": 44,
+   "d": 10,
+   "success": 0.2,
+   "collision": 0.78,
+   "timeout": 0.02
+  },
+  {
+   "p": "dagger",
+   "s": 42,
+   "d": 3,
+   "success": 0.87,
+   "collision": 0.13,
+   "timeout": 0.0
+  },
+  {
+   "p": "dagger",
+   "s": 42,
+   "d": 5,
+   "success": 0.71,
+   "collision": 0.29,
+   "timeout": 0.0
+  },
+  {
+   "p": "dagger",
+   "s": 42,
+   "d": 8,
+   "success": 0.41,
+   "collision": 0.58,
+   "timeout": 0.01
+  },
+  {
+   "p": "dagger",
+   "s": 42,
+   "d": 10,
+   "success": 0.21,
+   "collision": 0.79,
+   "timeout": 0.0
+  },
+  {
+   "p": "dagger",
+   "s": 43,
+   "d": 3,
+   "success": 0.87,
+   "collision": 0.13,
+   "timeout": 0.0
+  },
+  {
+   "p": "dagger",
+   "s": 43,
+   "d": 5,
+   "success": 0.76,
+   "collision": 0.23,
+   "timeout": 0.01
+  },
+  {
+   "p": "dagger",
+   "s": 43,
+   "d": 8,
+   "success": 0.47,
+   "collision": 0.52,
+   "timeout": 0.01
+  },
+  {
+   "p": "dagger",
+   "s": 43,
+   "d": 10,
+   "success": 0.28,
+   "collision": 0.71,
+   "timeout": 0.01
+  },
+  {
+   "p": "dagger",
+   "s": 44,
+   "d": 3,
+   "success": 0.85,
+   "collision": 0.15,
+   "timeout": 0.0
+  },
+  {
+   "p": "dagger",
+   "s": 44,
+   "d": 5,
+   "success": 0.71,
+   "collision": 0.29,
+   "timeout": 0.0
+  },
+  {
+   "p": "dagger",
+   "s": 44,
+   "d": 8,
+   "success": 0.4,
+   "collision": 0.6,
+   "timeout": 0.0
+  },
+  {
+   "p": "dagger",
+   "s": 44,
+   "d": 10,
+   "success": 0.31,
+   "collision": 0.69,
+   "timeout": 0.0
+  }
+ ]
+}

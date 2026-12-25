@@ -1,0 +1,2 @@
+using 10 demos, 560 pairs
+/private/tmp/claude-501/s/282017428706/scratchpad/probe/runs/n10_bc: {'best_val_mse': 0.08439947664737701, 'dev_success': 0.2, 'selection': 'lowest validation MSE (best == last)', 'wall_clock_s': 1.7}

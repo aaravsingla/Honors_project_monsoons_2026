@@ -1,0 +1,49 @@
+# Fixed GAIL/AIRL recipe. Base = summer2/configs/il.yaml (copied as il_original.yaml);
+# changes from the original are marked "FIX". Rationale: summer2/docs/GAIL_AIRL_DIAGNOSIS.md.
+common:
+  hidden: 256
+  num_obstacles: 8
+  dev_scenes: 100
+
+bc:                          # used for the BC warm start (identical to the original)
+  epochs: 100
+  batch_size: 256
+  learning_rate: 0.001
+  val_fraction: 0.1
+
+dagger:                      # identical to the original (used for the demo-scaling baselines)
+  iterations: 10
+  episodes_per_iteration: 20
+  epochs: 60
+  batch_size: 256
+  learning_rate: 0.001
+
+adversarial:
+  iterations: 400
+  num_envs: 16
+  steps_per_env: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  ppo_epochs: 10
+  minibatch_size: 256
+  clip_ratio: 0.2
+  learning_rate: 0.00003
+  value_coef: 0.5
+  entropy_coef: 0.0
+  max_grad_norm: 0.5
+  target_kl: 0.02
+  initial_log_std: -1.5
+  critic_warmup_iterations: 10
+  evaluation_interval: 20
+  discriminator_updates: 4
+  # ---- fixes ----
+  bc_coef: 1.0               # FIX (was 0): BC loss on expert pairs during RL
+  bc_anneal: 1.0             # constant BC weight
+  termination: ignore        # FIX (was standard): no termination bias
+  disc_obs_norm: true        # FIX (was false)
+  disc_hidden: 64            # FIX (was 256)
+  disc_layers: 1             # FIX (was 2)
+  disc_spectral: false       # pilot decides (spectral norm vs GP)
+  gradient_penalty: 1.0      # FIX (was 10, obs only); now on obs and action
+  disc_clip_action: true     # FIX (was false): D sees the executed action
+  discriminator_learning_rate: 0.0001

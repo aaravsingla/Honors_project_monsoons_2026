@@ -77,6 +77,8 @@ def main() -> None:
     parser.add_argument("--data-root", type=Path, default=None)
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--device", default=None, help="auto, cpu, mps, or cuda")
+    parser.add_argument("--augment-shift", action="store_true",
+                        help="DrQ random-shift augmentation (pad 4) on training images")
     parser.add_argument(
         "--seed",
         type=int,
@@ -99,6 +101,8 @@ def main() -> None:
         training["device"] = args.device
     if args.seed is not None:
         training["seed"] = args.seed
+    if args.augment_shift:
+        training["augment_shift"] = True
     if int(training["epochs"]) <= 0:
         raise ValueError("epochs must be positive")
 
@@ -158,6 +162,9 @@ def main() -> None:
         total_samples = 0
         for images, actions in train_loader:
             images, actions = images.to(device), actions.to(device)
+            if training.get("augment_shift", False):
+                from scripts.train_gail import random_shift
+                images = random_shift(images)
             if classifier:
                 loss = nn.functional.cross_entropy(model.logits(images), classifier_targets(model, actions, sigma))
             else:

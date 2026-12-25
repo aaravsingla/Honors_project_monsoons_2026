@@ -52,6 +52,13 @@ from scripts.benchmark import (
 )
 
 SEEDS = (42, 43, 44)
+GAIL_PREFIX = "gail_final"  # set from --gail-prefix in main()
+
+
+def _best_iterations(runs_dir: Path, seeds) -> dict[int, int]:
+    """Iteration of each seed's dev-selected checkpoint, read from the checkpoint (not assumed)."""
+    return {s: int(torch.load(runs_dir / f"{GAIL_PREFIX}_s{s}" / "checkpoint_best.pt", map_location="cpu",
+                              weights_only=False)["iteration"]) for s in seeds}
 
 
 def _agg(rates: list[float]) -> dict[str, float]:
@@ -82,7 +89,11 @@ def main() -> None:
     parser.add_argument("--sweep-densities", type=int, nargs="+", default=[3, 5, 8, 10])
     parser.add_argument("--skip-sweep", action="store_true")
     parser.add_argument("--device", default="auto")
+    parser.add_argument("--gail-prefix", default="gail_final",
+                        help="GAIL run directories are <runs-dir>/<prefix>_s<seed> (e.g. gail_fixed)")
     args = parser.parse_args()
+    global GAIL_PREFIX
+    GAIL_PREFIX = args.gail_prefix
 
     device = choose_device(args.device)
     output = ensure_directory(args.output_dir)
@@ -97,7 +108,7 @@ def main() -> None:
     policies: dict[str, dict[int, object]] = {"bc": {}, "gail_dev_selected": {}, "gail_final_iterate": {}}
     for seed in args.seeds:
         bc_ckpt = args.runs_dir / f"bc_s{seed}" / "checkpoint_best.pt"
-        gail_dir = args.runs_dir / f"gail_final_s{seed}"
+        gail_dir = args.runs_dir / f"{args.gail_prefix}_s{seed}"
         for label, path, loader in (
             ("bc", bc_ckpt, load_bc_policy),
             ("gail_dev_selected", gail_dir / "checkpoint_best.pt", load_gail_policy),
@@ -247,7 +258,7 @@ def _plot_training_collapse(runs_dir: Path, seeds: list[int], path: Path) -> Non
     fig, ax = plt.subplots(figsize=(7.5, 4.6))
     colors = ["#dc2626", "#ea580c", "#a16207"]
     for color, seed in zip(colors, seeds):
-        metrics_path = runs_dir / f"gail_final_s{seed}" / "metrics.csv"
+        metrics_path = runs_dir / f"{GAIL_PREFIX}_s{seed}" / "metrics.csv"
         if not metrics_path.exists():
             continue
         d = _read_metrics(metrics_path)
@@ -268,8 +279,9 @@ def _plot_training_collapse(runs_dir: Path, seeds: list[int], path: Path) -> Non
     ax.set_xlabel("PPO-GAIL iteration")
     ax.set_ylabel("Dev-set success rate (n=200)")
     ax.set_ylim(0, 0.95)
-    ax.set_title("BC-regularized PPO-GAIL degrades monotonically over the full training budget\n"
-                 "best checkpoint is iteration 5 in every seed (i.e. the BC warm-start)", fontsize=10)
+    best = _best_iterations(runs_dir, seeds)
+    ax.set_title(f"BC-regularized PPO-GAIL ({GAIL_PREFIX}) over the training budget\n"
+                 f"dev-selected checkpoint iteration per seed: {best}", fontsize=10)
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -284,7 +296,7 @@ def _plot_discriminator_mechanism(runs_dir: Path, seeds: list[int], path: Path) 
     colors = ["#dc2626", "#ea580c", "#a16207"]
 
     for color, seed in zip(colors, seeds):
-        p = runs_dir / f"gail_final_s{seed}" / "metrics.csv"
+        p = runs_dir / f"{GAIL_PREFIX}_s{seed}" / "metrics.csv"
         if not p.exists():
             continue
         d = _read_metrics(p)
@@ -363,9 +375,10 @@ def _write_markdown(heldout: dict, paired: dict, sweep: dict, args, density: int
         L.append(f"| {LABELS[key].replace(chr(10), ' ')} | **{_fmt_ms(a['success'])}** | {ps} | "
                  f"{_fmt_ms(a['collision'])} | {_fmt_ms(a['timeout'])} |")
     L.append("")
-    L.append("> `dev-selected` is the checkpoint chosen by dev-set early stopping. In every seed that is "
-             "**iteration 5**, i.e. essentially the BC warm-start before adversarial training has changed the "
-             "policy. `final iterate` is the policy after the full 80-iteration budget.\n")
+    best = _best_iterations(args.runs_dir, args.seeds)
+    L.append(f"> `dev-selected` is the checkpoint chosen by dev-set early stopping (GAIL runs `{GAIL_PREFIX}_s*`); "
+             f"its iteration per seed is {best} (iteration 5 = essentially the BC warm-start). "
+             "`final iterate` is the policy after the full training budget.\n")
 
     L.append("## Paired BC vs GAIL (identical scenes, exact McNemar)\n")
     L.append("| Comparison | Seed | Diff (GAIL - BC) | 95% CI | p | Significant |")

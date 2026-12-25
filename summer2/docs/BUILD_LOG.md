@@ -426,3 +426,183 @@ proposal: classify over velocity bins and decode by argmax.
 - **Lidar BC:** 52.0 → 48.7 % (n.s.).
 - **Lidar DAgger:** 55.5 → 55.7 %.
 - **Takeaway:** the hypothesis is mostly refuted. Mode-averaging is at most a small part of BC's gap. I report it as such, with every intermediate run kept.
+
+---
+
+## Part E — Why adversarial IL failed: diagnosis, fixes and re-runs (started 2026-12-17)
+
+Full write-ups:
+- `docs/GAIL_AIRL_DIAGNOSIS.md` (lidar)
+- `docs/VISUAL_GAIL_DIAGNOSIS.md` (visual)
+- `../gail_airl_fixed/README.md` (fixed lidar runs)
+
+Probe code and logs: `scripts/ail_probe/` (lidar) and `scripts/ail_probe/visual/`. Probes use one seed and dev scenes only; read them as directional evidence.
+
+### E1. Trigger: the earlier explanation did not match the logs
+
+- **Earlier story:** "the discriminator wins too fast, the reward goes to zero, PPO erodes BC."
+- **What the logs show** (`runs/il/gail_s*`, `runs/gail_final_s*`):
+  - In the final lidar GAIL runs, the discriminator sat at **chance** (loss ≈ 2 ln 2) for all 400 iterations.
+  - In the visual GAIL runs, the same held for the first 30–40 iterations.
+  - It never won.
+- **Lesson:** read the training curves before accepting a mechanism.
+
+### E2. Lidar: what the probes established
+
+| Probe | Result | Meaning |
+|---|---|---|
+| Offline D: expert vs BC rollouts | Best held-out accuracy 65 % (GP 0). With GP 10: 55 %, crash gap **0.00** | Per-step D barely sees BC's failures; GP 10 on unnormalised inputs erases the rest |
+| Random-reward control | 57 → 17 % (GAIL: 56 → 44 %) | PPO random-walks away from BC; GAIL's reward is only slightly better than noise |
+| GP 0/1, no reward normalisation | 44–48 %, same as baseline | not the fix alone |
+| + BC loss | holds 52–61 % | the anchor is what prevents erosion |
+| AIRL: fixed std / reward = f | 14 % / 3 % (loiters) | the reward sign × episode ending (termination bias) drives AIRL |
+| AIRL: ignore termination + BC loss | **55 %** (baseline 18 %) | both are needed |
+| 10 demos: BC / GAIL + BC / DAgger | 20 / 27–31 / 56 % | AIL helps only with few demos; DAgger dominates |
+
+### E3. Lidar: fixed recipe, 3 seeds, locked test (`../gail_airl_fixed/`)
+
+The fixed recipe:
+- BC loss (coefficient 1);
+- bootstrap through terminations;
+- discriminator inputs normalised;
+- discriminator 1×64, lr 1e-4, GP 1 on observation and action;
+- the clipped action fed to D.
+
+Results:
+- **200 demos, dev-selected:** GAIL 52.0 %, AIRL 52.0 %, BC 52.0 %.
+- **200 demos, final iterate:** GAIL 43.5 % (was 31.7 %), AIRL 34.8 % (was 5.8 %).
+- **5 and 10 demos:** GAIL beats BC by about 12 pp in every seed. DAgger beats both by about 35 pp.
+
+### E4. Visual: what the probes established
+
+- **Shared actor-critic encoder (primary cause).**
+  - The untrained critic's loss (76–240) dominates the clipped gradient and rewrites the BC features.
+  - BC error rises 30–100× despite `bc_coef = 2`.
+  - Detaching the critic from the encoder: dev 50 → 48 % over 40 iterations. Original recipe: 49 → 22 %.
+- **Discriminator under-trained, not "collapsed".**
+  - 2 steps per iteration means 160 steps in the whole run.
+  - Offline, at that budget: 54 % accuracy.
+- **A trained pixel D has the wrong sign.**
+  - It rates frames just before a crash as *more* expert-like (gap +0.33 to +1.09 across variants).
+  - Random shift lowers its accuracy from 72 % to 61 %, so part of what it learns is exact pixel patterns.
+  - Shift + GP 10 gives 50.5 % accuracy (flattened) with the gap still positive.
+- **With the critic fixed, the GAIL reward equals a random reward:** 48 vs 49 % at iteration 40.
+- **Smaller issues:**
+  - timeouts treated as terminal;
+  - softplus survival bias;
+  - pre-clip action fed to D (35 % of policy actions have ‖a‖ > 1);
+  - log-std never moves.
+
+### E5. Corrections to earlier claims
+
+- `RESULTS.md` §1 "mechanism: discriminator collapse" is **incomplete**. The visual collapse comes from critic gradients through the shared encoder. The discriminator was under-trained, and when trained it rewards the wrong states.
+- `RESULTS.md` §5 / IL_COMPARISON "judge wins": in the final runs it never won (E1).
+
+### E6. Visual fix: plan (results go in E7)
+
+Every fix is a config switch in `scripts/train_gail.py`. The old config reproduces the old runs bit for bit.
+
+1. Critic stop-gradient into the shared encoder + critic-only warm-up iterations.
+2. Bootstrap V(s′) on timeouts (truncation ≠ termination).
+3. Feed D the action the env executes (clipped to ‖a‖ ≤ 1).
+4. 16 discriminator steps per iteration with random-shift augmentation (pad 4) on expert and policy frames.
+
+Run: `configs/gail_ppo_fixed.yaml`, seeds 42/43/44, 80 iterations, plus a random-reward control. Evaluated on the locked test set against BC of the same seed.
+
+### E7. Visual fix: results (2026-12-17; locked test, evaluated once)
+
+- **Code.** All fixes are config switches, and the defaults reproduce the old runs:
+  - `src/buffer.py`: `terminals`; GAE bootstraps on timeouts.
+  - `src/models.py`: `critic_detach`.
+  - `scripts/train_gail.py`: critic warm-up, clipped D action, D random shift, `--set`.
+  - Config: `configs/gail_ppo_fixed.yaml`. Launcher: `scripts/run_gail_fixed.sh`.
+  - 4 new tests in `tests/test_ppo.py`; 52/52 pass.
+- **Runs:**
+  - `runs/gail_fixed_s{42,43,44}`;
+  - control `runs/gail_fixed_randomreward_s42` (same rollout band as s42, reward = N(0,1));
+  - 80 iterations × 1024 steps; ~37 min for all 4 in parallel on MPS.
+- **Benchmarks:** `runs/benchmark_gail_fixed/`, `runs/benchmark_gail_fixed_randomreward/`.
+
+| Method (test, 200 scenes, 5 obstacles) | Success | Collision | Per seed |
+|---|---|---|---|
+| Visual BC | 57.3 ± 1.7 % | 42.0 % | 58, 55, 59 |
+| GAIL original, final iterate (`gail_final_*`) | 10.3 ± 7.6 % | 64.5 % | — |
+| **GAIL fixed, dev-selected** (iterations 40 / 15 / 15) | **57.3 ± 2.9 %** | 41.8 % | 61, 54, 57 |
+| **GAIL fixed, final iterate** | **57.8 ± 2.4 %** | 40.7 % | 59.5, 54.5, 59.5 |
+| Random-reward control, s42, dev-selected / final | 64.0 / 61.5 % | 35.0 / 36.5 % | vs BC s42 58 % |
+
+- **Paired McNemar vs BC:**
+  - Fixed GAIL: n.s. in every seed and checkpoint (−2.0 to +3.0 pp).
+  - Random control, s42 dev-selected: +6.0 pp, p = 0.017; final: +3.5 pp, n.s.
+- **Density sweep (3/5/8/10 obstacles):** fixed GAIL = BC within ±2–4 pp at every density. The old final iterate fell to 2–22 %.
+
+**Reading:**
+1. **The collapse is fixed.** Final-iterate success went from 10.3 % to 57.8 %. The BC error stays at ≈ 0.002 for the whole run (it used to rise 30–100×). This confirms E4: the shared-encoder critic gradient was the cause.
+2. **The GAIL reward still contributes nothing measurable.** A random reward through the same pipeline did at least as well on seed 42. Any small gain comes from extra BC-anchored fine-tuning, the same effect as the fine-tune-only control in visual DAgger (record_work test 7). That control is single-seed.
+3. **Honest claim:** "With a correct PPO-GAIL implementation, visual GAIL matches BC (57.8 vs 57.3 %) and no longer erodes it. Its discriminator reward is no better than noise on this task, because a pixel discriminator rates near-obstacle states as expert-like (E4)."
+4. **Benchmark-script fix.** `benchmark_multiseed.py` hard-coded "best checkpoint is iteration 5 in every seed". It now reads the iteration from each checkpoint, and `--gail-prefix` selects which GAIL runs to evaluate.
+
+**Next (proposed, not done):**
+- Strengthen visual DAgger as the main vision-to-action method (VISUAL_GAIL_DIAGNOSIS §4).
+- Add BC + random-shift augmentation as a baseline.
+- Run the random-reward control on 3 seeds if the "fine-tuning, not reward" claim is to be reported.
+
+### E8. Visual DAgger v2: equal budget, the proposed strong version (2026-12-17; locked test, evaluated once)
+
+**Why:** the fast DAgger (record_work test 7) gave only +1.7 points over its fine-tune control. VISUAL_GAIL_DIAGNOSIS §4 blamed a weak dose: 70–80 % demo frames, validation-MSE selection (which does not track success), and only 3 rounds.
+
+**What changed** (`scripts/visual_dagger_v2.py`, launcher `scripts/run_dagger_v2.sh`):
+- **Start:** the 250-demo BC used in every locked-test benchmark (`runs/bc_s{seed}`).
+- **Rounds:** 6 × 125 learner rollouts. Expert-labelled episodes total 250 + 750 = 1000, the same as BC-1000.
+- **Batches:** 50 % demo / 50 % learner frames. Random shift (pad 4).
+- **Per round:** 1500 AdamW steps (lr 1e-4, batch 64), warm-started.
+- **Selection:** closed-loop success on the 200 dev scenes, every 300 steps. The previous policy stays a candidate.
+- **Rollout scenes:** 50000 + 1000·(seed−42) + …, disjoint from every other band.
+- **Control (`--mode control`):** identical, but demos only, so it isolates the on-policy labels.
+- **Baseline:** BC + random shift from scratch (`train_bc.py --augment-shift`, new flag, default off).
+- **Cost:** about 32 min wall-clock for all 9 jobs in parallel (MPS).
+- **Benchmark:** `scripts/benchmark_dagger.py` → `runs/benchmark_dagger_v2/results.{md,json}`.
+
+**Dev (selection set, optimistic):** DAgger reached 67.5 / 71.0 / 66.0 % after 6 rounds; the control reached 64.5 / 63.0 / 63.5 %.
+
+**Locked test (200 scenes, 3 seeds):**
+
+| Arm | Success | Collision |
+|---|---|---|
+| BC-250 | 57.3 ± 1.7 % | 42.0 % |
+| BC-250 + shift | 65.8 ± 1.2 % | 32.5 % |
+| v2 control (demos only, same pipeline) | 65.3 ± 0.6 % | 32.3 % |
+| BC-1000 (equal episode budget) | 68.3 ± 1.3 % | 31.3 % |
+| Fast DAgger round 1 (test 7, BC-1000 start) | 71.2 ± 0.8 % | 28.7 % |
+| **DAgger v2** | **72.5 ± 1.1 %** | **27.3 %** |
+
+**Paired exact McNemar per seed (Δ success, points):**
+- **DAgger v2 vs BC:** +16.0 / +17.0 / +12.5, all p < 0.001.
+- **DAgger v2 vs control:** +8.5 / +6.0 / +7.0, significant in 3/3 seeds. On-policy labels matter.
+- **DAgger v2 vs BC-1000:** +5.0 / +2.5 / +5.0, p = 0.09 / 0.46 / 0.09. Consistent, but n.s.
+- **BC + shift vs BC:** +6.5 / +12.5 / +6.5, significant in 3/3 seeds.
+
+**Density sweep** (100 scenes each), BC → BC + shift → BC-1000 → DAgger v2:
+- 8 obstacles: 30.0 → 39.3 → 40.3 → **47.3 %**.
+- 10 obstacles: 14.0 → 22.3 → 25.0 → **32.3 %**.
+- The gain grows with clutter, which fits the compounding-error diagnosis.
+
+**Reading:**
+1. **On-policy labels help.** This is the first significant DAgger gain in the project: +7 points over an identical demos-only pipeline, in 3/3 seeds.
+2. **Augmentation alone is worth about +8.5 points.** Visual BC was overfitting the pixels, so every earlier visual baseline was under-regularised.
+3. **DAgger v2 beats BC-1000 by about 4 points** while collecting only 250 demos. It is not significant per seed, but every seed points the same way, and the margin grows with density.
+4. **What we can now claim:** "With augmentation, balanced aggregation and closed-loop selection, visual DAgger beats BC by 15 points and an equal-compute demos-only control by 7 (both 3/3 significant). It also matches or exceeds BC trained on 4× the demonstrations."
+
+**Caveats:**
+- The DAgger and control arms are warm-started from BC-250. BC + shift was trained from scratch, and BC-1000 has no augmentation.
+- Dev was used for selection: about 36 candidates per run, so dev numbers are optimistic. The test numbers are clean.
+- Learner rollouts use 5 obstacles, the same as dev and test.
+
+### E9. Progress report 2 (2026-12-17)
+- **Report:** `report/progress_report2.tex` (compiled with tectonic, 14 pp). It is a copy of `progress_report.tex` with:
+  - new sections: §4.8 Phase 8 (visual GAIL) and §4.9 Phase 9 (DAgger v2), with Tables 7–8 and Figs. 7–8;
+  - updates to the abstract, goals table, timeline (now two rows) and iterations table;
+  - updates to the discussion, limitations and conclusion: finding (1) is corrected, and finding (6) is new.
+- **Figures:** `summer2/scripts/report/plot_progress2.py` builds them from the run CSVs/JSONs and `runs/benchmark_dagger_v2/results.json`.
+- **References:** DrQ (Kostrikov et al. 2021) and PatchAIL (Liu et al. 2023) were added to `progress_refs.bib`.
+- **Not done:** the CBF filter has not been evaluated on DAgger v2. This is stated in the report's limitations.

@@ -1,0 +1,7 @@
+[dagger s44] start dev success 0.555, 21002 demo frames
+[dagger s44] round 1: {'success': 73, 'collision': 51, 'timeout': 1} candidates [(0, 0.555), (300, 0.45), (600, 0.535), (900, 0.545), (1200, 0.47), (1500, 0.565)] -> dev 0.565 (4.5 min)
+[dagger s44] round 2: {'success': 70, 'collision': 48, 'timeout': 7} candidates [(0, 0.565), (300, 0.59), (600, 0.655), (900, 0.63), (1200, 0.6), (1500, 0.605)] -> dev 0.655 (9.4 min)
+[dagger s44] round 3: {'success': 76, 'collision': 45, 'timeout': 4} candidates [(0, 0.655), (300, 0.635), (600, 0.65), (900, 0.63), (1200, 0.635), (1500, 0.635)] -> dev 0.655 (14.0 min)
+[dagger s44] round 4: {'success': 86, 'collision': 32, 'timeout': 7} candidates [(0, 0.655), (300, 0.595), (600, 0.62), (900, 0.635), (1200, 0.635), (1500, 0.645)] -> dev 0.655 (19.1 min)
+[dagger s44] round 5: {'success': 81, 'collision': 39, 'timeout': 5} candidates [(0, 0.655), (300, 0.61), (600, 0.575), (900, 0.635), (1200, 0.65), (1500, 0.66)] -> dev 0.660 (23.0 min)
+[dagger s44] round 6: {'success': 90, 'collision': 34, 'timeout': 1} candidates [(0, 0.66), (300, 0.61), (600, 0.65), (900, 0.615), (1200, 0.66), (1500, 0.655)] -> dev 0.660 (25.5 min)

@@ -1,0 +1,404 @@
+{
+ "settings": {
+  "lidar_steps": 4000,
+  "visual_steps": 3000,
+  "device": "mps"
+ },
+ "tiny": [
+  {
+   "task": "lidar",
+   "demos": 1,
+   "pairs": 61,
+   "seed": 0,
+   "train_mse": 0.0005467807049634027,
+   "success": 1.0,
+   "outcomes": [
+    "success"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 1,
+   "pairs": 61,
+   "seed": 1,
+   "train_mse": 0.0005567183748620456,
+   "success": 1.0,
+   "outcomes": [
+    "success"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 1,
+   "pairs": 61,
+   "seed": 2,
+   "train_mse": 0.0006161271670802695,
+   "success": 0.0,
+   "outcomes": [
+    "collision"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 5,
+   "pairs": 294,
+   "seed": 0,
+   "train_mse": 0.0009651510488419305,
+   "success": 0.6,
+   "outcomes": [
+    "success",
+    "collision",
+    "success",
+    "collision",
+    "success"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 5,
+   "pairs": 294,
+   "seed": 1,
+   "train_mse": 0.0008767488456907726,
+   "success": 1.0,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 5,
+   "pairs": 294,
+   "seed": 2,
+   "train_mse": 0.000864726142818425,
+   "success": 0.8,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "collision"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 20,
+   "pairs": 1131,
+   "seed": 0,
+   "train_mse": 0.0017273908005047435,
+   "success": 1.0,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 20,
+   "pairs": 1131,
+   "seed": 1,
+   "train_mse": 0.0017183826994200285,
+   "success": 1.0,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ]
+  },
+  {
+   "task": "lidar",
+   "demos": 20,
+   "pairs": 1131,
+   "seed": 2,
+   "train_mse": 0.001646315670719619,
+   "success": 0.95,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "collision",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ]
+  },
+  {
+   "task": "visual",
+   "demos": 1,
+   "pairs": 83,
+   "seed": 42,
+   "train_mse": 1.1191258756780481e-05,
+   "success": 1.0,
+   "outcomes": [
+    "success"
+   ],
+   "train_seconds": 28.4
+  },
+  {
+   "task": "visual",
+   "demos": 1,
+   "pairs": 83,
+   "seed": 43,
+   "train_mse": 1.0619703708328755e-06,
+   "success": 1.0,
+   "outcomes": [
+    "success"
+   ],
+   "train_seconds": 25.7
+  },
+  {
+   "task": "visual",
+   "demos": 1,
+   "pairs": 83,
+   "seed": 44,
+   "train_mse": 1.2457901639976055e-06,
+   "success": 1.0,
+   "outcomes": [
+    "success"
+   ],
+   "train_seconds": 24.7
+  },
+  {
+   "task": "visual",
+   "demos": 5,
+   "pairs": 415,
+   "seed": 42,
+   "train_mse": 0.00018352523266551007,
+   "success": 0.8,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "collision",
+    "success"
+   ],
+   "train_seconds": 25.7
+  },
+  {
+   "task": "visual",
+   "demos": 5,
+   "pairs": 415,
+   "seed": 43,
+   "train_mse": 0.0001593177218035043,
+   "success": 1.0,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ],
+   "train_seconds": 25.9
+  },
+  {
+   "task": "visual",
+   "demos": 5,
+   "pairs": 415,
+   "seed": 44,
+   "train_mse": 0.00019539817270026148,
+   "success": 1.0,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ],
+   "train_seconds": 26.3
+  },
+  {
+   "task": "visual",
+   "demos": 20,
+   "pairs": 1687,
+   "seed": 42,
+   "train_mse": 0.00043811850033360396,
+   "success": 0.85,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "collision",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "collision",
+    "success",
+    "collision",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ],
+   "train_seconds": 28.6
+  },
+  {
+   "task": "visual",
+   "demos": 20,
+   "pairs": 1687,
+   "seed": 43,
+   "train_mse": 0.0006271066860680617,
+   "success": 0.75,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "collision",
+    "success",
+    "success",
+    "success",
+    "success",
+    "collision",
+    "success",
+    "collision",
+    "success",
+    "success",
+    "collision",
+    "collision",
+    "success"
+   ],
+   "train_seconds": 29.3
+  },
+  {
+   "task": "visual",
+   "demos": 20,
+   "pairs": 1687,
+   "seed": 44,
+   "train_mse": 0.0006245606190789431,
+   "success": 0.85,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "collision",
+    "collision",
+    "collision",
+    "success",
+    "success",
+    "success",
+    "success"
+   ],
+   "train_seconds": 29.1
+  }
+ ],
+ "full_model_on_training_scenes": [
+  {
+   "task": "lidar",
+   "checkpoint": "runs/il/bc_s0",
+   "scenes": "200 training scenes",
+   "success": 100,
+   "collision": 100,
+   "timeout": 0
+  },
+  {
+   "task": "lidar",
+   "checkpoint": "runs/il/bc_s1",
+   "scenes": "200 training scenes",
+   "success": 111,
+   "collision": 89,
+   "timeout": 0
+  },
+  {
+   "task": "lidar",
+   "checkpoint": "runs/il/bc_s2",
+   "scenes": "200 training scenes",
+   "success": 106,
+   "collision": 94,
+   "timeout": 0
+  },
+  {
+   "task": "visual",
+   "checkpoint": "runs/bc_s42",
+   "scenes": "250 training scenes",
+   "success": 201,
+   "collision": 49,
+   "timeout": 0
+  },
+  {
+   "task": "visual",
+   "checkpoint": "runs/bc_s43",
+   "scenes": "250 training scenes",
+   "success": 201,
+   "collision": 46,
+   "timeout": 3
+  },
+  {
+   "task": "visual",
+   "checkpoint": "runs/bc_s44",
+   "scenes": "250 training scenes",
+   "success": 210,
+   "collision": 40,
+   "timeout": 0
+  }
+ ]
+}

@@ -18,6 +18,9 @@ class RolloutBatch:
     values: torch.Tensor
     dones: torch.Tensor
     rewards: torch.Tensor | None = None
+    # True termination (collision/goal). ``None`` means "same as dones" (old behaviour:
+    # timeouts were treated as terminals). With it set, GAE bootstraps V(s') on timeouts.
+    terminals: torch.Tensor | None = None
     returns: torch.Tensor | None = None
     advantages: torch.Tensor | None = None
 
@@ -31,8 +34,12 @@ class RolloutBuffer:
         self.log_probs: list[float] = []
         self.values: list[float] = []
         self.dones: list[float] = []
+        self.terminals: list[float] = []
 
-    def add(self, observation, next_observation, action, raw_action, log_prob: float, value: float, done: bool) -> None:
+    def add(self, observation, next_observation, action, raw_action, log_prob: float, value: float, done: bool,
+            terminal: bool | None = None) -> None:
+        """``done`` ends the episode (cuts GAE); ``terminal`` (default: ``done``) says whether
+        it was a true termination, i.e. no bootstrap from V(next_observation)."""
         self.observations.append(np.asarray(observation, dtype=np.uint8).copy())
         self.next_observations.append(np.asarray(next_observation, dtype=np.uint8).copy())
         self.actions.append(np.asarray(action, dtype=np.float32).copy())
@@ -40,6 +47,7 @@ class RolloutBuffer:
         self.log_probs.append(float(log_prob))
         self.values.append(float(value))
         self.dones.append(float(done))
+        self.terminals.append(float(done if terminal is None else terminal))
 
     def to_batch(self, device: torch.device) -> RolloutBatch:
         return RolloutBatch(
@@ -50,6 +58,7 @@ class RolloutBuffer:
             old_log_probs=torch.tensor(self.log_probs, dtype=torch.float32, device=device),
             values=torch.tensor(self.values, dtype=torch.float32, device=device),
             dones=torch.tensor(self.dones, dtype=torch.float32, device=device),
+            terminals=torch.tensor(self.terminals, dtype=torch.float32, device=device),
         )
 
     def __len__(self) -> int:
@@ -61,10 +70,12 @@ def compute_gae(batch: RolloutBatch, next_values: torch.Tensor, *, gamma: float,
         raise ValueError("Set discriminator rewards before computing GAE")
     advantages = torch.zeros_like(batch.rewards)
     running_advantage = torch.zeros((), device=batch.rewards.device)
+    terminals = batch.dones if batch.terminals is None else batch.terminals
     for index in range(len(batch.rewards) - 1, -1, -1):
-        nonterminal = 1.0 - batch.dones[index]
-        delta = batch.rewards[index] + gamma * next_values[index] * nonterminal - batch.values[index]
-        running_advantage = delta + gamma * gae_lambda * nonterminal * running_advantage
+        not_done = 1.0 - batch.dones[index]          # episode continues -> carry the GAE trace
+        not_terminal = 1.0 - terminals[index]        # not a true termination -> bootstrap V(s')
+        delta = batch.rewards[index] + gamma * next_values[index] * not_terminal - batch.values[index]
+        running_advantage = delta + gamma * gae_lambda * not_done * running_advantage
         advantages[index] = running_advantage
     batch.advantages = advantages
     batch.returns = advantages + batch.values

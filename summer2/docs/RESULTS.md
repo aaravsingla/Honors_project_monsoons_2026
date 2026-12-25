@@ -33,6 +33,13 @@ generated scenes were dropped: 2 collisions, 1 timeout). The IL test set (§5) i
   the same collapse.
 - **Dev-set selection:** it picks iteration 5 in every seed, which is essentially the BC
   warm start.
+- **Correction (2026-12-17):** the mechanism above is incomplete. See `VISUAL_GAIL_DIAGNOSIS.md` and BUILD_LOG Part E.
+  - **Cause of the collapse:** critic gradients through the shared actor-critic encoder destroy the BC features (BC error rises 30–100×).
+  - **The discriminator:** it was under-trained (2 steps per iteration), and once trained it rewards states near obstacles.
+- **Fixed recipe (2026-12-17)**, `configs/gail_ppo_fixed.yaml`; source: `runs/benchmark_gail_fixed/results.md`:
+  - dev-selected 57.3 ± 2.9 %; final iterate **57.8 ± 2.4 %** vs BC 57.3 ± 1.7 %;
+  - n.s. in every seed.
+- **Random-reward control** (s42; `runs/benchmark_gail_fixed_randomreward/results.md`): 64.0 % dev-selected, 61.5 % final, so the discriminator reward adds nothing over noise. Details: BUILD_LOG E7.
 
 **Robustness to obstacle density** (100 fresh scenes per density, seeds 7000+; same source):
 
@@ -172,6 +179,20 @@ Visual density sweep, success % at 3 / 5 / 8 / 10 obstacles:
   - **Lidar BC:** no gain.
   - **Mode-averaging is therefore not the main reason BC trails the expert.** The roughly 40-point gap remains on both tasks.
 
+## 6b. Visual DAgger v2 (2026-12-17)
+
+Source: `runs/benchmark_dagger_v2/results.md` (locked test, 200 scenes, 3 seeds; method in BUILD_LOG E8).
+
+| Arm | Success | Δ vs BC (per seed, McNemar) |
+|---|---|---|
+| BC-250 | 57.3 ± 1.7 % | — |
+| BC-250 + random shift | 65.8 ± 1.2 % | +6.5 / +12.5 / +6.5 (3/3 sig.) |
+| v2 control (demos only) | 65.3 ± 0.6 % | +7.5 / +11.0 / +5.5 (3/3 sig.) |
+| BC-1000 | 68.3 ± 1.3 % | — |
+| **DAgger v2** (250 demos + 750 rollouts) | **72.5 ± 1.1 %** | +16.0 / +17.0 / +12.5 (3/3 sig.); vs control +8.5 / +6.0 / +7.0 (3/3 sig.); vs BC-1000 +5.0 / +2.5 / +5.0 (n.s.) |
+
+Density sweep at 8 / 10 obstacles: BC 30 / 14 %, DAgger v2 47 / 32 %.
+
 ## 7. How to read these results
 
 1. **GAIL does not beat BC here**, and the reason is diagnosed: discriminator collapse.
@@ -189,6 +210,8 @@ Visual density sweep, success % at 3 / 5 / 8 / 10 obstacles:
 5. **In the IL comparison, BC is a strong baseline.** DAgger adds a few points at best,
    adversarial IL does not beat BC and erodes it with more training, and the gap to the
    expert (about 40 points) dominates every difference between methods.
+   *Update 2026-12-17 (§6b):* on pixels, DAgger v2 (balanced aggregation, augmentation,
+   closed-loop selection) beats BC by 15 points and an equal-compute control by 7.
 6. **Changing BC's loss does not close the gap.** A classification head helps visual BC
    by a few points (not significant per seed) and does not help lidar BC (§6).
 

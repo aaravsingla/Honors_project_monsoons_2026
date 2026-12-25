@@ -1,0 +1,1 @@
+runs/baselines/bc_n5_s2: {'best_val_mse': 0.30603861808776855, 'dev_success': 0.0, 'selection': 'lowest validation MSE (best == last)', 'wall_clock_s': 5.9}

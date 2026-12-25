@@ -1,0 +1,42 @@
+{
+ "0.05": {
+  "success": 1.0,
+  "collision": 0.0,
+  "timeout": 0.0,
+  "mean_path_length_success": 11.194162887632848,
+  "mean_steps_success": 84.23,
+  "median_min_clearance": 0.0618094801902771,
+  "episodes_with_no_safe_step": 2,
+  "no_safe_step_fraction": 0.0004748901816454945
+ },
+ "0.1": {
+  "success": 0.995,
+  "collision": 0.0,
+  "timeout": 0.005,
+  "mean_path_length_success": 11.220264042535769,
+  "mean_steps_success": 84.50251256281408,
+  "median_min_clearance": 0.10714070498943329,
+  "episodes_with_no_safe_step": 5,
+  "no_safe_step_fraction": 0.000817948118719327
+ },
+ "0.2": {
+  "success": 0.95,
+  "collision": 0.025,
+  "timeout": 0.025,
+  "mean_path_length_success": 11.269815855218392,
+  "mean_steps_success": 85.23684210526316,
+  "median_min_clearance": 0.2038058042526245,
+  "episodes_with_no_safe_step": 9,
+  "no_safe_step_fraction": 0.0016943409013893595
+ },
+ "0.3": {
+  "success": 0.91,
+  "collision": 0.03,
+  "timeout": 0.06,
+  "mean_path_length_success": 11.307280381486475,
+  "mean_steps_success": 85.63736263736264,
+  "median_min_clearance": 0.30305543541908264,
+  "episodes_with_no_safe_step": 12,
+  "no_safe_step_fraction": 0.0025001302151153705
+ }
+}

@@ -1,0 +1,11 @@
+  dagger iter  1 | data  12130 | learner rollouts 0.65 | dev 0.66
+  dagger iter  2 | data  13046 | learner rollouts 0.65 | dev 0.62
+  dagger iter  3 | data  13681 | learner rollouts 0.30 | dev 0.63
+  dagger iter  4 | data  14452 | learner rollouts 0.50 | dev 0.63
+  dagger iter  5 | data  15221 | learner rollouts 0.60 | dev 0.60
+  dagger iter  6 | data  16026 | learner rollouts 0.55 | dev 0.63
+  dagger iter  7 | data  16890 | learner rollouts 0.60 | dev 0.65
+  dagger iter  8 | data  17795 | learner rollouts 0.70 | dev 0.61
+  dagger iter  9 | data  18800 | learner rollouts 0.80 | dev 0.60
+  dagger iter 10 | data  19502 | learner rollouts 0.40 | dev 0.65
+runs/baselines/dagger_n200_s2: {'best_dev_success': 0.66, 'best_iteration': 1, 'final_dev_success': 0.65, 'wall_clock_s': 317.7}

@@ -1,0 +1,8 @@
+{
+  "absorbing": true,
+  "best_dev_success": 0.03,
+  "best_iteration": 100,
+  "final_dev_success": 0.01,
+  "reward_type": "logit",
+  "wall_clock_s": 116.1
+}

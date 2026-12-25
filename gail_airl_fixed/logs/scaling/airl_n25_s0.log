@@ -1,0 +1,22 @@
+  BC warm start: dev 0.33
+  airl it  20 | D acc E/P 0.35/0.81 | crash-gap -0.83 | rollouts S/C/T 0.19/0.66/0.16 | dev 0.33 | 31s
+  airl it  40 | D acc E/P 0.41/0.74 | crash-gap -0.90 | rollouts S/C/T 0.24/0.66/0.10 | dev 0.35 | 61s
+  airl it  60 | D acc E/P 0.46/0.70 | crash-gap -0.58 | rollouts S/C/T 0.24/0.76/0.00 | dev 0.29 | 92s
+  airl it  80 | D acc E/P 0.53/0.66 | crash-gap -0.23 | rollouts S/C/T 0.35/0.62/0.03 | dev 0.30 | 128s
+  airl it 100 | D acc E/P 0.52/0.70 | crash-gap -0.53 | rollouts S/C/T 0.21/0.75/0.04 | dev 0.27 | 164s
+  airl it 120 | D acc E/P 0.52/0.70 | crash-gap -0.35 | rollouts S/C/T 0.22/0.61/0.17 | dev 0.23 | 200s
+  airl it 140 | D acc E/P 0.51/0.71 | crash-gap +0.05 | rollouts S/C/T 0.20/0.70/0.10 | dev 0.27 | 235s
+  airl it 160 | D acc E/P 0.51/0.72 | crash-gap +0.46 | rollouts S/C/T 0.14/0.73/0.14 | dev 0.20 | 275s
+  airl it 180 | D acc E/P 0.50/0.65 | crash-gap -0.07 | rollouts S/C/T 0.05/0.79/0.16 | dev 0.14 | 319s
+  airl it 200 | D acc E/P 0.52/0.69 | crash-gap +0.14 | rollouts S/C/T 0.11/0.79/0.11 | dev 0.16 | 366s
+  airl it 220 | D acc E/P 0.53/0.69 | crash-gap +0.25 | rollouts S/C/T 0.05/0.74/0.21 | dev 0.13 | 416s
+  airl it 240 | D acc E/P 0.51/0.72 | crash-gap +0.65 | rollouts S/C/T 0.15/0.70/0.15 | dev 0.11 | 499s
+  airl it 260 | D acc E/P 0.53/0.69 | crash-gap +0.55 | rollouts S/C/T 0.10/0.86/0.05 | dev 0.06 | 591s
+  airl it 280 | D acc E/P 0.53/0.66 | crash-gap +0.69 | rollouts S/C/T 0.07/0.90/0.03 | dev 0.18 | 674s
+  airl it 300 | D acc E/P 0.51/0.66 | crash-gap +0.34 | rollouts S/C/T 0.10/0.70/0.20 | dev 0.12 | 752s
+  airl it 320 | D acc E/P 0.48/0.70 | crash-gap +0.28 | rollouts S/C/T 0.03/0.79/0.17 | dev 0.12 | 831s
+  airl it 340 | D acc E/P 0.51/0.67 | crash-gap +0.85 | rollouts S/C/T 0.12/0.82/0.06 | dev 0.11 | 913s
+  airl it 360 | D acc E/P 0.54/0.68 | crash-gap +0.63 | rollouts S/C/T 0.21/0.68/0.11 | dev 0.11 | 984s
+  airl it 380 | D acc E/P 0.51/0.63 | crash-gap +0.39 | rollouts S/C/T 0.19/0.71/0.10 | dev 0.15 | 1048s
+  airl it 400 | D acc E/P 0.58/0.68 | crash-gap +0.54 | rollouts S/C/T 0.14/0.67/0.19 | dev 0.11 | 1094s
+runs/scaling/airl_n25_s0: {'bc_warmstart_dev': 0.33, 'best_dev_success': 0.35, 'best_iteration': 40, 'final_dev_success': 0.11, 'wall_clock_s': 1099.2}

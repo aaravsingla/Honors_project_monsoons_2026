@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +32,20 @@ def observation_tensor(observation: np.ndarray, device: torch.device) -> torch.T
     return torch.from_numpy(observation.copy()).permute(2, 0, 1).float().div(255.0).unsqueeze(0).to(device)
 
 
-def collect_rollout(actor_critic, device, steps, seed_start, num_obstacles, episode_counter):
+def random_shift(images: torch.Tensor, pad: int = 4) -> torch.Tensor:
+    """DrQ-style augmentation: replicate-pad by ``pad`` px and crop back at a random offset."""
+    n, _, h, w = images.shape
+    padded = nn.functional.pad(images, (pad, pad, pad, pad), mode="replicate")
+    ox = torch.randint(0, 2 * pad + 1, (n,), device=images.device)
+    oy = torch.randint(0, 2 * pad + 1, (n,), device=images.device)
+    rows = (oy[:, None] + torch.arange(h, device=images.device)[None, :])  # (n, h)
+    cols = (ox[:, None] + torch.arange(w, device=images.device)[None, :])  # (n, w)
+    idx = torch.arange(n, device=images.device)[:, None, None]
+    return padded.permute(0, 2, 3, 1)[idx, rows[:, :, None], cols[:, None, :]].permute(0, 3, 1, 2)
+
+
+def collect_rollout(actor_critic, device, steps, seed_start, num_obstacles, episode_counter,
+                    bootstrap_timeouts: bool = False, clip_disc_action: bool = False):
     env, buffer = NavEnv(), RolloutBuffer()
     observation, _ = env.reset(seed=seed_start + episode_counter, num_obstacles=num_obstacles)
     outcomes = {"success": 0, "collision": 0, "timeout": 0}
@@ -41,7 +55,11 @@ def collect_rollout(actor_critic, device, steps, seed_start, num_obstacles, epis
         action_np, raw_np = action[0].cpu().numpy(), raw_action[0].cpu().numpy()
         next_observation, _, terminated, truncated, info = env.step(action_np)
         done = terminated or truncated
-        buffer.add(observation, next_observation, action_np, raw_np, log_prob.item(), value.item(), done)
+        # clip_disc_action: the discriminator sees the action the env executes (||a|| <= 1),
+        # like the expert's, not the pre-clip tanh output (a free "fake" tell otherwise).
+        stored_action = env.clip_action(action_np).astype(np.float32) if clip_disc_action else action_np
+        buffer.add(observation, next_observation, stored_action, raw_np, log_prob.item(), value.item(), done,
+                   terminal=terminated if bootstrap_timeouts else None)
         observation = next_observation
         if done:
             outcomes[str(info["outcome"])] += 1
@@ -50,7 +68,7 @@ def collect_rollout(actor_critic, device, steps, seed_start, num_obstacles, epis
     return buffer, outcomes, episode_counter
 
 
-def discriminator_update(discriminator, optimizer, expert_loader, expert_iterator, batch, updates, criterion):
+def discriminator_update(discriminator, optimizer, expert_loader, expert_iterator, batch, updates, criterion, augment: bool = False):
     discriminator.train()
     policy_count = len(batch.actions)
     losses, expert_accuracies, policy_accuracies = [], [], []
@@ -62,8 +80,11 @@ def discriminator_update(discriminator, optimizer, expert_loader, expert_iterato
             expert_images, expert_actions = next(expert_iterator)
         indices = torch.randint(0, policy_count, (len(expert_images),), device=batch.actions.device)
         expert_images, expert_actions = expert_images.to(batch.actions.device), expert_actions.to(batch.actions.device)
+        policy_images = batch.observations[indices]
+        if augment:
+            expert_images, policy_images = random_shift(expert_images), random_shift(policy_images)
         expert_logits = discriminator(expert_images, expert_actions)
-        policy_logits = discriminator(batch.observations[indices], batch.actions[indices])
+        policy_logits = discriminator(policy_images, batch.actions[indices])
         loss = criterion(expert_logits, torch.ones_like(expert_logits)) + criterion(policy_logits, torch.zeros_like(policy_logits))
         optimizer.zero_grad(set_to_none=True); loss.backward(); torch.nn.utils.clip_grad_norm_(discriminator.parameters(), 1.0); optimizer.step()
         losses.append(float(loss.item()))
@@ -72,7 +93,8 @@ def discriminator_update(discriminator, optimizer, expert_loader, expert_iterato
     return float(np.mean(losses)), float(np.mean(expert_accuracies)), float(np.mean(policy_accuracies)), expert_iterator
 
 
-def ppo_update(actor_critic, optimizer, batch, training, expert_loader, expert_iterator):
+def ppo_update(actor_critic, optimizer, batch, training, expert_loader, expert_iterator, value_only: bool = False):
+    """``value_only``: critic warm-up iteration -- only the value loss is optimised."""
     actor_critic.train()
     advantages = (batch.advantages - batch.advantages.mean()) / (batch.advantages.std(unbiased=False) + 1e-8)
     size, minibatch = len(batch.actions), int(training["minibatch_size"])
@@ -87,7 +109,7 @@ def ppo_update(actor_critic, optimizer, batch, training, expert_loader, expert_i
             new_log_probs, entropy, values = actor_critic.evaluate_raw_actions(batch.observations[indices], batch.raw_actions[indices])
             # KL early-stopping: skip further updates once the policy has drifted too far this iteration.
             minibatch_kl = float((batch.old_log_probs[indices] - new_log_probs).mean().item())
-            if target_kl is not None and policy_losses and abs(minibatch_kl) > 1.5 * target_kl:
+            if target_kl is not None and policy_losses and not value_only and abs(minibatch_kl) > 1.5 * target_kl:
                 stopped_early = True
                 break
             ratio = (new_log_probs - batch.old_log_probs[indices]).exp()
@@ -104,6 +126,8 @@ def ppo_update(actor_critic, optimizer, batch, training, expert_loader, expert_i
             expert_images, expert_actions = expert_images.to(batch.actions.device), expert_actions.to(batch.actions.device)
             bc_loss = nn.functional.mse_loss(actor_critic.deterministic_action(expert_images), expert_actions)
             loss = policy_loss + float(training["value_coef"]) * value_loss - float(training["entropy_coef"]) * entropy_mean + float(training.get("bc_coef", 0.0)) * bc_loss
+            if value_only:
+                loss = float(training["value_coef"]) * value_loss
             optimizer.zero_grad(set_to_none=True); loss.backward(); torch.nn.utils.clip_grad_norm_(actor_critic.parameters(), float(training["max_grad_norm"])); optimizer.step()
             policy_losses.append(float(policy_loss.item())); value_losses.append(float(value_loss.item())); entropies.append(float(entropy_mean.item())); bc_losses.append(float(bc_loss.item()))
             kls.append(float((batch.old_log_probs[indices] - new_log_probs).mean().item()))
@@ -145,8 +169,16 @@ def main() -> None:
     parser.add_argument("--train-seed-start", type=int, default=None, help="Override the rollout scene seed band")
     parser.add_argument("--bc-coef", type=float, default=None, help="Override the auxiliary BC coefficient (ablation)")
     parser.add_argument("--evaluation-interval", type=int, default=None, help="Override dev-set evaluation interval")
+    parser.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE",
+                        help="Override any training key, e.g. reward_type=random (control) or discriminator_updates=32")
     args = parser.parse_args()
     config = load_yaml(args.config); data, model_config, training = dict(config["data"]), dict(config["model"]), dict(config["training"])
+    for item in args.set:
+        key, value = item.split("=", 1)
+        try:
+            training[key] = json.loads(value)
+        except json.JSONDecodeError:
+            training[key] = value
     if args.iterations is not None: training["iterations"] = args.iterations
     if args.rollout_steps is not None: training["rollout_steps"] = args.rollout_steps
     if args.device is not None: training["device"] = args.device
@@ -170,7 +202,13 @@ def main() -> None:
     test_metadata, test_records = read_manifest(selection_root)
     test_seeds = [record.seed for record in test_records]
     print(f"Selection/eval set: {selection_root} ({len(test_seeds)} seeds)")
-    actor_critic = GaussianActorCritic(**model_config).to(device)
+    # Fix switches (all default to the original behaviour; see configs/gail_ppo_fixed.yaml):
+    critic_detach = bool(training.get("critic_detach", False))
+    critic_warmup = int(training.get("critic_warmup_iterations", 0))
+    bootstrap_timeouts = bool(training.get("bootstrap_timeouts", False))
+    clip_disc_action = bool(training.get("clip_disc_action", False))
+    disc_augment = bool(training.get("disc_augment", False))
+    actor_critic = GaussianActorCritic(**model_config, critic_detach=critic_detach).to(device)
     if args.bc_checkpoint is not None:
         initialize_actor_from_bc(actor_critic, args.bc_checkpoint, device, float(training["initial_log_std"]))
         print(f"Initialized actor encoder and mean head from BC checkpoint: {args.bc_checkpoint}")
@@ -190,12 +228,15 @@ def main() -> None:
         print(f"BC-warm-start held-out success before GAIL updates: {initial_summary['success_rate']:.3f}")
         torch.save({"actor_critic": actor_critic.state_dict(), "discriminator": discriminator.state_dict(), "model_config": model_config, "iteration": 0}, run_dir / "checkpoint_initial.pt")
     for iteration in range(1, int(training["iterations"]) + 1):
-        buffer, rollout_outcomes, episode_counter = collect_rollout(actor_critic, device, int(training["rollout_steps"]), int(training["train_seed_start"]), int(training["num_obstacles"]), episode_counter)
+        buffer, rollout_outcomes, episode_counter = collect_rollout(actor_critic, device, int(training["rollout_steps"]), int(training["train_seed_start"]), int(training["num_obstacles"]), episode_counter,
+                                                                    bootstrap_timeouts=bootstrap_timeouts, clip_disc_action=clip_disc_action)
         batch = buffer.to_batch(device)
-        disc_loss, disc_exp_acc, disc_pol_acc, expert_iterator = discriminator_update(discriminator, disc_optimizer, expert_loader, expert_iterator, batch, int(training["discriminator_updates"]), criterion)
+        disc_loss, disc_exp_acc, disc_pol_acc, expert_iterator = discriminator_update(discriminator, disc_optimizer, expert_loader, expert_iterator, batch, int(training["discriminator_updates"]), criterion, augment=disc_augment)
         discriminator.eval()
         with torch.no_grad():
             batch.rewards = nn.functional.softplus(discriminator(batch.observations, batch.actions)).clamp(max=10.0)
+            if training.get("reward_type") == "random":  # control: same pipeline, pure-noise reward
+                batch.rewards = torch.randn_like(batch.rewards)
             next_values = actor_critic.value(batch.next_observations)
         raw_reward_mean = float(batch.rewards.mean().item())
         if bool(training.get("normalize_rewards", False)):
@@ -203,7 +244,8 @@ def main() -> None:
             # drives the advantages and returns stay at a scale the critic can fit.
             batch.rewards = (batch.rewards - batch.rewards.mean()) / (batch.rewards.std(unbiased=False) + 1e-8)
         batch = compute_gae(batch, next_values, gamma=float(training["gamma"]), gae_lambda=float(training["gae_lambda"]))
-        policy_loss, value_loss, entropy, approx_kl, clip_fraction, bc_aux_loss, expert_iterator = ppo_update(actor_critic, policy_optimizer, batch, training, expert_loader, expert_iterator)
+        policy_loss, value_loss, entropy, approx_kl, clip_fraction, bc_aux_loss, expert_iterator = ppo_update(actor_critic, policy_optimizer, batch, training, expert_loader, expert_iterator,
+                                                                                                       value_only=iteration <= critic_warmup)
         eval_summary = {"success_rate": None, "collision_rate": None, "timeout_rate": None}
         if iteration % int(training["evaluation_interval"]) == 0 or iteration == int(training["iterations"]):
             actor_critic.eval()

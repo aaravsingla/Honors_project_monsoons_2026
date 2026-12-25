@@ -1,0 +1,1 @@
+runs/il/bc_s2: {'best_val_mse': 0.01658625528216362, 'dev_success': 0.59, 'selection': 'lowest validation MSE (best == last)', 'wall_clock_s': 15.9}

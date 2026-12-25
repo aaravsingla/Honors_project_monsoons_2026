@@ -1,0 +1,12 @@
+using 10 demos, 560 pairs
+  dagger iter  1 | data   2073 | learner rollouts 0.30 | dev 0.25
+  dagger iter  2 | data   3174 | learner rollouts 0.20 | dev 0.33
+  dagger iter  3 | data   4571 | learner rollouts 0.25 | dev 0.50
+  dagger iter  4 | data   5285 | learner rollouts 0.45 | dev 0.49
+  dagger iter  5 | data   5985 | learner rollouts 0.50 | dev 0.50
+  dagger iter  6 | data   6763 | learner rollouts 0.55 | dev 0.52
+  dagger iter  7 | data   7445 | learner rollouts 0.35 | dev 0.52
+  dagger iter  8 | data   8094 | learner rollouts 0.35 | dev 0.53
+  dagger iter  9 | data   8746 | learner rollouts 0.40 | dev 0.55
+  dagger iter 10 | data   9535 | learner rollouts 0.50 | dev 0.56
+/private/tmp/claude-501/s/282017428706/scratchpad/probe/runs/n10_dagger: {'best_dev_success': 0.56, 'best_iteration': 10, 'final_dev_success': 0.56, 'wall_clock_s': 38.2}

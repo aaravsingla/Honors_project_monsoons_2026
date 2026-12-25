@@ -62,7 +62,7 @@ How the pieces fit together, and what each file does. All paths are relative to
 | `plot_cbf_examples` | Trajectories, barrier trace and clearance histograms from real rollouts | `runs/cbf_benchmark/*.png` |
 | `time_cbf_loop` | Per-component latency of the full loop on CPU and MPS/CUDA | `runs/cbf_benchmark/timing.json` |
 
-## `tests/` (47 tests, `python -m pytest -q`)
+## `tests/` (52 tests, `python -m pytest -q`)
 
 | File | Covers |
 |---|---|

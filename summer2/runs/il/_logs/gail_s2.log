@@ -1,0 +1,22 @@
+  BC warm start: dev success 0.62
+  gail it  20 | D loss 1.391 acc E/P 0.52/0.51 | V_abs +0.0 | rollouts S/C/T 0.49/0.51/0.00 | dev 0.57 | 16s
+  gail it  40 | D loss 1.384 acc E/P 0.55/0.50 | V_abs +0.0 | rollouts S/C/T 0.47/0.51/0.02 | dev 0.48 | 45s
+  gail it  60 | D loss 1.386 acc E/P 0.59/0.44 | V_abs +0.0 | rollouts S/C/T 0.47/0.53/0.00 | dev 0.47 | 79s
+  gail it  80 | D loss 1.386 acc E/P 0.64/0.43 | V_abs +0.0 | rollouts S/C/T 0.49/0.51/0.00 | dev 0.40 | 115s
+  gail it 100 | D loss 1.385 acc E/P 0.55/0.59 | V_abs +0.0 | rollouts S/C/T 0.56/0.44/0.00 | dev 0.42 | 149s
+  gail it 120 | D loss 1.388 acc E/P 0.51/0.49 | V_abs +0.0 | rollouts S/C/T 0.43/0.57/0.00 | dev 0.42 | 183s
+  gail it 140 | D loss 1.384 acc E/P 0.43/0.70 | V_abs +0.0 | rollouts S/C/T 0.37/0.63/0.00 | dev 0.37 | 217s
+  gail it 160 | D loss 1.382 acc E/P 0.46/0.63 | V_abs +0.0 | rollouts S/C/T 0.33/0.67/0.00 | dev 0.45 | 252s
+  gail it 180 | D loss 1.363 acc E/P 0.53/0.60 | V_abs +0.0 | rollouts S/C/T 0.45/0.51/0.04 | dev 0.38 | 285s
+  gail it 200 | D loss 1.374 acc E/P 0.52/0.62 | V_abs +0.0 | rollouts S/C/T 0.42/0.56/0.02 | dev 0.37 | 320s
+  gail it 220 | D loss 1.382 acc E/P 0.53/0.53 | V_abs +0.0 | rollouts S/C/T 0.41/0.57/0.02 | dev 0.39 | 353s
+  gail it 240 | D loss 1.387 acc E/P 0.51/0.54 | V_abs +0.0 | rollouts S/C/T 0.33/0.67/0.00 | dev 0.30 | 395s
+  gail it 260 | D loss 1.356 acc E/P 0.42/0.68 | V_abs +0.0 | rollouts S/C/T 0.39/0.59/0.02 | dev 0.27 | 435s
+  gail it 280 | D loss 1.363 acc E/P 0.70/0.44 | V_abs +0.0 | rollouts S/C/T 0.44/0.49/0.08 | dev 0.37 | 473s
+  gail it 300 | D loss 1.338 acc E/P 0.67/0.50 | V_abs +0.0 | rollouts S/C/T 0.42/0.58/0.00 | dev 0.33 | 512s
+  gail it 320 | D loss 1.357 acc E/P 0.58/0.57 | V_abs +0.0 | rollouts S/C/T 0.41/0.59/0.00 | dev 0.34 | 549s
+  gail it 340 | D loss 1.347 acc E/P 0.66/0.54 | V_abs +0.0 | rollouts S/C/T 0.28/0.70/0.02 | dev 0.33 | 585s
+  gail it 360 | D loss 1.318 acc E/P 0.69/0.53 | V_abs +0.0 | rollouts S/C/T 0.30/0.70/0.00 | dev 0.29 | 624s
+  gail it 380 | D loss 1.322 acc E/P 0.67/0.51 | V_abs +0.0 | rollouts S/C/T 0.24/0.76/0.00 | dev 0.34 | 663s
+  gail it 400 | D loss 1.304 acc E/P 0.78/0.43 | V_abs +0.0 | rollouts S/C/T 0.26/0.72/0.02 | dev 0.33 | 701s
+runs/il/gail_s2: {'best_dev_success': 0.57, 'best_iteration': 20, 'final_dev_success': 0.33, 'absorbing': False, 'reward_type': 'logit', 'bc_warm_start': True, 'critic_warmup_iterations': 10, 'wall_clock_s': 710.3}

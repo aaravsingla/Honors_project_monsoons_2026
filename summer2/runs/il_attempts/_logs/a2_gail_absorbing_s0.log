@@ -1,0 +1,16 @@
+  gail it  10 | D loss 1.392 acc E/P 0.51/0.53 | V_abs +90.7 | rollouts S/C/T 0.00/0.64/0.36 | dev 0.02 | 7s
+  gail it  20 | D loss 1.321 acc E/P 0.70/0.54 | V_abs +22.8 | rollouts S/C/T 0.00/0.80/0.20 | dev 0.02 | 14s
+  gail it  30 | D loss 1.377 acc E/P 0.58/0.74 | V_abs +105.9 | rollouts S/C/T 0.00/0.86/0.14 | dev 0.00 | 20s
+  gail it  40 | D loss 1.348 acc E/P 0.53/0.70 | V_abs -70.2 | rollouts S/C/T 0.00/0.83/0.17 | dev 0.00 | 27s
+  gail it  50 | D loss 1.333 acc E/P 0.55/0.67 | V_abs -83.2 | rollouts S/C/T 0.00/0.38/0.62 | dev 0.00 | 34s
+  gail it  60 | D loss 1.314 acc E/P 0.65/0.66 | V_abs -79.4 | rollouts S/C/T 0.11/0.22/0.67 | dev 0.00 | 42s
+  gail it  70 | D loss 1.281 acc E/P 0.70/0.65 | V_abs -13.1 | rollouts S/C/T 0.00/0.00/1.00 | dev 0.01 | 50s
+  gail it  80 | D loss 1.320 acc E/P 0.70/0.61 | V_abs +19.0 | rollouts S/C/T 0.00/0.00/1.00 | dev 0.02 | 59s
+  gail it  90 | D loss 1.306 acc E/P 0.71/0.66 | V_abs +116.8 | rollouts S/C/T 0.00/0.25/0.75 | dev 0.01 | 66s
+  gail it 100 | D loss 1.311 acc E/P 0.70/0.65 | V_abs +186.6 | rollouts S/C/T 0.11/0.11/0.78 | dev 0.03 | 74s
+  gail it 110 | D loss 1.312 acc E/P 0.66/0.64 | V_abs +306.0 | rollouts S/C/T 0.20/0.10/0.70 | dev 0.03 | 83s
+  gail it 120 | D loss 1.312 acc E/P 0.63/0.67 | V_abs +374.5 | rollouts S/C/T 0.07/0.80/0.13 | dev 0.02 | 92s
+  gail it 130 | D loss 1.277 acc E/P 0.71/0.66 | V_abs +335.3 | rollouts S/C/T 0.07/0.50/0.43 | dev 0.03 | 101s
+  gail it 140 | D loss 1.247 acc E/P 0.68/0.70 | V_abs +289.3 | rollouts S/C/T 0.00/0.73/0.27 | dev 0.03 | 108s
+  gail it 150 | D loss 1.260 acc E/P 0.77/0.64 | V_abs +199.0 | rollouts S/C/T 0.04/0.88/0.08 | dev 0.01 | 115s
+runs/il_attempts/a2_gail_absorbing_s0: {'best_dev_success': 0.03, 'best_iteration': 100, 'final_dev_success': 0.01, 'absorbing': True, 'reward_type': 'logit', 'wall_clock_s': 116.1}

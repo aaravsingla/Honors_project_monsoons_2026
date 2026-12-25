@@ -1,0 +1,12 @@
+  epoch 1 train 0.00078 val 0.00418
+  epoch 2 train 0.00076 val 0.00448
+  epoch 3 train 0.00071 val 0.00441
+  epoch 4 train 0.00068 val 0.00440
+  epoch 5 train 0.00067 val 0.00438
+  epoch 6 train 0.00060 val 0.00429
+  epoch 7 train 0.00061 val 0.00448
+  epoch 8 train 0.00057 val 0.00430
+  epoch 9 train 0.00054 val 0.00442
+  epoch 10 train 0.00054 val 0.00438
+[s44] control best: dev success 0.680
+[s44] control last: dev success 0.615

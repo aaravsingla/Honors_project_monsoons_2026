@@ -1,0 +1,46 @@
+probe settings: {'dev_n': 100.0, 'critic_detach': True, 'critic_warmup': 5.0}
+Selection/eval set: data/expert_dev200 (100 seeds)
+Initialized actor encoder and mean head from BC checkpoint: runs/bc_s42/checkpoint_best.pt
+Device: mps | expert frames: 21002 | test episodes: 100
+BC-warm-start held-out success before GAIL updates: 0.530
+[1797469521] vloss=104.04 bc=0.0010 acc=1.00/0.00 Iter 001/40 | D=1.386 PPO=-0.000 R=0.698 | eval success=None
+[1797469532] vloss=125.95 bc=0.0011 acc=1.00/0.00 Iter 002/40 | D=1.386 PPO=0.000 R=0.697 | eval success=None
+[1797469544] vloss=132.38 bc=0.0015 acc=1.00/0.00 Iter 003/40 | D=1.386 PPO=0.000 R=0.696 | eval success=None
+[1797469557] vloss=140.47 bc=0.0010 acc=1.00/0.00 Iter 004/40 | D=1.386 PPO=-0.000 R=0.695 | eval success=None
+[1797469568] vloss=148.75 bc=0.0009 acc=1.00/0.00 Iter 005/40 | D=1.386 PPO=0.000 R=0.695 | eval success=None
+[1797469582] vloss=147.64 bc=0.0012 acc=1.00/0.00 Iter 006/40 | D=1.386 PPO=-0.004 R=0.694 | eval success=None
+[1797469596] vloss=154.52 bc=0.0011 acc=0.98/0.06 Iter 007/40 | D=1.386 PPO=-0.003 R=0.694 | eval success=None
+[1797469609] vloss=164.91 bc=0.0011 acc=0.86/0.18 Iter 008/40 | D=1.386 PPO=-0.006 R=0.693 | eval success=None
+[1797469624] vloss=163.49 bc=0.0015 acc=0.41/0.71 Iter 009/40 | D=1.386 PPO=-0.005 R=0.692 | eval success=None
+[1797469662] vloss=114.46 bc=0.0014 acc=0.23/0.95 Iter 010/40 | D=1.386 PPO=-0.007 R=0.692 | eval success=0.5
+[1797469675] vloss=148.49 bc=0.0012 acc=0.14/0.89 Iter 011/40 | D=1.386 PPO=-0.004 R=0.692 | eval success=None
+[1797469690] vloss=164.73 bc=0.0014 acc=0.13/0.93 Iter 012/40 | D=1.386 PPO=-0.005 R=0.691 | eval success=None
+[1797469704] vloss=126.43 bc=0.0013 acc=0.14/0.98 Iter 013/40 | D=1.386 PPO=-0.004 R=0.691 | eval success=None
+[1797469716] vloss=143.44 bc=0.0018 acc=0.25/0.93 Iter 014/40 | D=1.386 PPO=-0.004 R=0.691 | eval success=None
+[1797469728] vloss=144.76 bc=0.0016 acc=0.27/0.95 Iter 015/40 | D=1.386 PPO=-0.006 R=0.691 | eval success=None
+[1797469742] vloss=128.15 bc=0.0017 acc=0.28/0.89 Iter 016/40 | D=1.385 PPO=-0.007 R=0.691 | eval success=None
+[1797469756] vloss=189.46 bc=0.0013 acc=0.39/0.88 Iter 017/40 | D=1.385 PPO=-0.003 R=0.691 | eval success=None
+[1797469768] vloss=155.80 bc=0.0012 acc=0.43/0.82 Iter 018/40 | D=1.385 PPO=-0.002 R=0.692 | eval success=None
+[1797469781] vloss=178.29 bc=0.0016 acc=0.55/0.49 Iter 019/40 | D=1.386 PPO=-0.003 R=0.693 | eval success=None
+[1797469817] vloss=182.92 bc=0.0015 acc=0.64/0.38 Iter 020/40 | D=1.386 PPO=-0.004 R=0.695 | eval success=0.49
+[1797469831] vloss=178.72 bc=0.0017 acc=0.69/0.61 Iter 021/40 | D=1.384 PPO=-0.004 R=0.692 | eval success=None
+[1797469844] vloss=212.39 bc=0.0018 acc=0.72/0.54 Iter 022/40 | D=1.384 PPO=-0.002 R=0.692 | eval success=None
+[1797469857] vloss=187.85 bc=0.0017 acc=0.68/0.31 Iter 023/40 | D=1.385 PPO=-0.006 R=0.692 | eval success=None
+[1797469869] vloss=172.86 bc=0.0016 acc=0.67/0.56 Iter 024/40 | D=1.383 PPO=-0.003 R=0.690 | eval success=None
+[1797469882] vloss=184.50 bc=0.0018 acc=0.59/0.53 Iter 025/40 | D=1.385 PPO=-0.003 R=0.693 | eval success=None
+[1797469896] vloss=194.35 bc=0.0019 acc=0.60/0.68 Iter 026/40 | D=1.382 PPO=-0.004 R=0.692 | eval success=None
+[1797469910] vloss=174.57 bc=0.0015 acc=0.61/0.61 Iter 027/40 | D=1.384 PPO=-0.002 R=0.692 | eval success=None
+[1797469923] vloss=196.58 bc=0.0021 acc=0.54/0.63 Iter 028/40 | D=1.385 PPO=-0.003 R=0.692 | eval success=None
+[1797469936] vloss=203.75 bc=0.0020 acc=0.50/0.35 Iter 029/40 | D=1.390 PPO=-0.006 R=0.696 | eval success=None
+[1797469971] vloss=193.99 bc=0.0022 acc=0.54/0.59 Iter 030/40 | D=1.382 PPO=-0.005 R=0.691 | eval success=0.51
+[1797469984] vloss=198.63 bc=0.0022 acc=0.64/0.72 Iter 031/40 | D=1.378 PPO=-0.005 R=0.690 | eval success=None
+[1797469997] vloss=223.85 bc=0.0021 acc=0.63/0.87 Iter 032/40 | D=1.372 PPO=-0.003 R=0.684 | eval success=None
+[1797470008] vloss=192.27 bc=0.0020 acc=0.82/0.60 Iter 033/40 | D=1.373 PPO=-0.002 R=0.696 | eval success=None
+[1797470022] vloss=189.58 bc=0.0022 acc=0.91/0.35 Iter 034/40 | D=1.375 PPO=-0.005 R=0.703 | eval success=None
+[1797470035] vloss=190.69 bc=0.0022 acc=0.88/0.39 Iter 035/40 | D=1.375 PPO=-0.006 R=0.694 | eval success=None
+[1797470048] vloss=202.29 bc=0.0021 acc=0.64/0.46 Iter 036/40 | D=1.375 PPO=-0.001 R=0.684 | eval success=None
+[1797470061] vloss=187.77 bc=0.0025 acc=0.47/0.67 Iter 037/40 | D=1.382 PPO=-0.002 R=0.684 | eval success=None
+[1797470073] vloss=224.44 bc=0.0021 acc=0.46/0.66 Iter 038/40 | D=1.376 PPO=0.000 R=0.681 | eval success=None
+[1797470087] vloss=173.58 bc=0.0019 acc=0.51/0.50 Iter 039/40 | D=1.379 PPO=-0.005 R=0.685 | eval success=None
+[1797470123] vloss=214.36 bc=0.0021 acc=0.54/0.41 Iter 040/40 | D=1.389 PPO=0.002 R=0.698 | eval success=0.48
+Training complete. Best checkpoint: /private/tmp/claude-501/s/212672867550/scratchpad/vprobe/runs/v_det/checkpoint_best.pt

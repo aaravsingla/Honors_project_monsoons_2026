@@ -1,0 +1,1 @@
+runs/il_cls/bc_cls_s2: {'best_val_ce': 2.22304368019104, 'dev_success': 0.43, 'head': {'mode': 'goal_relative', 'n_angles': 360}, 'selection': 'lowest validation cross-entropy (best == last)', 'wall_clock_s': 11.8}

@@ -83,9 +83,13 @@ class VisualBCPolicy(nn.Module):
 class GaussianActorCritic(nn.Module):
     """CNN policy/value model with a correctly bounded tanh-Gaussian action."""
 
-    def __init__(self, *, image_channels: int = 3, action_dim: int = 2, action_scale: float = 1.0, feature_dim: int = 256) -> None:
+    def __init__(self, *, image_channels: int = 3, action_dim: int = 2, action_scale: float = 1.0, feature_dim: int = 256,
+                 critic_detach: bool = False) -> None:
         super().__init__()
         self.encoder = VisualEncoder(image_channels=image_channels, feature_dim=feature_dim)
+        # critic_detach: the value head reads stop-gradient encoder features, so the critic's
+        # loss can never rewrite the (BC-initialised) shared encoder. See VISUAL_GAIL_DIAGNOSIS §2.1.
+        self.critic_detach = bool(critic_detach)
         self.actor = nn.Sequential(nn.Linear(feature_dim, 128), nn.ReLU(), nn.Linear(128, action_dim))
         self.critic = nn.Sequential(nn.Linear(feature_dim, 128), nn.ReLU(), nn.Linear(128, 1))
         self.log_std = nn.Parameter(torch.full((action_dim,), -0.5))
@@ -93,7 +97,8 @@ class GaussianActorCritic(nn.Module):
 
     def _distribution(self, observations: torch.Tensor):
         features = self.encoder(observations)
-        return torch.distributions.Normal(self.actor(features), self.log_std.exp()), self.critic(features).squeeze(-1)
+        critic_features = features.detach() if self.critic_detach else features
+        return torch.distributions.Normal(self.actor(features), self.log_std.exp()), self.critic(critic_features).squeeze(-1)
 
     def sample(self, observations: torch.Tensor):
         distribution, values = self._distribution(observations)
