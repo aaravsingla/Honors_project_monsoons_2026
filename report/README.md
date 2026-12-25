@@ -10,7 +10,6 @@ Each report builds on the one before it: the later reports copy the earlier one 
 | — | [`honors_presentation_dec2026.pptx`](honors_presentation_dec2026.pptx) ([PDF](honors_presentation_dec2026.pdf)) | Advisor talk on the whole journey (Phases 1–9), with speaker notes | 30 slides |
 
 Other files:
-- `2024122004_honors_report.pdf`: an earlier 7-page export of the honors report, named for submission. It was built before the last edits to `honors_report.tex`.
 - `refs.bib` is the bibliography for the honors report; `progress_refs.bib` is for both progress reports (it adds the adversarial-IL references).
 - `figures/`: every figure used by the reports. Their generating scripts are in `../summer2/scripts/` and `../gail_airl_fixed/scripts/`.
 

@@ -8,7 +8,7 @@ This is a study guide. Every number here was checked against result files or sav
 
 ---
 
-## 0. The story in one paragraph (memorise this)
+## 0. The story in one paragraph
 
 > I started from RL foundations (PPO and DDPG), then studied imitation learning for navigation. A first comparison (NavWorld) and an independent study were rushed and had flaws: a fake GAIL, a single seed, and synthetic figures. I then rebuilt everything properly in `summer2/`, with a locked test set, 3 seeds and paired statistics. The main findings:
 > 1. Visual BC reaches 57% success but collides 42% of the time. Adversarial IL (GAIL/AIRL) never beats BC with plentiful demos. Diagnosed in Stage 8: recipe faults (no BC anchor on lidar, termination bias, an over-regularised discriminator; on pixels, critic gradients wrecking a shared encoder) made it *erode* BC. Once fixed, it matches BC at 200 demos and beats it by about 12 pp with 5–10 demos, but DAgger beats everything.
@@ -18,7 +18,7 @@ This is a study guide. Every number here was checked against result files or sav
 ---
 
 ## Stage 1: RL foundations (Dec 2025)
-`journey/1_rl_foundations/ECE-Honors-Project-Report-1.pdf`
+Submitted report (not included in the repo).
 
 - **Goal:** learn RL before working on imitation learning for aerial navigation.
 - **Done:**
@@ -320,18 +320,7 @@ This is a study guide. Every number here was checked against result files or sav
 
 ---
 
-## 9. Likely questions, with short answers
-- **Why does BC collide 42% of the time?** Covariate shift and compounding error, and the MSE loss has no safety term. Test 5 confirms compounding error is the main failure.
-- **Why did GAIL fail?** (Revised in Stage 8; the old answer, "the discriminator wins", was wrong.)
-  - **Lidar:** the discriminator stayed near chance. Its per-step reward barely separates BC's failures from expert behaviour, and GP 10 erased even that. PPO on a near-noise reward random-walked away from BC, and AIRL also suffered termination bias.
-  - **Pixels:** critic gradients through the shared encoder destroyed the BC features. The discriminator was under-trained, and once trained it rewards states near obstacles (wrong sign).
-  - **With these fixed:** GAIL equals BC at 200 demos and beats it with few demos.
-- **Does your learned policy matter if CBF + go-to-goal works?** Not much here, which is a limitation. A harder setting (dynamics, clutter, dead ends) is needed for the policy to matter.
-- **Why discrete-time CBF?** The environment uses Euler steps, and the discrete condition is exact for that.
-- **How is the margin justified?** It is the 99th-percentile detection error on validation, with coverage checked on a separate test set (98.9%).
-- **Why lidar in the comparison?** Image-based GAIL is too slow, and lidar removes perception as a confound. The cost is that it is not the visual system.
-
-## 10. Where the evidence lives
+## 9. Where the evidence lives
 - `summer2/runs/benchmark_multiseed/`: Stage 4
 - `summer2/runs/cbf_benchmark/`, `summer2/runs/perception/`: Stage 5
 - `summer2/runs/il/benchmark/`: Stage 6

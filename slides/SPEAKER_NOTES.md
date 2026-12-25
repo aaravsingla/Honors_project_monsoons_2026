@@ -1,8 +1,7 @@
 # Speaker notes for `research_talk.tex`
 
-About 20 minutes. One line per slide: the point to land. Full spoken scripts for the two main
-projects are in `../summer2/docs/PRESENTATION_SCRIPT_ENTRY{1,2}.md`; likely questions are in
-`../summer2/docs/INTERVIEW_QA.md`. Every number is from `../summer2/docs/RESULTS.md`.
+About 20 minutes. One line per slide: the point to land. Every number is from
+`../summer2/docs/RESULTS.md`.
 
 | # | Slide | Say |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 **Benchmarking, diagnosing and safeguarding visual imitation learning for robot obstacle avoidance**
 
-Honors project, Monsoon 2026 · Aarav Singla (2024122004) · Advisor: Dr. Harikumar Kandath · Robotics Research Center, IIIT Hyderabad
+Honors project, Monsoon 2026 · Aarav Singla · Advisor: Dr. Harikumar Kandath · Robotics Research Center, IIIT Hyderabad
 
 A robot sees only an 84×84 top-down camera image and must reach a goal without hitting obstacles. It learns by imitating a privileged velocity-obstacle (VO) expert. This repository holds a year of work on that problem, from first prototypes to a reproducible codebase. It asks three questions:
 
@@ -40,7 +40,7 @@ The early stages were learning exercises with real flaws. From July 2026 everyth
 
 | Stage | When | Work | Outcome | Where |
 |---|---|---|---|---|
-| 1 | Dec 2025 | RL foundations: PPO, DDPG, TRPO theory | Background for GAIL/AIRL (no logged results) | [`journey/1_rl_foundations/`](journey/1_rl_foundations/) |
+| 1 | Dec 2025 | RL foundations: PPO, DDPG, TRPO theory | Background for GAIL/AIRL (no logged results) | report not included |
 | 2 | Spring 2026 | IL comparison v1 (NavWorld) | Flawed: "GAIL" had no RL step, no trivial baseline, one seed. Redone in Stage 6 | [`journey/2_il_comparison_v1_navworld/`](journey/2_il_comparison_v1_navworld/) |
 | 3 | May 2026 | Independent study: CBF, YOLO + MiDaS, CNN visual BC | Prototype; some figures were synthetic. Redone in Stages 4–5 | [`journey/3_independent_study/`](journey/3_independent_study/) |
 | 4 | Jul–Aug 2026 | Visual BC vs PPO-GAIL, rebuilt properly | GAIL never beats BC (57.3%) and erodes it with training | `summer2/` Parts 1–8 |
@@ -62,7 +62,7 @@ research/
 │   ├── docs/               results, design docs, diagnoses, build log
 │   └── runs/               result tables, summaries, figures and logs (checkpoints stay local)
 ├── gail_airl_fixed/        Stage 8 follow-up: fixed GAIL/AIRL recipe, 3-seed runs and demo-scaling sweep (self-contained)
-├── journey/                Stages 1–4 as they were submitted; kept as a record, numbers superseded
+├── journey/                Stages 2–4 notebooks and plans as they were; numbers superseded (submitted PDFs not included)
 └── slides/                 earlier Beamer talk (Dec 12); superseded by report/honors_presentation_dec2026.pptx
 ```
 
@@ -72,7 +72,7 @@ research/
 |---|---|
 | [`report/progress_report2.pdf`](report/progress_report2.pdf) | The most complete write-up (Phases 1–9, 14 pages); [`report/README.md`](report/README.md) lists every report |
 | [`report/honors_presentation_dec2026.pptx`](report/honors_presentation_dec2026.pptx) | Advisor presentation with speaker notes |
-| [`RESEARCH_JOURNEY.md`](RESEARCH_JOURNEY.md) | The research story, likely questions, what was low-value or overclaimed |
+| [`RESEARCH_JOURNEY.md`](RESEARCH_JOURNEY.md) | The research story and what was low-value or overclaimed |
 | [`summer2/docs/RESULTS.md`](summer2/docs/RESULTS.md) | Every current headline number with its source file |
 | [`summer2/README.md`](summer2/README.md) | Setup, every command, seed bands, what must be disclosed |
 | [`summer2/docs/BUILD_LOG.md`](summer2/docs/BUILD_LOG.md) | Failures, retries and fixes, as stories |
