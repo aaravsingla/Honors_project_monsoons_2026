@@ -294,6 +294,7 @@ Submitted report (not included in the repo).
   - The mislabelled `report/progress_report_spring.pdf` was renamed to `progress_report2.pdf`.
   - `summer2/.gitignore` now uploads the small evidence in `runs/` (result tables, JSON, figures, logs), so the docs' links work on GitHub. Checkpoints and rollout data stay local.
   - Test counts were updated to 52 (all pass). `summer2/README.md` now covers the Stage 8 work.
+- 2027-01-02: presentation re-checked against the result files; no new experiments since 2026-12-17, headline numbers unchanged. Wording fixed on slides 2, 4, 7, 14, 26 and 30 (main one: the 96.5% is DAgger **v1** + pixel CBF, not the best raw policy; v2 has not been run with the filter). The PDF copy, still at 29 slides, was re-exported at 30. The deck in the repository no longer carries speaker notes.
 
 ---
 

@@ -71,7 +71,7 @@ research/
 | Read this | For |
 |---|---|
 | [`report/progress_report2.pdf`](report/progress_report2.pdf) | The most complete write-up (Phases 1–9, 14 pages); [`report/README.md`](report/README.md) lists every report |
-| [`report/honors_presentation_dec2026.pptx`](report/honors_presentation_dec2026.pptx) | Advisor presentation with speaker notes |
+| [`report/honors_presentation_dec2026.pptx`](report/honors_presentation_dec2026.pptx) | Advisor presentation |
 | [`RESEARCH_JOURNEY.md`](RESEARCH_JOURNEY.md) | The research story and what was low-value or overclaimed |
 | [`summer2/docs/RESULTS.md`](summer2/docs/RESULTS.md) | Every current headline number with its source file |
 | [`summer2/README.md`](summer2/README.md) | Setup, every command, seed bands, what must be disclosed |
